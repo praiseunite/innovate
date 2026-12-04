@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Step-by-step Generative AI foundations for first-time learners.">
+  <title>Student Lesson | Innovate with Generative AI</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">✦</span><span>Innovate with<br>Generative AI</span></a>
+      <nav aria-label="Main navigation"><a href="../index.html">Course home</a><a href="index.html">Overview</a><a href="lesson.html" aria-current="page">Student Lesson</a><a href="lab.html">Practice Lab</a><a href="lab.html#assessment">Assessment</a><a href="reference.html">References</a><a href="plan.html">Course Plan</a></nav>
+    </div>
+  </header>
+  <div class="session-picker-bar">
+    <nav class="shell session-picker" aria-label="Select a session">
+      <span class="session-picker-label">Select a session</span>
+      <a href="../session-1/index.html" aria-current="true">Session 1</a>
+      <a href="../session-2/index.html">Session 2</a>
+    </nav>
+  </div>
+  <main id="main" class="shell">
+
+    <section class="hero page-hero"><p class="eyebrow">SESSION 1 · STUDENT LESSON</p><h1>Introduction to Generative AI</h1><p class="lead">Find out how a model produces a draft, what you can use one for and how to tell whether the result is good enough to use.</p></section>
+    <div class="content">
+    <nav class="subnav" aria-label="On this page"><a href="#foundations">Foundations</a><a href="#models">Training and inference</a><a href="#response">From prompt to reply</a><a href="#prompting">Prompt engineering</a><a href="#tools">Applications and tools</a><a href="#review">Review a draft</a><a href="#check">Practice quiz</a></nav>
+    <section class="wide-section callout" aria-labelledby="lesson-route">
+      <h2 id="lesson-route">Your route through Session 1</h2><p><strong>In class:</strong> use the foundations and diagrams, build a notice in the prompt engineering lesson, then apply the method in the Practice Lab. <strong>For self-study:</strong> read the media examples and application cases, try the additional tool walkthroughs, and finish the remaining workbook tasks.</p>
+      <p>Aptech’s official outcomes cover explaining the basics and their everyday value, listing beginner applications, and identifying key tools and basic uses. The technical examples, prompt exercises and extension labs provide supplementary practice for those outcomes.</p>
+    </section>
+    <section id="foundations" class="content-section">
+      <h2>1. AI and Generative AI</h2>
+      <p>Imagine your email app sees a message and decides which folder to put it in. The app uses signals such as the text of the message and patterns it has seen in many emails. <strong>Artificial intelligence (AI)</strong> is a broad term for computer systems that perform tasks such as recognizing patterns, classifying information, making predictions or generating content.</p>
+      <p>When the same app drafts a reply from your instructions, it is producing content you can read and edit. <strong>Generative AI</strong> is a type of AI that produces content such as text, images, audio or video. It can help you quickly get a first draft, rephrase confusing instructions or explore several ideas before choosing one.</p>
+      <p>In familiar rule-based software, a programmer can specify the steps directly. If a late return is charged ₦100 per day, the program multiplies the number of late days by 100. Some AI systems also use rules. <strong>Machine learning</strong> is an approach to AI where a system learns a pattern from examples. A mail filter trained with messages labelled “spam” and “legitimate” can learn which clues tend to occur together, then use them on a message it has never seen.</p>
+      <figure class="diagram">
+        <figcaption>One input, two kinds of AI output</figcaption>
+        <div class="grid two">
+          <div class="diagram-box"><strong>Classification</strong><span>Message: “Can I collect my order today?”</span><span class="diagram-result">Output → “Pickup enquiry”</span></div>
+          <div class="diagram-box"><strong>Generation</strong><span>Same message and known hours: 10 am–1 pm</span><span class="diagram-result">Output → “You can collect your order today between 10 am and 1 pm.”</span></div>
+        </div>
+        <p>In the first case, the system assigns a label. In the second, it creates wording to send. “Traditional AI” often refers to earlier or non-generative approaches. In this lesson, we compare by what a system outputs. An app can contain both kinds of capability.</p>
+      </figure>
+      <div class="example"><h3>Worked example · The club photo</h3><p>A photo app labels an uploaded photo “bicycle.” The label is chosen from categories, so the task is classification. If the app then draws an illustration of a bicycle in rain, its output is an image it generated. A basic calculator that adds 7 and 5 simply applies an arithmetic rule.</p><h4>Try it</h4><p>Classify these actions as rule-based calculation, AI classification or generation: totaling a receipt, flagging a message as spam, drafting a reply. Explain your choice based on the output.</p></div>
+    </section>
+    <section id="models" class="content-section">
+      <h2>2. Models, training and inference</h2>
+      <p>A <strong>model</strong> is the part of a system that takes information in and produces a result using patterns it has learned. A tool is the app you actually open. It may use one or more models and add features such as search, file uploads or a design editor.</p>
+      <p>During <strong>training</strong>, examples are processed and a learning algorithm adjusts numerical settings in the model. Think of a system learning which text tends to follow “Dear” in an email. If a prediction fits the example poorly, small adjustments help improve predictions across many examples. A model can use learned patterns with new inputs, even when the exact input never appeared in training.</p>
+      <p>Those learned numerical settings are called <strong>parameters</strong>. <strong>Weights</strong> are a common kind of parameter. A weight controls how strongly one numerical signal contributes to a later calculation. Modern language models have many weights working together. A single weight rarely corresponds to a word, rule or fact a person could name.</p>
+      <div class="example"><h3>Worked example · Turn a signal up or down</h3><p>In a toy spam model, an urgent subject line adds 2 points and a suspicious link adds 4. A message containing both scores 6. Suppose the model keeps flagging legitimate class deadlines because of the word “urgent.” Training examples showing this error can lead it to reduce that first weight. With weights of 1 and 4, the same two clues now score 5. Real training uses mathematical measures of prediction error and updates many parameters across many examples.</p><h4>Try it</h4><p>Predict the new score for a message with only an urgent subject. Then describe what sort of training example might help the model learn that urgency can be legitimate.</p></div>
+      <figure class="diagram"><figcaption>How one weight changes a prediction in a toy model</figcaption>
+        <div class="grid two"><div class="diagram-box"><strong>Before the weight changes</strong><span>Urgent subject: +2<br>Suspicious link: +4</span><span class="diagram-result">Same message → score 6</span></div><div class="diagram-box"><strong>After the weight changes</strong><span>Urgent subject: +1<br>Suspicious link: +4</span><span class="diagram-result">Same message → score 5</span></div></div>
+        <p>In this illustration, a rule flags any score of 6 or higher. Lowering one weight changes how the same input is classified. The weights and cutoff are numbers chosen for the classroom. In a modern language model, many learned weights interact in layers to score many possible next tokens. Training updates the weights using prediction errors across examples.</p>
+      </figure>
+      <figure class="diagram">
+        <figcaption>Machine learning · How a prediction can improve during training</figcaption>
+        <ol class="diagram-flow">
+          <li><strong>Give an example</strong><span>Start with the prefix “Dear Sam, thank you for your …” from a sample note.</span></li>
+          <li><strong>Predict</strong><span>The model could rate “recent” higher than “kind.”</span></li>
+          <li><strong>Compare</strong><span>The actual note says “kind message,” so “kind” is the target in this example.</span></li>
+          <li><strong>Adjust and repeat</strong><span>Change the numerical settings a little, then use more examples.</span></li>
+        </ol>
+        <p>This diagram shows a simplified next-text training task. Real text is divided into tokens, and real training uses many examples and more than one stage.</p>
+      </figure>
+      <div class="example"><h3>Worked example · A new message</h3><p>After training, someone asks the app to draft a thank-you message for a club volunteer. The model uses its existing settings to produce a reply from that new input. Using a trained model to produce an answer is called <strong>inference</strong>. In a normal chat, a follow-up instruction gives the model new context for inference. It does not retrain the model during that reply.</p><h4>Try it</h4><p>Describe the difference between a developer running many examples to adjust a model and a learner asking that model for a simpler sentence. Which numerical settings are expected to change in each case?</p></div>
+      <figure class="diagram"><figcaption>What changes in training and inference?</figcaption><div class="grid two"><div class="diagram-box"><strong>Training</strong><span>Example text → prediction → comparison → weight update.</span><span class="diagram-result">Result: the model’s settings change.</span></div><div class="diagram-box"><strong>Inference</strong><span>New prompt + existing weights → generated reply.</span><span class="diagram-result">Result: the reply changes with the input.</span></div></div><p>When you clarify a message in a normal chat, you give the model different input during inference. Training is the separate process that changes its learned settings.</p></figure>
+    </section>
+    <section id="response" class="content-section">
+      <h2>3. From prompt to reply</h2>
+      <p>A <strong>large language model</strong> (LLM) is a model trained at scale to work with language. Text is represented as <strong>tokens</strong>, which can be words, parts of words or punctuation. For example, a teaching illustration might show “Open | a | tab | .” Real divisions depend on the tokenizer used by the particular model.</p>
+      <figure class="diagram"><figcaption>Tokenisation splits text into pieces the model can process</figcaption>
+        <div class="diagram-box"><strong>A possible split of “Replay!”</strong><div class="token-row" aria-label="Three illustrated tokens"><code>Re</code><code>play</code><code>!</code></div><span>One written word plus punctuation. Three example pieces.</span></div>
+        <p>The <strong>tokeniser</strong> maps pieces to numbers the model can process, then the system translates the generated pieces back to text. Some tokenisers keep a frequent word together and split an unfamiliar word into smaller pieces. These splits are teaching illustrations, so use your model’s own tokeniser for actual counts.</p>
+        <div class="field" id="token-demo" hidden><label for="token-example">Choose text to see an illustrative split</label><select id="token-example"><option value="short">Open a tab.</option><option value="long">Unhelpful!</option><option value="dash">Room 2 — ready.</option></select><div id="tokens-output" role="status" aria-live="polite"></div><p class="notice">Each box represents a possible token. The separators mark boundaries. A real tokenizer may keep a word whole, include a leading space in a token or choose different boundaries.</p></div>
+      </figure>
+      <p>Your <strong>prompt</strong> is the question, instruction or material you supply. <strong>Context</strong> is the information available to the model for this answer. It can include your prompt, relevant messages from the conversation and information included by the tool. Earlier information may be unavailable in a long conversation, so restate important requirements when needed.</p>
+      <figure class="diagram">
+        <figcaption>How a text model produces an answer</figcaption>
+        <ol class="diagram-flow">
+          <li><strong>Input and context</strong><span>You ask for a beginner explanation. The chat supplies relevant earlier instructions.</span></li>
+          <li><strong>Represent as tokens</strong><span>The system turns the available text into small pieces the model can process.</span></li>
+          <li><strong>Predict and select</strong><span>The model scores possible continuations and a next token is selected.</span></li>
+          <li><strong>Repeat and display</strong><span>The growing response becomes part of the input for the next step. The app displays the output.</span></li>
+        </ol>
+        <p>In many LLMs, these prediction steps create text one token at a time. A model can continue a sentence fluently while making a factual error. Search or other tools may supply extra evidence when the app supports them.</p>
+      </figure>
+      <div class="example"><h3>Worked example · Predict what comes next</h3><p>Start with “I use a browser to open a …” The words “website” and “tab” could both follow. Add “I click the plus beside my current browser tab to open a …” and “new tab” becomes more likely. If the next piece were “new,” the model would use it along with the earlier text when selecting the following piece.</p><h4>Try it</h4><p>Finish “The club meets on …” with two plausible options. Add context that makes one choice more likely. Then say what evidence would establish the actual meeting day.</p></div>
+      <div class="example"><h3>Worked example · Change the audience</h3><p>Start with “Explain a browser tab.” Add “for a first-time computer user, in two short sentences, with an example of switching back to the first tab.” The prompt now gives the model a reader, a length and a behavior it should illustrate. Open a second tab and switch back to test the example.</p><h4>Try it</h4><p>Rewrite “Explain folders” for someone using Windows for the first time. Say which part of your prompt helps the model choose words the person can act on.</p></div>
+    </section>
+    <section id="prompting" class="content-section">
+      <h2>4. Prompt engineering</h2>
+      <p><strong>Prompt engineering</strong> is the practice of writing, testing and revising instructions so the output fits a real need. Start by describing the result you need and supplying the facts. After you see the reply, change one instruction at a time so you can tell what helped.</p>
+      <figure class="diagram">
+        <figcaption>Seven parts of a prompt, built around one job</figcaption>
+        <dl class="prompt-parts">
+          <div><dt>Role</dt><dd>What perspective should the reply take? <strong>Act as the library’s front desk assistant.</strong> It cues clear, courteous wording. The role does not give the model access to the real desk.</dd></div>
+          <div><dt>Task</dt><dd>What action should the model take? <strong>Write a notice about picking up reserved books.</strong> It states the single deliverable.</dd></div>
+          <div><dt>Context</dt><dd>Which facts should the model use? <strong>Pickup is Thursday from 2 to 4 pm at the front desk. Bring your library card.</strong> The draft should use those facts without guessing.</dd></div>
+          <div><dt>Audience</dt><dd>Who will read it? <strong>Write for students who have never collected a reservation.</strong> It encourages plain words and a clear next action.</dd></div>
+          <div><dt>Constraints</dt><dd>What rules must it follow? <strong>Keep it under 55 words. Use only the stated facts. If a detail is missing, leave it out.</strong> You can check the length and compare the claims with the brief.</dd></div>
+          <div><dt>Output format</dt><dd>What should the result look like? <strong>Use a short heading and two labelled lines.</strong> Readers can scan for a time and an action.</dd></div>
+          <div><dt>Examples</dt><dd>What pattern should the result follow? <strong>Use labels like “When: [time]” and “Bring: [item].” Use placeholders as examples of structure.</strong> A short example shows the pattern without adding new facts.</dd></div>
+        </dl>
+        <p>Context supplies facts. Audience tells the model whom to address. Constraints limit what it may say. Output format specifies the structure. Add a role or example when it gives information the other parts do not already provide.</p>
+      </figure>
+      <div class="grid three">
+        <article class="card"><h3>Simple task</h3><p>“List three names for a reading club.” A task is enough for open-ended brainstorming. Review the names before choosing one.</p></article>
+        <article class="card"><h3>Add facts and limits</h3><p>“Write a reminder for Reading Club. We meet Monday at noon in Room 4. Keep it under 30 words and use only these details.” The confirmed facts and limits make the reminder checkable.</p></article>
+        <article class="card"><h3>Use all seven when helpful</h3><p>The library pickup notice below needs to be ready to post. The role and audience shape the language, the facts and constraints protect accuracy, and the format example shows how to make it scannable.</p></article>
+      </div>
+      <h3>Worked example · Build a library pickup notice</h3>
+      <p>The librarian has confirmed Thursday from 2 to 4 pm, the front desk and the requirement to bring a library card. Each stage below shows a written simulation. In a live run, compare replies against these same three facts.</p>
+      <div class="prompt-stages">
+        <article class="example"><h4>1. Vague instruction</h4><p><strong>Instruction.</strong> Write a library notice.</p><p class="sample">Visit the library on Friday to pick up your items before 5 pm.</p><p>The task is broad and the writer has no facts. Compare the invented day and time with the actual brief.</p></article>
+        <article class="example"><h4>2. Add task and context</h4><p><strong>Instruction.</strong> Write a notice about reserved library books. Pickup is Thursday from 2 to 4 pm at the front desk. Students must bring their library card.</p><p class="sample">Reserved books may be collected Thursday from 2 to 4 pm at the front desk. Students must bring their library card.</p><p>The facts and purpose are now visible. A reader still has to find the action in a paragraph.</p></article>
+        <article class="example"><h4>3. Add role, audience and constraints</h4><p><strong>Instruction.</strong> Act as the library’s front desk assistant. Write for students collecting their first reservation. Use only the facts above and stay under 55 words.</p><p class="sample">Pick up your reserved books at the front desk on Thursday from 2 to 4 pm. Bring your library card.</p><p>The draft uses ordinary words and an action. It depends on the earlier facts being present in the conversation.</p></article>
+        <article class="example"><h4>4. Add format and an example</h4><p><strong>Instruction.</strong> Use a short heading and two labelled lines. Follow this pattern: “When: [time]” and “Bring: [item].” Keep the front desk location in the heading and use the confirmed details.</p><p class="sample">Collect your reserved books at the front desk
+When: Thursday, 2–4 pm
+Bring: Your library card</p><p>The format is easy to scan. Read the result against the same source facts and remove anything that cannot be verified.</p></article>
+      </div>
+      <p>To test this in a fresh chat, combine the confirmed facts and the useful instructions into one prompt. Before using the reply, check the day, time, place and item. Here the missing information includes what happens when a student arrives late. Leave it out or ask the librarian.</p>
+      <div class="callout"><h3>Now build a prompt independently</h3><p>Use the new lost-property brief in the Practice Lab. Decide which parts belong in your prompt and explain one revision. The task gives facts and success criteria so you can check your work.</p><a class="button secondary" href="lab.html#prompt-challenge">Open the independent prompt task →</a></div>
+    </section>
+    <section id="tools" class="content-section">
+      <h2>5. Applications and tools for beginners</h2>
+      <p>Start by choosing the result you want. If you need a simple explanation, start with a text assistant. If you need sources, start with a research tool and open the sources it returns. If you need a visual layout, start with a design tool and inspect the final design.</p>
+      <div class="grid two">
+        <article class="card"><h3><a href="reference.html#chatgpt">ChatGPT walkthrough</a></h3><p>Draft or revise an explanation, message or plan in a chat.</p></article>
+        <article class="card"><h3><a href="reference.html#perplexity">Perplexity walkthrough</a></h3><p>Explore a research question and follow links to inspect the evidence.</p></article>
+        <article class="card"><h3><a href="reference.html#claude">Claude walkthrough</a></h3><p>Summarize supplied notes or revise text while comparing it with the original.</p></article>
+        <article class="card"><h3><a href="reference.html#canva">Canva walkthrough</a></h3><p>Start and edit a poster, slide or graphic using design features and, where available, AI assistance.</p></article>
+      </div>
+      <p>Several tools can handle the same task. In this lesson, choose the one whose available features best match the output you need.</p>
+      <div class="actions"><a class="button secondary" href="reference.html#applications">Explore nine application cases</a><a class="button secondary" href="reference.html#walkthroughs">Open the four tool walkthroughs</a></div>
+    </section>
+    <section id="review" class="content-section">
+      <h2>6. When a draft needs human review</h2>
+      <p>A text model is trained to produce likely language. The words can sound convincing even when a claim is false, outdated or unsupported. A fact or source the tool confidently invents is often called a <strong>hallucination</strong>. An absent fact stays unknown until you have evidence for it.</p>
+      <figure class="diagram">
+        <figcaption>Human review turns a draft into a usable message</figcaption>
+        <ol class="diagram-flow">
+          <li><strong>Read the brief</strong><span>The club meets at 3 pm in Room 2. The brief gives no fee.</span></li>
+          <li><strong>Mark claims</strong><span>A generated message includes “Pay ₦2,000 at the door.”</span></li>
+          <li><strong>Check each claim</strong><span>Match the time and place to the brief. Flag the unsupported fee.</span></li>
+          <li><strong>Edit or ask</strong><span>Remove the fee from the draft and ask the organizer if it matters.</span></li>
+        </ol>
+        <p>Write down what you checked and where you checked it. The model’s confidence is separate from the quality of the evidence.</p>
+      </figure>
+      <div class="example"><h3>Worked example · Bias and privacy</h3><p>A draft for “students interested in coding” only shows boys as club leaders and copies real learner contact details from notes. The repeated portrayal is an example of <strong>bias</strong>, an unfair pattern or assumption that can affect who feels included. Ask for examples with different students in lead roles and review the revised wording. Replace actual personal data with fictional details before sending any material to an external tool. Use human judgement about where to publish the result and credit AI help when required.</p><h4>Try it</h4><p>Draft one sentence asking for a wider range of examples. Identify one detail you would remove before sharing a class notice with an AI tool, and say why.</p></div>
+      <h3>Check more than factual accuracy</h3><p><strong>Misinformation.</strong> An old event flyer may describe a date that once was correct. Check the date, edition and publisher before repeating a claim. Ask which source would actually settle the question.</p>
+      <p><strong>Copyright and permission.</strong> A generated poster, voice clip or video can resemble someone else’s work or likeness. Use material you have permission to use, review the tool and school’s rules before publication, and keep track of the origin of any images, music or quotes you include.</p>
+      <p><strong>Academic integrity.</strong> In this course, label live and simulated outputs, keep copies of early drafts and explain your own changes. For work in another class, ask what AI help is permitted and follow the instructor’s disclosure rules. You are responsible for what you submit.</p>
+      <p><strong>Sensitive information and important decisions.</strong> A class register, medical record or customer order may contain information that belongs to someone else. Use fictional examples in class and follow your organisation’s rules for approved tools and private records. If a draft can affect someone’s grade, access to a service or safety, the person responsible should check the evidence and make the decision. Identify who owns a photo, recording or document before uploading or republishing it, and keep track of permissions.</p>
+    </section>
+    <section id="check" class="content-section">
+      <h2>Practice quiz</h2><p>Choose an answer for each question, then check your reasoning. This quiz gives feedback after you submit. The <a href="lab.html#assessment">marked assessment</a> is in the workbook.</p>
+      <form id="knowledge-check">
+      <fieldset data-question data-correct="1" data-explanation="The reply is newly drafted content. Filtering assigns a label and a calculator applies a fixed rule."><legend>1. Which tool output is an example of generation?</legend>
+        <label class="option"><input type="radio" name="q1" value="0"> Assigning an email to the spam folder</label>
+        <label class="option"><input type="radio" name="q1" value="1"> Writing an email reply from a short brief</label>
+        <label class="option"><input type="radio" name="q1" value="2"> Adding two numbers in a basic calculator</label>
+        <p class="feedback" data-feedback aria-live="polite"></p>
+      </fieldset>
+      <fieldset data-question data-correct="0" data-explanation="Many language models produce one token at a time. A source in the output still needs checking."><legend>2. What does a text model do during generation?</legend>
+        <label class="option"><input type="radio" name="q2" value="0"> Produces the next small piece of text using the context</label>
+        <label class="option"><input type="radio" name="q2" value="1"> Looks up a verified answer every time</label>
+        <label class="option"><input type="radio" name="q2" value="2"> Checks each statement against an official source</label>
+        <p class="feedback" data-feedback aria-live="polite"></p>
+      </fieldset>
+      <fieldset data-question data-correct="2" data-explanation="A research assistant can surface sources. Open the pages and confirm what they support."><legend>3. Your class wants to investigate a claim using source links. What is the best first step?</legend>
+        <label class="option"><input type="radio" name="q3" value="0"> Ask a chatbot to invent references</label>
+        <label class="option"><input type="radio" name="q3" value="1"> Open a visual design editor and choose a template</label>
+        <label class="option"><input type="radio" name="q3" value="2"> Use a research assistant and open the cited pages to check the claim</label>
+        <p class="feedback" data-feedback aria-live="polite"></p>
+      </fieldset>
+      <fieldset data-question data-correct="1" data-explanation="The brief establishes neither a fee nor that the event is free. Ask the organizer if a fee matters."><legend>4. A draft says you must pay ₦2,000 for an event. The brief lists no fee. What should you do?</legend>
+        <label class="option"><input type="radio" name="q4" value="0"> Keep it because the draft sounds confident</label>
+        <label class="option"><input type="radio" name="q4" value="1"> Remove the fee and ask the organizer if payment matters</label>
+        <label class="option"><input type="radio" name="q4" value="2"> Tell the tool the event is definitely free</label>
+        <p class="feedback" data-feedback aria-live="polite"></p>
+      </fieldset>
+      <fieldset data-question data-correct="2" data-explanation="The last prompt states the task, audience, format and example requirement."><legend>5. Which prompt gives the model the clearest task?</legend>
+        <label class="option"><input type="radio" name="q5" value="0"> Write anything interesting about devices</label>
+        <label class="option"><input type="radio" name="q5" value="1"> Write a device paragraph</label>
+        <label class="option"><input type="radio" name="q5" value="2"> Explain a browser tab in two sentences for a first-time user. Include one example.</label>
+        <p class="feedback" data-feedback aria-live="polite"></p>
+      </fieldset>
+      <fieldset data-question data-correct="1" data-explanation="Your instruction changes what the model receives for this answer. Training is a separate process."><legend>6. When you add ‘My audience is eight-year-olds’ to a chat, what changed?</legend>
+        <label class="option"><input type="radio" name="q6" value="0"> The training of the model immediately restarted</label>
+        <label class="option"><input type="radio" name="q6" value="1"> The context for the next response changed</label>
+        <label class="option"><input type="radio" name="q6" value="2"> All future users get answers intended for eight-year-olds</label>
+        <p class="feedback" data-feedback aria-live="polite"></p>
+      </fieldset>
+      <fieldset data-question data-correct="2" data-explanation="Check factual details and readability in the final design at its intended size."><legend>7. Which check best fits an AI-designed poster?</legend>
+        <label class="option"><input type="radio" name="q7" value="0"> Only check that the background looks attractive</label>
+        <label class="option"><input type="radio" name="q7" value="1"> Assume the generator checked the final words</label>
+        <label class="option"><input type="radio" name="q7" value="2"> Read the headline and event details at the size people will see</label>
+        <p class="feedback" data-feedback aria-live="polite"></p>
+      </fieldset>
+      <fieldset data-question data-correct="0" data-explanation="Look for an unfair pattern in the examples and revise the brief or select alternatives."><legend>8. What would you do if examples of software learners always showed the same group of people?</legend>
+        <label class="option"><input type="radio" name="q8" value="0"> Describe the pattern and invite a wider range of examples using relevant criteria</label>
+        <label class="option"><input type="radio" name="q8" value="1"> Ask for more of the same examples</label>
+        <label class="option"><input type="radio" name="q8" value="2"> Remove the learning objective from the task</label>
+        <p class="feedback" data-feedback aria-live="polite"></p>
+      </fieldset>
+      <div class="actions"><button class="button primary" type="submit">Check answers</button><button class="button secondary" type="reset">Reset</button></div>
+      <p id="quiz-score" class="feedback" role="status"></p>
+      </form>
+      <noscript><p class="notice">The quiz needs JavaScript to score your choices. You can still discuss them with your instructor.</p></noscript>
+      <div class="actions"><a class="button primary" href="lab.html">Continue to the Practice Lab →</a></div>
+    </section>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="shell foot-inner"><strong>Innovate with Generative AI</strong><span>Companion teaching materials · Aptech module IGAI</span><a href="#main">Back to top ↑</a></div></footer>
+</body>
+</html>
