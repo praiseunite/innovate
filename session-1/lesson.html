@@ -21,6 +21,26 @@
       <span class="session-picker-label">Select a session</span>
       <a href="../session-1/index.html" aria-current="true">Session 1</a>
       <a href="../session-2/index.html">Session 2</a>
+      <a href="../session-3/index.html">Session 3</a>
+      <a href="../session-4/index.html">Session 4</a>
+      <a href="../session-5/index.html">Session 5</a>
+      <a href="../session-6/index.html">Session 6</a>
+      <a href="../session-7/index.html">Session 7</a>
+      <a href="../session-8/index.html">Session 8</a>
+      <a href="../session-9/index.html">Session 9</a>
+      <a href="../session-10/index.html">Session 10</a>
+      <a href="../session-11/index.html">Session 11</a>
+      <a href="../session-12/index.html">Session 12</a>
+      <a href="../session-13/index.html">Session 13</a>
+      <a href="../session-14/index.html">Session 14</a>
+      <a href="../session-15/index.html">Session 15</a>
+      <a href="../capstone/index.html">Capstone</a>
+      <a href="../workshop-review/index.html">Content review</a>
+      <a href="../workshop-workflow/index.html">Reusable workflows</a>
+      <a href="../workshop-audience/index.html">Audience adaptation</a>
+      <a href="../workshop-feedback/index.html">Audience feedback</a>
+      <a href="../workshop-evidence/index.html">Source-grounded briefs</a>
+      <a href="../workshop-faq/index.html">Source-grounded FAQs</a>
     </nav>
   </div>
   <main id="main" class="shell">
@@ -55,7 +75,7 @@
       <div class="example"><h3>Worked example · Turn a signal up or down</h3><p>In a toy spam model, an urgent subject line adds 2 points and a suspicious link adds 4. A message containing both scores 6. Suppose the model keeps flagging legitimate class deadlines because of the word “urgent.” Training examples showing this error can lead it to reduce that first weight. With weights of 1 and 4, the same two clues now score 5. Real training uses mathematical measures of prediction error and updates many parameters across many examples.</p><h4>Try it</h4><p>Predict the new score for a message with only an urgent subject. Then describe what sort of training example might help the model learn that urgency can be legitimate.</p></div>
       <figure class="diagram"><figcaption>How one weight changes a prediction in a toy model</figcaption>
         <div class="grid two"><div class="diagram-box"><strong>Before the weight changes</strong><span>Urgent subject: +2<br>Suspicious link: +4</span><span class="diagram-result">Same message → score 6</span></div><div class="diagram-box"><strong>After the weight changes</strong><span>Urgent subject: +1<br>Suspicious link: +4</span><span class="diagram-result">Same message → score 5</span></div></div>
-        <p>In this illustration, a rule flags any score of 6 or higher. Lowering one weight changes how the same input is classified. The weights and cutoff are numbers chosen for the classroom. In a modern language model, many learned weights interact in layers to score many possible next tokens. Training updates the weights using prediction errors across examples.</p>
+        <p>In this illustration, a rule flags any score of 6 or higher. Lowering one weight changes how the same input is classified. The weights and cutoff are numbers chosen for the classroom. In a modern language model, many learned weights interact in layers (stages of calculation, one feeding the next) to score many possible next pieces of text, called tokens (see section 3). Training updates the weights using prediction errors across examples.</p>
       </figure>
       <figure class="diagram">
         <figcaption>Machine learning · How a prediction can improve during training</figcaption>
@@ -72,13 +92,25 @@
     </section>
     <section id="response" class="content-section">
       <h2>3. From prompt to reply</h2>
-      <p>A <strong>large language model</strong> (LLM) is a model trained at scale to work with language. Text is represented as <strong>tokens</strong>, which can be words, parts of words or punctuation. For example, a teaching illustration might show “Open | a | tab | .” Real divisions depend on the tokenizer used by the particular model.</p>
+      <p>A <strong>large language model</strong> (LLM) is a model trained on a very large amount of text so it can work with language. ChatGPT, Claude and Gemini are apps built on LLMs. Text is represented as <strong>tokens</strong>, which can be words, parts of words or punctuation. For example, a teaching illustration might show “Open | a | tab | .” Real divisions depend on the tokeniser used by the particular model.</p>
       <figure class="diagram"><figcaption>Tokenisation splits text into pieces the model can process</figcaption>
         <div class="diagram-box"><strong>A possible split of “Replay!”</strong><div class="token-row" aria-label="Three illustrated tokens"><code>Re</code><code>play</code><code>!</code></div><span>One written word plus punctuation. Three example pieces.</span></div>
         <p>The <strong>tokeniser</strong> maps pieces to numbers the model can process, then the system translates the generated pieces back to text. Some tokenisers keep a frequent word together and split an unfamiliar word into smaller pieces. These splits are teaching illustrations, so use your model’s own tokeniser for actual counts.</p>
-        <div class="field" id="token-demo" hidden><label for="token-example">Choose text to see an illustrative split</label><select id="token-example"><option value="short">Open a tab.</option><option value="long">Unhelpful!</option><option value="dash">Room 2 — ready.</option></select><div id="tokens-output" role="status" aria-live="polite"></div><p class="notice">Each box represents a possible token. The separators mark boundaries. A real tokenizer may keep a word whole, include a leading space in a token or choose different boundaries.</p></div>
+                <svg viewBox="0 0 640 150" role="img" aria-label="The text Replay! split into three token chips: Re, play and exclamation mark. Each chip points down to a made-up ID number, 3561, 1514 and 0. The numbers go into the model box." style="display:block;width:100%;height:auto;max-width:46rem;margin:.6rem auto;background:#fff;border:1px solid #d3ded4;border-radius:.55rem">
+          <text x="20" y="34" font-size="13" font-weight="700" fill="#122c2b">Text</text><text x="20" y="94" font-size="13" font-weight="700" fill="#122c2b">Token IDs</text>
+          <rect x="120" y="14" width="80" height="32" rx="6" fill="#d9f4a9" stroke="#9ac45c"/><text x="160" y="35" text-anchor="middle" font-size="15" font-family="Consolas, monospace" fill="#122c2b">Re</text>
+          <rect x="210" y="14" width="90" height="32" rx="6" fill="#e3eff9" stroke="#8cb6db"/><text x="255" y="35" text-anchor="middle" font-size="15" font-family="Consolas, monospace" fill="#122c2b">play</text>
+          <rect x="310" y="14" width="50" height="32" rx="6" fill="#fff4d6" stroke="#d9a520"/><text x="335" y="35" text-anchor="middle" font-size="15" font-family="Consolas, monospace" fill="#122c2b">!</text>
+          <g stroke="#495e5b" stroke-width="1.5"><line x1="160" y1="48" x2="160" y2="74"/><line x1="255" y1="48" x2="255" y2="74"/><line x1="335" y1="48" x2="335" y2="74"/></g>
+          <text x="160" y="96" text-anchor="middle" font-size="15" font-weight="700" fill="#084638">3561</text><text x="255" y="96" text-anchor="middle" font-size="15" font-weight="700" fill="#084638">1514</text><text x="335" y="96" text-anchor="middle" font-size="15" font-weight="700" fill="#084638">0</text>
+          <path d="M380 90 h90" stroke="#106657" stroke-width="2.5"/><polygon points="470,84 482,90 470,96" fill="#106657"/>
+          <rect x="490" y="62" width="130" height="56" rx="10" fill="#193d34"/><text x="555" y="95" text-anchor="middle" font-size="14" font-weight="700" fill="#d9f4a9">Model</text>
+          <text x="20" y="138" font-size="12" fill="#495e5b">The model only ever sees numbers. The ID numbers here are made up for teaching; each tokeniser has its own list.</text>
+        </svg>
+<div class="field" id="token-demo" hidden><label for="token-example">Choose text to see an illustrative split</label><select id="token-example"><option value="short">Open a tab.</option><option value="long">Unhelpful!</option><option value="dash">Room 2 — ready.</option></select><div id="tokens-output" role="status" aria-live="polite"></div><p class="notice">Each box represents a possible token. The separators mark boundaries. A real tokeniser may keep a word whole, include a leading space in a token or choose different boundaries.</p></div>
       </figure>
       <p>Your <strong>prompt</strong> is the question, instruction or material you supply. <strong>Context</strong> is the information available to the model for this answer. It can include your prompt, relevant messages from the conversation and information included by the tool. Earlier information may be unavailable in a long conversation, so restate important requirements when needed.</p>
+      <p>The limit on how much text a model can consider at one time is called its <strong>context window</strong>. Think of it as the model’s desk: only what fits on the desk is used for this reply. In a very long chat, the oldest messages may slide off the desk, which is why a model can “forget” an instruction you gave at the start.</p>
       <figure class="diagram">
         <figcaption>How a text model produces an answer</figcaption>
         <ol class="diagram-flow">
@@ -89,7 +121,36 @@
         </ol>
         <p>In many LLMs, these prediction steps create text one token at a time. A model can continue a sentence fluently while making a factual error. Search or other tools may supply extra evidence when the app supports them.</p>
       </figure>
-      <div class="example"><h3>Worked example · Predict what comes next</h3><p>Start with “I use a browser to open a …” The words “website” and “tab” could both follow. Add “I click the plus beside my current browser tab to open a …” and “new tab” becomes more likely. If the next piece were “new,” the model would use it along with the earlier text when selecting the following piece.</p><h4>Try it</h4><p>Finish “The club meets on …” with two plausible options. Add context that makes one choice more likely. Then say what evidence would establish the actual meeting day.</p></div>
+            <figure class="diagram svg-figure">
+        <figcaption>Inside one prediction step: the model scores possible next tokens</figcaption>
+        <svg viewBox="0 0 640 318" role="img" aria-label="The prompt I click the plus beside my browser tab to open a new goes into the model. The model gives scores to possible next words: tab 71 percent, window 18 percent, page 7 percent, book 1 percent. Tab is picked, added to the end of the text, and the loop repeats for the next word.">
+          <rect x="16" y="20" width="250" height="78" rx="8" fill="#f7f8f2" stroke="#d3ded4"/>
+          <text x="28" y="42" font-size="12" font-weight="700" fill="#495e5b">TEXT SO FAR</text>
+          <text x="28" y="64" font-size="13" fill="#122c2b">“I click the plus beside my</text><text x="28" y="82" font-size="13" fill="#122c2b">browser tab to open a new …”</text>
+          <path d="M266 59 h34" stroke="#106657" stroke-width="2.5"/><polygon points="300,53 312,59 300,65" fill="#106657"/>
+          <rect x="316" y="30" width="80" height="58" rx="10" fill="#193d34"/><text x="356" y="64" text-anchor="middle" font-size="14" font-weight="700" fill="#d9f4a9">Model</text>
+          <path d="M396 59 h20" stroke="#106657" stroke-width="2.5"/><polygon points="416,53 428,59 416,65" fill="#106657"/>
+          <text x="434" y="26" font-size="12" font-weight="700" fill="#495e5b">SCORES FOR THE NEXT TOKEN</text>
+          <g font-size="13" fill="#122c2b">
+            <text x="434" y="50">tab</text><rect x="490" y="38" width="107" height="16" rx="3" fill="#106657"/><text x="602" y="51" font-weight="700">71%</text>
+            <text x="434" y="74">window</text><rect x="490" y="62" width="27" height="16" rx="3" fill="#8cb6db"/><text x="522" y="75">18%</text>
+            <text x="434" y="98">page</text><rect x="490" y="86" width="11" height="16" rx="3" fill="#8cb6db"/><text x="506" y="99">7%</text>
+            <text x="434" y="122">book</text><rect x="490" y="110" width="2" height="16" rx="1" fill="#8cb6db"/><text x="497" y="123">1%</text>
+          </g>
+          <rect x="300" y="150" width="200" height="40" rx="8" fill="#d9f4a9" stroke="#9ac45c"/><text x="400" y="175" text-anchor="middle" font-size="14" font-weight="700" fill="#084638">Pick one: “tab”</text>
+          <path d="M520 130 C 560 150, 540 170, 504 170" fill="none" stroke="#106657" stroke-width="2"/><polygon points="506,164 496,170 506,176" fill="#106657"/>
+          <path d="M300 170 C 140 170, 120 140, 140 102" fill="none" stroke="#106657" stroke-width="2" stroke-dasharray="6 4"/><polygon points="134,106 140,96 146,106" fill="#106657"/>
+          <text x="40" y="150" font-size="12" font-weight="700" fill="#084638">Add it to the text,</text><text x="40" y="166" font-size="12" font-weight="700" fill="#084638">then repeat for the</text><text x="40" y="182" font-size="12" font-weight="700" fill="#084638">next token</text>
+          <rect x="16" y="208" width="608" height="100" rx="8" fill="#fff4d6" stroke="#d9a520"/>
+          <text x="30" y="232" font-size="13" font-weight="700" fill="#5c4300">Why the same prompt can give a different answer</text>
+          <text x="30" y="252" font-size="12" fill="#5c4300">The app does not always pick the top score. It often picks with a little randomness,</text>
+          <text x="30" y="268" font-size="12" fill="#5c4300">so “window” is sometimes chosen. A setting often called temperature controls this:</text>
+          <text x="30" y="284" font-size="12" fill="#5c4300">low temperature = more predictable, high = more varied.</text>
+          <text x="30" y="300" font-size="11" fill="#5c4300" font-style="italic">The percentages in this picture are illustrative, not from a real model.</text>
+        </svg>
+        <p>A reply of 100 words is built by repeating this step well over 100 times. The model is choosing <em>likely</em> words, not looking up <em>true</em> facts, which is why a fluent answer can still be wrong (see “hallucination” in section 6).</p>
+      </figure>
+<div class="example"><h3>Worked example · Predict what comes next</h3><p>Start with “I use a browser to open a …” The words “website” and “tab” could both follow. Add “I click the plus beside my current browser tab to open a …” and “new tab” becomes more likely. If the next piece were “new,” the model would use it along with the earlier text when selecting the following piece.</p><h4>Try it</h4><p>Finish “The club meets on …” with two plausible options. Add context that makes one choice more likely. Then say what evidence would establish the actual meeting day.</p></div>
       <div class="example"><h3>Worked example · Change the audience</h3><p>Start with “Explain a browser tab.” Add “for a first-time computer user, in two short sentences, with an example of switching back to the first tab.” The prompt now gives the model a reader, a length and a behavior it should illustrate. Open a second tab and switch back to test the example.</p><h4>Try it</h4><p>Rewrite “Explain folders” for someone using Windows for the first time. Say which part of your prompt helps the model choose words the person can act on.</p></div>
     </section>
     <section id="prompting" class="content-section">
@@ -108,7 +169,31 @@
         </dl>
         <p>Context supplies facts. Audience tells the model whom to address. Constraints limit what it may say. Output format specifies the structure. Add a role or example when it gives information the other parts do not already provide.</p>
       </figure>
-      <div class="grid three">
+            <figure class="diagram svg-figure">
+        <figcaption>One finished prompt, colour-coded by part</figcaption>
+        <svg viewBox="0 0 640 300" role="img" aria-label="The full library pickup prompt with each sentence highlighted in a colour that matches a label: role, task, context, audience, constraints, output format and example.">
+          <g font-size="13">
+          <rect x="16" y="16" width="430" height="26" rx="4" fill="#e3eff9"/><text x="26" y="34" fill="#122c2b">Act as the library’s front desk assistant.</text>
+          <rect x="16" y="50" width="430" height="26" rx="4" fill="#d9f4a9"/><text x="26" y="68" fill="#122c2b">Write a notice about picking up reserved books.</text>
+          <rect x="16" y="84" width="430" height="44" rx="4" fill="#fff4d6"/><text x="26" y="102" fill="#122c2b">Pickup is Thursday from 2 to 4 pm at the front desk.</text><text x="26" y="120" fill="#122c2b">Bring your library card.</text>
+          <rect x="16" y="136" width="430" height="26" rx="4" fill="#f3e2f7"/><text x="26" y="154" fill="#122c2b">Write for students who have never collected a reservation.</text>
+          <rect x="16" y="170" width="430" height="44" rx="4" fill="#fde2dc"/><text x="26" y="188" fill="#122c2b">Keep it under 55 words. Use only the stated facts.</text><text x="26" y="206" fill="#122c2b">If a detail is missing, leave it out.</text>
+          <rect x="16" y="222" width="430" height="26" rx="4" fill="#e9f1ea"/><text x="26" y="240" fill="#122c2b">Use a short heading and two labelled lines.</text>
+          <rect x="16" y="256" width="430" height="26" rx="4" fill="#ececec"/><text x="26" y="274" fill="#122c2b">Use labels like “When: [time]” and “Bring: [item].”</text>
+          </g>
+          <g font-size="13" font-weight="700">
+          <text x="462" y="34" fill="#164873">◀ Role · who is speaking</text>
+          <text x="462" y="68" fill="#3f6b12">◀ Task · the one job</text>
+          <text x="462" y="110" fill="#5c4300">◀ Context · the facts</text>
+          <text x="462" y="154" fill="#6b2a7d">◀ Audience · who reads it</text>
+          <text x="462" y="196" fill="#8c2612">◀ Constraints · the rules</text>
+          <text x="462" y="240" fill="#084638">◀ Output format · the shape</text>
+          <text x="462" y="274" fill="#444">◀ Example · the pattern</text>
+          </g>
+        </svg>
+        <p>You do not need all seven parts every time. Task and context matter most; add the others when they change the result.</p>
+      </figure>
+<div class="grid three">
         <article class="card"><h3>Simple task</h3><p>“List three names for a reading club.” A task is enough for open-ended brainstorming. Review the names before choosing one.</p></article>
         <article class="card"><h3>Add facts and limits</h3><p>“Write a reminder for Reading Club. We meet Monday at noon in Room 4. Keep it under 30 words and use only these details.” The confirmed facts and limits make the reminder checkable.</p></article>
         <article class="card"><h3>Use all seven when helpful</h3><p>The library pickup notice below needs to be ready to post. The role and audience shape the language, the facts and constraints protect accuracy, and the format example shows how to make it scannable.</p></article>
@@ -151,12 +236,35 @@ Bring: Your library card</p><p>The format is easy to scan. Read the result again
         </ol>
         <p>Write down what you checked and where you checked it. The model’s confidence is separate from the quality of the evidence.</p>
       </figure>
+      <figure class="diagram svg-figure">
+        <figcaption>What “checking a draft” looks like on the page</figcaption>
+        <svg viewBox="0 0 640 232" role="img" aria-label="A generated club reminder with three claims marked. 3 pm and Room 2 are ticked green because they match the brief. Pay 2,000 naira at the door is circled red and labelled not in the brief, remove or ask the organiser.">
+          <rect x="16" y="16" width="400" height="130" rx="8" fill="#fff" stroke="#d3ded4"/>
+          <text x="32" y="44" font-size="14" font-weight="700" fill="#122c2b">Chess Club this Friday!</text>
+          <text x="32" y="74" font-size="14" fill="#122c2b">Join us at <tspan font-weight="700" fill="#194d1e">3 pm</tspan> in <tspan font-weight="700" fill="#194d1e">Room 2</tspan>.</text>
+          <text x="32" y="104" font-size="14" fill="#122c2b">Pay ₦2,000 at the door.</text>
+          <text x="32" y="130" font-size="14" fill="#122c2b">Everyone welcome.</text>
+          <ellipse cx="110" cy="99" rx="92" ry="17" fill="none" stroke="#c03a22" stroke-width="2.5"/>
+          <text x="104" y="58" font-size="14" fill="#194d1e" font-weight="700">✔</text><text x="166" y="58" font-size="14" fill="#194d1e" font-weight="700">✔</text>
+          <path d="M204 100 C 300 110, 380 160, 430 162" fill="none" stroke="#c03a22" stroke-width="2"/>
+          <rect x="434" y="140" width="196" height="80" rx="8" fill="#fde2dc" stroke="#c03a22"/>
+          <text x="444" y="162" font-size="12" font-weight="700" fill="#8c2612">Not in the brief!</text><text x="444" y="180" font-size="12" fill="#8c2612">Possible hallucination:</text><text x="444" y="196" font-size="12" fill="#8c2612">remove it or ask the</text><text x="444" y="210" font-size="12" fill="#8c2612">organiser.</text>
+          <rect x="434" y="40" width="190" height="56" rx="8" fill="#e8f5e9" stroke="#194d1e"/>
+          <text x="444" y="62" font-size="12" font-weight="700" fill="#194d1e">Matches the brief</text><text x="444" y="80" font-size="12" fill="#194d1e">Time and room confirmed</text>
+          <text x="16" y="176" font-size="12" fill="#495e5b">Tick what matches the brief. Circle what you cannot find in it.</text>
+        </svg>
+      </figure>
       <div class="example"><h3>Worked example · Bias and privacy</h3><p>A draft for “students interested in coding” only shows boys as club leaders and copies real learner contact details from notes. The repeated portrayal is an example of <strong>bias</strong>, an unfair pattern or assumption that can affect who feels included. Ask for examples with different students in lead roles and review the revised wording. Replace actual personal data with fictional details before sending any material to an external tool. Use human judgement about where to publish the result and credit AI help when required.</p><h4>Try it</h4><p>Draft one sentence asking for a wider range of examples. Identify one detail you would remove before sharing a class notice with an AI tool, and say why.</p></div>
       <h3>Check more than factual accuracy</h3><p><strong>Misinformation.</strong> An old event flyer may describe a date that once was correct. Check the date, edition and publisher before repeating a claim. Ask which source would actually settle the question.</p>
       <p><strong>Copyright and permission.</strong> A generated poster, voice clip or video can resemble someone else’s work or likeness. Use material you have permission to use, review the tool and school’s rules before publication, and keep track of the origin of any images, music or quotes you include.</p>
       <p><strong>Academic integrity.</strong> In this course, label live and simulated outputs, keep copies of early drafts and explain your own changes. For work in another class, ask what AI help is permitted and follow the instructor’s disclosure rules. You are responsible for what you submit.</p>
       <p><strong>Sensitive information and important decisions.</strong> A class register, medical record or customer order may contain information that belongs to someone else. Use fictional examples in class and follow your organisation’s rules for approved tools and private records. If a draft can affect someone’s grade, access to a service or safety, the person responsible should check the evidence and make the decision. Identify who owns a photo, recording or document before uploading or republishing it, and keep track of permissions.</p>
     </section>
+      <section id="summary" class="content-section">
+        <h2>Key terms and recap</h2>
+        <div class="key-terms"><h3>Key terms</h3><dl><dt>Generative AI</dt><dd>AI that creates new content such as text, images, audio or video.</dd><dt>Model</dt><dd>The trained part of a system that turns input into output. The app you open (the tool) uses one or more models.</dd><dt>Training / inference</dt><dd>Training changes the model’s settings using many examples. Inference is using the finished model to answer you.</dd><dt>Token</dt><dd>A small piece of text (a word, part of a word or punctuation) that the model works with.</dd><dt>Context window</dt><dd>The maximum amount of text the model can consider at one time.</dd><dt>Prompt</dt><dd>The instruction, question and material you give the model.</dd><dt>Hallucination</dt><dd>A confident-sounding claim or source that the model invented.</dd></dl><p class="notice"><a href="../glossary.html">Open the full course glossary →</a></p></div>
+        <div class="recap"><h3>Recap</h3><ol><li>Generative AI predicts likely next tokens; it does not look facts up unless the tool adds search.</li><li>A good prompt gives the task and the facts, then adds audience, rules and format when helpful.</li><li>Always check names, numbers, dates and places against a trusted source before using a draft.</li></ol></div>
+      </section>
     <section id="check" class="content-section">
       <h2>Practice quiz</h2><p>Choose an answer for each question, then check your reasoning. This quiz gives feedback after you submit. The <a href="lab.html#assessment">marked assessment</a> is in the workbook.</p>
       <form id="knowledge-check">

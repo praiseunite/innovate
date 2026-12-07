@@ -165,3 +165,20 @@ progress { width: min(100%, 22rem); height: 1rem; margin-top: .25rem; accent-col
 .session-picker a { display: inline-flex; align-items: center; min-height: 2rem; background: white; border: 1px solid var(--border); padding: .22rem .63rem; }
 .session-picker a:hover { background: #f5fbef; }
 .session-picker a[aria-current] { background: var(--deep); color: white; border-color: var(--deep); }
+
+/* Explanatory SVG figures, key terms and recap (beginner support) */
+.svg-figure svg { display: block; width: 100%; height: auto; max-width: 46rem; margin-inline: auto; background: var(--white); border: 1px solid var(--border); border-radius: .55rem; }
+.svg-figure svg text { font-family: inherit; }
+.svg-figure .fig-note { font-size: .92rem; color: var(--muted); }
+.key-terms { background: var(--white); border: 1px solid var(--border); border-inline-start: 4px solid var(--lime); border-radius: .75rem; padding: 1rem 1.15rem; margin-top: .85rem; }
+.key-terms h3 { margin-top: 0; }
+.key-terms dl { display: grid; grid-template-columns: minmax(8rem, max-content) 1fr; gap: .35rem 1rem; margin: 0; }
+.key-terms dt { font-weight: 750; color: var(--accent-dark); }
+.key-terms dd { margin: 0; }
+.recap { background: var(--wash); border: 1px solid var(--border); border-radius: .75rem; padding: 1rem 1.15rem; margin-top: .85rem; }
+.recap h3 { margin-top: 0; }
+.recap ol { margin-bottom: 0; }
+.how-to { background: var(--white); border: 1px dashed var(--accent); border-radius: .75rem; padding: 1rem 1.15rem; margin-top: .85rem; }
+.how-to h3 { margin-top: 0; }
+@media (max-width: 560px) { .key-terms dl { grid-template-columns: 1fr; } .key-terms dd { margin-bottom: .45rem; } }
+@media print { .svg-figure svg { break-inside: avoid; print-color-adjust: exact; } }

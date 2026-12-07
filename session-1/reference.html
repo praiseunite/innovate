@@ -21,6 +21,26 @@
       <span class="session-picker-label">Select a session</span>
       <a href="../session-1/index.html" aria-current="true">Session 1</a>
       <a href="../session-2/index.html">Session 2</a>
+      <a href="../session-3/index.html">Session 3</a>
+      <a href="../session-4/index.html">Session 4</a>
+      <a href="../session-5/index.html">Session 5</a>
+      <a href="../session-6/index.html">Session 6</a>
+      <a href="../session-7/index.html">Session 7</a>
+      <a href="../session-8/index.html">Session 8</a>
+      <a href="../session-9/index.html">Session 9</a>
+      <a href="../session-10/index.html">Session 10</a>
+      <a href="../session-11/index.html">Session 11</a>
+      <a href="../session-12/index.html">Session 12</a>
+      <a href="../session-13/index.html">Session 13</a>
+      <a href="../session-14/index.html">Session 14</a>
+      <a href="../session-15/index.html">Session 15</a>
+      <a href="../capstone/index.html">Capstone</a>
+      <a href="../workshop-review/index.html">Content review</a>
+      <a href="../workshop-workflow/index.html">Reusable workflows</a>
+      <a href="../workshop-audience/index.html">Audience adaptation</a>
+      <a href="../workshop-feedback/index.html">Audience feedback</a>
+      <a href="../workshop-evidence/index.html">Source-grounded briefs</a>
+      <a href="../workshop-faq/index.html">Source-grounded FAQs</a>
     </nav>
   </div>
   <main id="main" class="shell">
@@ -41,7 +61,22 @@
       <h3>What the model creates at each step</h3>
       <p><strong>Text.</strong> Provide the club facts and a goal. An LLM selects pieces in sequence to build a notice. Adding the audience changes which phrasing is likely. Compare the final notice with the source.</p>
       <p><strong>Image.</strong> Some image generators learn to reverse a process that adds noise to pictures. During generation, the model begins with noise or a noisy representation and refines it over several steps, guided by the description. Ask for a picture with room for a headline, then add the exact event words in a design editor.</p>
-      <p><strong>Audio.</strong> In a typical text-to-speech workflow, the system takes a script and learns or predicts how its words should be spoken, then produces a sound signal. Write a short line, read it aloud and mark any names whose pronunciation needs checking. A music or sound-effects tool can take a description of the sound instead.</p>
+            <figure class="diagram svg-figure">
+        <figcaption>How many image generators work: from noise to picture in steps</figcaption>
+        <svg viewBox="0 0 640 190" role="img" aria-label="Four frames left to right. Frame 1 is random grey speckles labelled step 1 pure noise. Frame 2 shows faint shapes. Frame 3 shows a blurry potted plant. Frame 4 shows a clear potted plant labelled final image. The prompt a potted plant on a table guides every step.">
+          <defs><pattern id="noiseA" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#9aa"/><rect width="4" height="4" fill="#555"/><rect x="4" y="4" width="4" height="4" fill="#ccc"/><rect x="4" width="2" height="2" fill="#333"/></pattern>
+          <pattern id="noiseB" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#b9c4bd"/><rect width="5" height="5" fill="#8a948e" opacity=".6"/></pattern></defs>
+          <rect x="16" y="30" width="130" height="110" rx="6" fill="url(#noiseA)"/>
+          <rect x="172" y="30" width="130" height="110" rx="6" fill="url(#noiseB)"/><ellipse cx="237" cy="80" rx="30" ry="24" fill="#5c7d63" opacity=".45"/><rect x="220" y="104" width="34" height="24" fill="#a05a45" opacity=".35"/>
+          <rect x="328" y="30" width="130" height="110" rx="6" fill="#dfe8df"/><ellipse cx="393" cy="78" rx="30" ry="24" fill="#3b7652" opacity=".75"/><rect x="376" y="102" width="34" height="26" rx="3" fill="#ad5239" opacity=".75"/>
+          <rect x="484" y="30" width="130" height="110" rx="6" fill="#f6f2e6"/><line x1="549" y1="104" x2="549" y2="70" stroke="#174731" stroke-width="3"/><ellipse cx="533" cy="74" rx="18" ry="9" fill="#3b7652" transform="rotate(-20 533 74)"/><ellipse cx="565" cy="66" rx="18" ry="9" fill="#3b7652" transform="rotate(20 565 66)"/><path d="M530 102 h38 l-5 28 h-28 z" fill="#ad5239"/><rect x="500" y="130" width="98" height="4" fill="#8a6a4a"/>
+          <g fill="#106657"><polygon points="150,80 166,85 150,90"/><polygon points="306,80 322,85 306,90"/><polygon points="462,80 478,85 462,90"/></g>
+          <g font-size="12" fill="#122c2b" text-anchor="middle" font-weight="700"><text x="81" y="160">Step 1: pure noise</text><text x="237" y="160">Faint shapes</text><text x="393" y="160">Blurry plant</text><text x="549" y="160">Final image</text></g>
+          <text x="320" y="20" text-anchor="middle" font-size="12" fill="#495e5b">Prompt guiding every step: “a potted plant on a table”</text>
+          <text x="320" y="182" text-anchor="middle" font-size="11" fill="#495e5b">Each step removes a little noise in the direction the prompt describes. Real tools use many more steps.</text>
+        </svg>
+      </figure>
+<p><strong>Audio.</strong> In a typical text-to-speech workflow, the system takes a script and learns or predicts how its words should be spoken, then produces a sound signal. Write a short line, read it aloud and mark any names whose pronunciation needs checking. A music or sound-effects tool can take a description of the sound instead.</p>
       <p><strong>Video.</strong> Some systems turn a prompt or starting image into a sequence of related frames. Motion needs to make sense across those frames. A separate editor can combine the clip, narration and captions. Sketch two cards of an object moving across a room, then describe what a viewer would notice if the object suddenly changed colour.</p>
     </section>
     <section id="applications" class="content-section">
@@ -61,7 +96,39 @@
     <section id="walkthroughs" class="content-section">
       <h2>Four tool walkthroughs</h2>
       <p>Use the ChatGPT walkthrough for the classroom demo. The other three are available for self-study. Features and button names may vary by account. A tool needs internet access for a live run. Each guide includes a worked demonstration and two independent tasks. The classroom examples are written simulations, and the linked labs give offline alternatives.</p>
-      <nav class="subnav" aria-label="Tool walkthroughs"><a href="#chatgpt">ChatGPT</a><a href="#perplexity">Perplexity</a><a href="#claude">Claude</a><a href="#canva">Canva</a></nav>
+            <div class="how-to">
+        <h3>First time using an AI chat tool? Start here</h3>
+        <ol>
+          <li><strong>Open the website</strong> in your browser (for example <em>chatgpt.com</em>, <em>claude.ai</em>, <em>gemini.google.com</em> or <em>perplexity.ai</em>), or use the tool your school has approved.</li>
+          <li><strong>Sign up or log in.</strong> Click <em>Sign up</em> and use an email address or a Google/Microsoft/Apple account. Most tools have a free plan with daily limits. Check your school’s age and privacy rules first.</li>
+          <li><strong>Start a new chat.</strong> Click <em>New chat</em> (usually top-left, sometimes a pencil icon).</li>
+          <li><strong>Type in the message box</strong> at the bottom of the screen, then press <em>Enter</em> or click the arrow (Send) button.</li>
+          <li><strong>Read the reply</strong>, then type a follow-up in the same box to improve it. Never paste passwords, phone numbers or private information.</li>
+        </ol>
+      </div>
+      <figure class="diagram svg-figure">
+        <figcaption>The parts of a typical AI chat screen (simplified drawing, not a real product)</figcaption>
+        <svg viewBox="0 0 640 330" role="img" aria-label="Simplified chat app. Left sidebar with a New chat button and a list of past chats. Main area shows your message in a bubble on the right and the AI reply below it on the left, with numbered source links under the reply. At the bottom is a message box with an attach paper-clip and a send arrow. Labels point to each part.">
+          <rect x="0" y="0" width="640" height="330" rx="10" fill="#f7f8f2" stroke="#d3ded4"/>
+          <rect x="0" y="0" width="150" height="330" rx="10" fill="#e9f1ea"/>
+          <rect x="14" y="16" width="122" height="30" rx="8" fill="#fff" stroke="#106657"/><text x="75" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="#084638">✎ New chat</text>
+          <g font-size="11" fill="#495e5b"><text x="18" y="74">Past chats</text><rect x="14" y="82" width="122" height="20" rx="4" fill="#fff"/><text x="20" y="96">Club reminder</text><rect x="14" y="106" width="122" height="20" rx="4" fill="#fff"/><text x="20" y="120">Explain tabs</text></g>
+          <rect x="330" y="26" width="260" height="40" rx="14" fill="#d9f4a9"/><text x="342" y="44" font-size="12" fill="#122c2b">Explain a browser tab to a first-time</text><text x="342" y="59" font-size="12" fill="#122c2b">user in two sentences.</text>
+          <rect x="170" y="84" width="330" height="60" rx="12" fill="#fff" stroke="#d3ded4"/><text x="182" y="104" font-size="12" fill="#122c2b">A tab keeps a webpage open in your browser.</text><text x="182" y="120" font-size="12" fill="#122c2b">Open a new tab for a second page, then click</text><text x="182" y="136" font-size="12" fill="#122c2b">the first tab to return to it.</text>
+          <rect x="182" y="152" width="26" height="18" rx="9" fill="#e3eff9" stroke="#8cb6db"/><text x="195" y="165" text-anchor="middle" font-size="10" fill="#164873">1</text><rect x="214" y="152" width="26" height="18" rx="9" fill="#e3eff9" stroke="#8cb6db"/><text x="227" y="165" text-anchor="middle" font-size="10" fill="#164873">2</text>
+          <rect x="170" y="262" width="450" height="46" rx="14" fill="#fff" stroke="#106657" stroke-width="1.5"/><text x="200" y="290" font-size="13" fill="#888">Type your message here…</text><text x="178" y="291" font-size="14" fill="#495e5b">📎</text>
+          <circle cx="598" cy="285" r="14" fill="#106657"/><polygon points="592,279 606,285 592,291" fill="#fff"/>
+          <g font-size="12" font-weight="700" fill="#c03a22">
+            <text x="20" y="200">① New chat: start</text><text x="20" y="215">a fresh topic</text>
+            <text x="512" y="100">② Your prompt</text><line x1="560" y1="88" x2="560" y2="68" stroke="#c03a22"/>
+            <text x="512" y="130">③ AI reply</text><line x1="510" y1="126" x2="502" y2="120" stroke="#c03a22"/>
+            <text x="250" y="166">④ Source links (some tools only):</text><text x="250" y="181">open them to check claims</text>
+            <text x="300" y="248">⑤ Message box: type, then click Send ➜</text>
+          </g>
+        </svg>
+        <p class="fig-note">ChatGPT, Claude, Gemini and Perplexity all follow this layout, though icons and colours differ and features change over time.</p>
+      </figure>
+<nav class="subnav" aria-label="Tool walkthroughs"><a href="#chatgpt">ChatGPT</a><a href="#perplexity">Perplexity</a><a href="#claude">Claude</a><a href="#canva">Canva</a></nav>
 
       <article id="chatgpt" class="tool-guide">
         <h3>ChatGPT</h3><p>A conversational tool for drafting, explaining and revising text. A new learner can start with one question, read the reply and send a follow-up with clearer instructions.</p>
@@ -99,7 +166,24 @@
       </article>
       <article id="canva" class="tool-guide">
         <h3>Canva</h3><p>A visual design editor for posters, slides and social graphics. Some accounts offer AI-assisted layout, text or image features. A beginner can make a portrait poster from a brief, edit the text and export a preview.</p>
-        <h4>Find your way around</h4><p>On the start screen create a poster or start from a template. On the canvas, select a text box to edit it. Use the side panel for templates, text and elements, and use zoom to check the whole poster. Where your account offers a prompt-based design tool, use it to get a starting layout. Use Share or Download when you need a copy.</p>
+        <h4>Find your way around</h4><p>On the start screen create a poster or start from a template. On the canvas, select a text box to edit it. Use the side panel for templates, text and elements, and use zoom to check the whole poster. Where your account offers a prompt-based design tool, use it to get a starting layout. Canva’s AI image feature is called <strong>Magic Media</strong>: open <em>Apps</em> in the left panel and search for it. Use Share or Download when you need a copy.</p>
+        <figure class="diagram svg-figure">
+          <figcaption>The Canva editor at a glance (simplified drawing)</figcaption>
+          <svg viewBox="0 0 640 300" role="img" aria-label="Simplified design editor. Left: a narrow menu with Design, Elements, Text, Uploads and Apps, with Magic Media found under Apps. Centre: a portrait poster on the canvas with a selected text box showing resize handles. Top right: Share and Download buttons. Bottom right: zoom control.">
+            <rect x="0" y="0" width="640" height="300" rx="10" fill="#f7f8f2" stroke="#d3ded4"/>
+            <rect x="0" y="0" width="640" height="34" rx="10" fill="#122c2b"/><rect x="548" y="6" width="80" height="22" rx="6" fill="#d9f4a9"/><text x="588" y="21" text-anchor="middle" font-size="12" font-weight="700" fill="#122c2b">Share ⤓</text>
+            <rect x="0" y="34" width="70" height="266" fill="#e9f1ea"/>
+            <g font-size="11" fill="#122c2b" text-anchor="middle"><text x="35" y="64">Design</text><text x="35" y="96">Elements</text><text x="35" y="128">Text</text><text x="35" y="160">Uploads</text></g>
+            <rect x="6" y="176" width="58" height="26" rx="5" fill="#fff" stroke="#c03a22" stroke-width="2"/><text x="35" y="193" text-anchor="middle" font-size="11" font-weight="700" fill="#c03a22">Apps</text>
+            <rect x="70" y="34" width="150" height="266" fill="#fff" stroke="#d3ded4"/><text x="80" y="58" font-size="12" font-weight="700" fill="#122c2b">Apps</text><rect x="80" y="68" width="130" height="24" rx="5" fill="#f3e2f7" stroke="#6b2a7d"/><text x="90" y="85" font-size="11" font-weight="700" fill="#6b2a7d">✦ Magic Media</text><text x="80" y="112" font-size="10" fill="#495e5b">Type a picture description</text><text x="80" y="126" font-size="10" fill="#495e5b">→ Generate → drag the</text><text x="80" y="140" font-size="10" fill="#495e5b">image onto the poster</text>
+            <rect x="320" y="50" width="160" height="226" fill="#fff" stroke="#d3ded4"/><rect x="320" y="50" width="160" height="90" fill="#3b7652" opacity=".6"/>
+            <rect x="334" y="150" width="132" height="42" fill="none" stroke="#106657" stroke-width="2" stroke-dasharray="4 3"/><g fill="#fff" stroke="#106657"><rect x="330" y="146" width="8" height="8"/><rect x="462" y="146" width="8" height="8"/><rect x="330" y="188" width="8" height="8"/><rect x="462" y="188" width="8" height="8"/></g>
+            <text x="400" y="168" text-anchor="middle" font-size="14" font-weight="700" fill="#122c2b">FILE SKILLS</text><text x="400" y="186" text-anchor="middle" font-size="14" font-weight="700" fill="#122c2b">CLINIC</text>
+            <text x="400" y="222" text-anchor="middle" font-size="12" fill="#122c2b">Tuesday · 3 pm</text><text x="400" y="240" text-anchor="middle" font-size="12" fill="#122c2b">Room 2</text>
+            <rect x="560" y="268" width="68" height="20" rx="5" fill="#fff" stroke="#d3ded4"/><text x="594" y="282" text-anchor="middle" font-size="10" fill="#495e5b">− 45% +</text>
+            <g font-size="11" font-weight="700" fill="#c03a22"><text x="486" y="166">◀ Click a text box</text><text x="496" y="180">to edit the words</text><text x="500" y="56">Download / share ▲</text><text x="500" y="260">Zoom out to check ▼</text></g>
+          </svg>
+        </figure>
         <div class="example"><h4>Compare instructions</h4><p><strong>Too broad.</strong> Make a nice poster.</p><p><strong>More specific.</strong> Make a portrait poster for File Skills Clinic. Set the club name as the title, then Tuesday at 3 pm and Room 2. Use high contrast and keep the event text editable.</p><p>The second gives hierarchy and text the designer can check. On the canvas, compare the design with the brief at small size.</p></div>
         <ol><li>Create a poster design. If your class account offers a prompt-based layout feature, open it. Otherwise pick a simple layout and use the instructions as your design brief.</li><li>Use: “Make a portrait poster for File Skills Clinic. Show Tuesday at 3 pm and Room 2. Use a large headline, strong contrast and no fee information.”</li><li>Inspect the design. Correct words in the editable text fields, check the full poster at a small size and export the preview if your instructor asks for it.</li></ol>
         <h4>Simulated output for offline practice</h4><figure class="mini-poster"><figcaption>Example classroom poster layout</figcaption><strong>FILE SKILLS<br>CLINIC</strong><p>Tuesday · 3 pm<br>Room 2</p></figure>

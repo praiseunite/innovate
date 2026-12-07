@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Choose performance metrics, check the maths and propose a fair content test.">
+  <title>Student Lesson | Session 14 | Innovate with Generative AI</title>
+  <link rel="stylesheet" href="../styles.css">
+
+  <script defer src="../course-workbook.js"></script>
+  <script defer src="metrics.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">✦</span><span>Innovate with<br>Generative AI</span></a>
+      <nav aria-label="Main navigation"><a href="../index.html">Course home</a><a href="index.html">Overview</a><a href="lesson.html" aria-current="page">Student Lesson</a><a href="lab.html">Practice Lab</a><a href="lab.html#assessment">Assessment</a></nav>
+    </div>
+  </header>
+  <div class="session-picker-bar">
+    <nav class="shell session-picker" aria-label="Select a session">
+      <span class="session-picker-label">Select a session</span>
+      <a href="../session-1/index.html">Session 1</a>
+      <a href="../session-2/index.html">Session 2</a>
+      <a href="../session-3/index.html">Session 3</a>
+      <a href="../session-4/index.html">Session 4</a>
+      <a href="../session-5/index.html">Session 5</a>
+      <a href="../session-6/index.html">Session 6</a>
+      <a href="../session-7/index.html">Session 7</a>
+      <a href="../session-8/index.html">Session 8</a>
+      <a href="../session-9/index.html">Session 9</a>
+      <a href="../session-10/index.html">Session 10</a>
+      <a href="../session-11/index.html">Session 11</a>
+      <a href="../session-12/index.html">Session 12</a>
+      <a href="../session-13/index.html">Session 13</a>
+      <a href="../session-14/index.html" aria-current="true">Session 14</a>
+      <a href="../session-15/index.html">Session 15</a>
+      <a href="../capstone/index.html">Capstone</a>
+      <a href="../workshop-review/index.html">Content review</a>
+      <a href="../workshop-workflow/index.html">Reusable workflows</a>
+      <a href="../workshop-audience/index.html">Audience adaptation</a>
+      <a href="../workshop-feedback/index.html">Audience feedback</a>
+      <a href="../workshop-evidence/index.html">Source-grounded briefs</a>
+      <a href="../workshop-faq/index.html">Source-grounded FAQs</a>
+    </nav>
+  </div>
+  <main id="main" class="shell" tabindex="-1">
+    <section class="hero page-hero"><p class="eyebrow">SESSION 14 · STUDENT LESSON</p><h1>Use performance data to choose what to test</h1><p class="lead">Find out what each metric measures, then use it to make and check a content decision.</p></section>
+    <div class="content">
+<nav class="subnav" aria-label="On this page"><a href="#outcomes">Outcomes</a><a href="#metrics">Metrics</a><a href="#compare">Compare posts</a><a href="#process">Analysis workflow</a><a href="#quiz">Knowledge check</a></nav>
+      <section id="outcomes" class="content-section">
+        <h2>What you will be able to do</h2>
+        <ul><li>Select a performance metric that fits a goal such as reaching more people, getting interactions or generating link clicks.</li><li>Calculate and interpret two rates and verify an AI-assisted analysis against the source counts.</li><li>Propose one content change, a useful measure of success and a fair comparison.</li></ul>
+      </section>
+      <section id="metrics" class="content-section">
+        <h2>Pick a metric for the goal</h2>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Metric guide"><table><thead><tr><th scope="col">Metric</th><th scope="col">Meaning or calculation</th><th scope="col">What it helps answer</th></tr></thead><tbody>
+<tr><th scope="row">Reach</th><td>Number of distinct accounts that saw the post in the measured period.</td><td>How widely did this post reach different accounts?</td></tr>
+<tr><th scope="row">Impressions</th><td>Number of times the post was displayed, including repeated views.</td><td>How often was it displayed?</td></tr>
+<tr><th scope="row">Engagement rate by reach</th><td>Interactions ÷ reach × 100. Interactions here are reactions, comments and shares.</td><td>How many interactions occurred for every 100 reached accounts?</td></tr>
+<tr><th scope="row">Link click-through rate (CTR) by impressions</th><td>Link clicks ÷ impressions × 100.</td><td>How many link clicks occurred for every 100 displays?</td></tr>
+</tbody></table></div><p><strong>How to read a rate.</strong> A rate is one count divided by another, times 100. The number on top is the <strong>numerator</strong> (what you are counting, e.g. clicks); the number underneath is the <strong>denominator</strong> (what you are counting it out of, e.g. impressions). Always say which denominator you used. Use the same definitions, channel and <strong>observation window</strong> (the length of time you measured, such as the first 24 hours) when comparing posts. Platforms may count actions differently. An engagement rate by reach measures actions per reached account. One account can produce several interactions. If a denominator is zero, report the rate as undefined. If the denominator is missing, report it as unavailable.</p>
+        <p>Reach is unique per post in this table. Adding the reach counts does not tell you how many unique accounts saw the campaign because audiences may overlap. Clicks count link actions. Use separate evidence to claim sign-ups or attendance.</p>
+      </section>
+      <section class="content-section">
+        <figure class="diagram svg-figure">
+          <figcaption>Reach versus impressions</figcaption>
+          <svg viewBox="0 0 640 200" role="img" aria-label="One post shown on three phones belonging to three people. Person 1 sees it once, person 2 sees it once, person 3 sees it twice. Reach equals 3 people, impressions equal 4 displays.">
+            <g fill="#122c2b"><circle cx="90" cy="50" r="16"/><rect x="74" y="70" width="32" height="50" rx="10"/><circle cx="250" cy="50" r="16"/><rect x="234" y="70" width="32" height="50" rx="10"/><circle cx="410" cy="50" r="16"/><rect x="394" y="70" width="32" height="50" rx="10"/></g>
+            <g fill="#106657"><rect x="118" y="60" width="26" height="44" rx="4"/><rect x="278" y="60" width="26" height="44" rx="4"/><rect x="438" y="40" width="26" height="44" rx="4"/><rect x="438" y="92" width="26" height="44" rx="4"/></g>
+            <g fill="#d9f4a9"><rect x="122" y="66" width="18" height="30"/><rect x="282" y="66" width="18" height="30"/><rect x="442" y="46" width="18" height="30"/><rect x="442" y="98" width="18" height="30"/></g>
+            <g font-size="12" fill="#495e5b" text-anchor="middle"><text x="105" y="140">sees it once</text><text x="265" y="140">sees it once</text><text x="425" y="152">sees it twice</text></g>
+            <rect x="500" y="36" width="130" height="44" rx="8" fill="#e3eff9" stroke="#8cb6db"/><text x="565" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="#164873">Reach = 3</text><text x="565" y="72" text-anchor="middle" font-size="11" fill="#164873">different people</text>
+            <rect x="500" y="92" width="130" height="44" rx="8" fill="#fff4d6" stroke="#d9a520"/><text x="565" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#5c4300">Impressions = 4</text><text x="565" y="128" text-anchor="middle" font-size="11" fill="#5c4300">times it was shown</text>
+            <text x="320" y="186" text-anchor="middle" font-size="12" fill="#495e5b">Impressions are always at least as large as reach, because one person can see a post more than once.</text>
+          </svg>
+        </figure>
+        <figure class="diagram svg-figure">
+          <figcaption>From seeing to doing: each step loses people</figcaption>
+          <svg viewBox="0 0 640 230" role="img" aria-label="Funnel for Post B. Impressions 1,000 displays. Reach 800 people. Interactions 64. Link clicks 40. Page visits and sign-ups are not in the table and need separate evidence.">
+            <g font-size="12" font-weight="700">
+            <rect x="40" y="14" width="560" height="32" rx="4" fill="#fff4d6"/><text x="320" y="35" text-anchor="middle" fill="#5c4300">Impressions · 1,000 displays</text>
+            <rect x="80" y="52" width="480" height="32" rx="4" fill="#e3eff9"/><text x="320" y="73" text-anchor="middle" fill="#164873">Reach · 800 people</text>
+            <rect x="140" y="90" width="360" height="32" rx="4" fill="#d9f4a9"/><text x="320" y="111" text-anchor="middle" fill="#084638">Interactions · 64 (reactions, comments, shares)</text>
+            <rect x="200" y="128" width="240" height="32" rx="4" fill="#9ac45c"/><text x="320" y="149" text-anchor="middle" fill="#122c2b">Link clicks · 40</text>
+            <rect x="250" y="166" width="140" height="32" rx="4" fill="none" stroke="#9aa" stroke-dasharray="5 4"/><text x="320" y="187" text-anchor="middle" fill="#777">Visits, sign-ups: ?</text>
+            </g>
+            <text x="320" y="220" text-anchor="middle" font-size="11" fill="#495e5b">Post B’s numbers. The table stops at clicks: a click is not a sign-up, so later steps need other evidence.</text>
+          </svg>
+        </figure>
+      </section>
+      <section id="compare" class="content-section">
+        <h2>Worked example · Campus campaign posts</h2>
+        <p>The values are fictional. Each row covers the first 24 hours of one post on the same channel. Interactions include reactions, comments and shares. Link clicks are counted separately.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Worked post dataset"><table id="worked-metrics"><thead><tr><th scope="col">Post</th><th scope="col">Reach</th><th scope="col">Impressions</th><th scope="col">Interactions</th><th scope="col">Link clicks</th></tr></thead><tbody>
+<tr><th scope="row">A · Event photo</th><td>1,200</td><td>1,600</td><td>60</td><td>24</td></tr>
+<tr><th scope="row">B · Tip card</th><td>800</td><td>1,000</td><td>64</td><td>40</td></tr>
+<tr><th scope="row">C · Reminder</th><td>950</td><td>1,200</td><td>38</td><td>12</td></tr>
+</tbody></table></div>        <figure class="diagram svg-figure">
+          <figcaption>Which post is “best”? It depends on the metric</figcaption>
+          <svg viewBox="0 0 640 260" role="img" aria-label="Two bar charts. Left: reach. Post A 1,200, Post C 950, Post B 800, so A wins on reach. Right: rates in percent. Engagement rate by reach: A 5, B 8, C 4. Link CTR by impressions: A 1.5, B 4, C 1. B wins on both rates.">
+            <text x="20" y="20" font-size="13" font-weight="700" fill="#122c2b">Reach (people)</text>
+            <g font-size="12" fill="#122c2b"><text x="20" y="54">A</text><text x="20" y="84">B</text><text x="20" y="114">C</text></g>
+            <rect x="40" y="40" width="180" height="20" rx="3" fill="#106657"/><text x="226" y="55" font-size="12" font-weight="700">1,200</text>
+            <rect x="40" y="70" width="120" height="20" rx="3" fill="#8cb6db"/><text x="166" y="85" font-size="12">800</text>
+            <rect x="40" y="100" width="142.5" height="20" rx="3" fill="#8cb6db"/><text x="188" y="115" font-size="12">950</text>
+            <text x="20" y="146" font-size="11" fill="#495e5b">A wins on reach.</text>
+            <text x="300" y="20" font-size="13" font-weight="700" fill="#122c2b">Rates (%)</text>
+            <line x1="300" y1="220" x2="630" y2="220" stroke="#495e5b"/>
+            <g font-size="10" fill="#495e5b"><text x="282" y="224">0</text><text x="282" y="164">4</text><text x="282" y="104">8</text><line x1="300" y1="160" x2="630" y2="160" stroke="#e3e8e4"/><line x1="300" y1="100" x2="630" y2="100" stroke="#e3e8e4"/></g>
+            <g>
+            <rect x="320" y="145" width="36" height="75" fill="#d9a520"/><rect x="358" y="197.5" width="36" height="22.5" fill="#106657"/>
+            <rect x="430" y="100" width="36" height="120" fill="#d9a520"/><rect x="468" y="160" width="36" height="60" fill="#106657"/>
+            <rect x="540" y="160" width="36" height="60" fill="#d9a520"/><rect x="578" y="205" width="36" height="15" fill="#106657"/>
+            </g>
+            <g font-size="11" font-weight="700" text-anchor="middle" fill="#122c2b"><text x="338" y="140">5</text><text x="376" y="192">1.5</text><text x="448" y="95">8</text><text x="486" y="155">4</text><text x="558" y="155">4</text><text x="596" y="200">1</text></g>
+            <g font-size="12" font-weight="700" text-anchor="middle"><text x="357" y="238">A</text><text x="467" y="238">B</text><text x="577" y="238">C</text></g>
+            <g font-size="11"><rect x="300" y="246" width="10" height="10" fill="#d9a520"/><text x="314" y="255">Engagement rate by reach</text><rect x="470" y="246" width="10" height="10" fill="#106657"/><text x="484" y="255">Link CTR by impressions</text></g>
+            <text x="20" y="180" font-size="11" fill="#495e5b">B wins on both rates,</text><text x="20" y="196" font-size="11" fill="#495e5b">even with the smallest reach.</text><text x="20" y="220" font-size="11" fill="#495e5b">“Best” depends on your goal.</text>
+          </svg>
+        </figure>
+<div class="example" id="metric-explorer" hidden><div class="field"><label for="metric-choice">Compare posts by</label><select id="metric-choice"><option value="reach">Reach</option><option value="engagement">Engagement rate by reach</option><option value="ctr">Link click-through rate by impressions</option></select></div><p id="metric-insight" role="status"></p>
+        <div class="field"><label for="metric-bar-a">A · Event photo <span id="metric-value-a"></span></label><meter id="metric-bar-a" min="0" value="0"></meter></div><div class="field"><label for="metric-bar-b">B · Tip card <span id="metric-value-b"></span></label><meter id="metric-bar-b" min="0" value="0"></meter></div><div class="field"><label for="metric-bar-c">C · Reminder <span id="metric-value-c"></span></label><meter id="metric-bar-c" min="0" value="0"></meter></div><p class="notice">Bars use a shared scale for the selected metric.</p></div><article class="example"><h3>Check two calculations for Post B</h3><p>Engagement rate by reach = 64 ÷ 800 × 100 = 8%. Link CTR by impressions = 40 ÷ 1,000 × 100 = 4%. If a tool divides 40 by reach, it produces 5%. That is a different rate. Restate the denominator and recalculate.</p>
+        <p>Post A reached 1,200 accounts, the highest reach. Post B had the highest engagement rate by reach and CTR by impressions. Post C had a 4% engagement rate and a 1% CTR. Which post you learn from depends on the goal.</p></article>
+        <figure class="diagram svg-figure">
+          <figcaption>Same clicks, different denominator, different answer</figcaption>
+          <svg viewBox="0 0 640 170" role="img" aria-label="Left, correct: 40 link clicks divided by 1,000 impressions times 100 equals 4 percent, labelled link CTR by impressions. Right, wrong for this metric: 40 clicks divided by 800 reach equals 5 percent, the denominator circled in red.">
+            <rect x="16" y="16" width="290" height="140" rx="8" fill="#e8f5e9" stroke="#194d1e"/>
+            <text x="30" y="40" font-size="13" font-weight="700" fill="#194d1e">✓ Link CTR by impressions</text>
+            <text x="110" y="82" text-anchor="middle" font-size="22" font-weight="700" fill="#122c2b">40</text><line x1="70" y1="92" x2="150" y2="92" stroke="#122c2b" stroke-width="2"/><text x="110" y="118" text-anchor="middle" font-size="22" font-weight="700" fill="#106657">1,000</text>
+            <text x="170" y="100" font-size="18" fill="#122c2b">× 100 = 4%</text>
+            <text x="30" y="146" font-size="11" fill="#194d1e">numerator on top, denominator underneath</text>
+            <rect x="334" y="16" width="290" height="140" rx="8" fill="#fde2dc" stroke="#c03a22"/>
+            <text x="348" y="40" font-size="13" font-weight="700" fill="#8c2612">✗ Divided by reach instead</text>
+            <text x="428" y="82" text-anchor="middle" font-size="22" font-weight="700" fill="#122c2b">40</text><line x1="388" y1="92" x2="468" y2="92" stroke="#122c2b" stroke-width="2"/><text x="428" y="118" text-anchor="middle" font-size="22" font-weight="700" fill="#8c2612">800</text>
+            <ellipse cx="428" cy="111" rx="34" ry="17" fill="none" stroke="#c03a22" stroke-width="2.5"/>
+            <text x="488" y="100" font-size="18" fill="#122c2b">× 100 = 5%</text>
+            <text x="348" y="146" font-size="11" fill="#8c2612">a different rate: not CTR by impressions</text>
+          </svg>
+          <p class="fig-note">Write every rate as <em>numerator ÷ denominator × 100</em>, for example 64 ÷ 800 × 100 = 8%.</p>
+        </figure>
+      </section>
+      <section id="process" class="content-section">
+        <h2>Analyse, propose and check a change</h2>
+        <ol><li><strong>Define the goal and clean the comparison.</strong> Pick one main metric. Check that each row uses the same window, channel and counting rules.</li><li><strong>Ask for traceable calculations.</strong> Give an approved AI tool aggregate counts. Ask it to show formula, numerator, denominator and result for each post. You can also calculate by hand.</li><li><strong>Spot-check the response.</strong> Recalculate at least one value per rate. Ask the tool to distinguish the observation, possible explanation and proposed test. Remove claims the data cannot establish.</li><li><strong>Change one element and compare.</strong> For a reach goal, test the opening visual with comparable audiences and timing. For a click goal, try a clearer call to action. Keep other factors as similar as practical. Use the same observation window and track one primary metric.</li></ol><p>A fair comparison where you change one thing and keep everything else the same is called an <strong>A/B test</strong>. Your guess about <em>why</em> a result happened is a <strong>hypothesis</strong>: something to test, not a fact. A <strong>guardrail metric</strong> is a second number you watch to make sure the change does not cause harm elsewhere (for example, clicks go up but comments turn negative). “Aggregate counts” simply means totals, not information about individual people.</p>
+        <figure class="diagram svg-figure">
+          <figcaption>An A/B test changes one thing only</figcaption>
+          <svg viewBox="0 0 640 210" role="img" aria-label="A similar audience is split into two groups. Group A sees version A with the original call to action. Group B sees version B with a new call to action. The picture, time and channel are the same. After 24 hours both are compared on one main metric, link CTR.">
+            <g fill="#122c2b"><circle cx="40" cy="80" r="8"/><circle cx="60" cy="96" r="8"/><circle cx="40" cy="112" r="8"/><circle cx="64" cy="128" r="8"/><circle cx="44" cy="140" r="8"/></g>
+            <text x="20" y="170" font-size="11" fill="#495e5b">Similar audience</text>
+            <g stroke="#106657" stroke-width="2" fill="none"><path d="M80 100 C 110 100, 110 56, 140 56"/><path d="M80 120 C 110 120, 110 156, 140 156"/></g>
+            <rect x="140" y="30" width="200" height="56" rx="8" fill="#fff" stroke="#d3ded4"/><rect x="150" y="40" width="40" height="36" fill="#106657"/><text x="200" y="54" font-size="12" font-weight="700" fill="#122c2b">Version A</text><rect x="200" y="62" width="128" height="16" rx="3" fill="#e3eff9"/><text x="206" y="74" font-size="10" fill="#164873">“Read the guide”</text>
+            <rect x="140" y="130" width="200" height="56" rx="8" fill="#fff" stroke="#d3ded4"/><rect x="150" y="140" width="40" height="36" fill="#106657"/><text x="200" y="154" font-size="12" font-weight="700" fill="#122c2b">Version B</text><rect x="200" y="162" width="128" height="16" rx="3" fill="#fde2dc"/><text x="206" y="174" font-size="10" fill="#8c2612">“Get the free checklist”</text>
+            <text x="352" y="96" font-size="11" fill="#495e5b">Same picture, same time,</text><text x="352" y="112" font-size="11" fill="#495e5b">same channel. Only the call</text><text x="352" y="128" font-size="11" fill="#495e5b">to action (red) changes.</text>
+            <g stroke="#106657" stroke-width="2" fill="none"><path d="M340 58 C 520 58, 520 100, 530 100"/><path d="M340 158 C 520 158, 520 112, 530 112"/></g>
+            <rect x="530" y="80" width="100" height="52" rx="8" fill="#d9f4a9" stroke="#9ac45c"/><text x="580" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#084638">After 24 h</text><text x="580" y="118" text-anchor="middle" font-size="11" fill="#084638">compare CTR</text>
+          </svg>
+          <p class="fig-note"><strong>Careful with small numbers.</strong> With only a few dozen clicks, a difference of one or two percentage points can happen by chance. Treat one test as a clue, and repeat it before making a big decision.</p>
+        </figure>
+
+<article class="example"><h3>Prompt and checked recommendation</h3><pre class="sample">Compare the three posts using only this table. Calculate engagement rate by reach and link CTR by impressions. Show the arithmetic. Name the strongest post for raw reach and the strongest for CTR. Suggest one test to improve CTR and state what the table cannot establish.</pre><p>Observation. Post B had 4% CTR versus 1.5% for A. Hypothesis. A more useful opening line might invite more clicks. Test. Change the first line on two otherwise similar reminders and compare link CTR after 24 hours. The original table does not isolate wording, posting time or audience as the cause.</p></article>
+      </section>
+      <section id="summary" class="content-section">
+        <h2>Key terms and recap</h2>
+        <div class="key-terms"><h3>Key terms</h3><dl><dt>Reach / impressions</dt><dd>Reach = different accounts that saw it. Impressions = total times it was shown.</dd><dt>Numerator / denominator</dt><dd>The top and bottom numbers of a rate: clicks ÷ impressions.</dd><dt>CTR</dt><dd>Click-through rate: link clicks ÷ impressions × 100.</dd><dt>Observation window</dt><dd>The period you measured, such as the first 24 hours.</dd><dt>A/B test</dt><dd>Compare two versions that differ in one thing only.</dd><dt>Hypothesis</dt><dd>A testable guess about why something happened.</dd><dt>Guardrail metric</dt><dd>A second number you watch so a change doesn’t cause harm elsewhere.</dd></dl><p class="notice"><a href="../glossary.html">Open the full course glossary →</a></p></div>
+        <div class="recap"><h3>Recap</h3><ol><li>Choose the metric that matches the goal: reach, engagement or clicks.</li><li>Check every AI calculation by naming its numerator and denominator and redoing one by hand.</li><li>Change one thing at a time, measure in the same window, and don’t over-trust small differences.</li></ol></div>
+      </section>
+      <section id="quiz" class="content-section">
+        <h2>Knowledge check</h2>
+        <form id="knowledge-check">
+<fieldset data-question data-correct="1" data-explanation="Impressions count all displays, including repeats."><legend>1. Which count can include repeat displays to the same account?</legend><label class="option"><input type="radio" name="quiz-1" value="0"> Reach</label><label class="option"><input type="radio" name="quiz-1" value="1"> Impressions</label><label class="option"><input type="radio" name="quiz-1" value="2"> Number of campaign posts</label><p class="feedback" data-feedback></p></fieldset>
+<fieldset data-question data-correct="0" data-explanation="40 ÷ 1,000 × 100 = 4%."><legend>2. Post B had 40 link clicks and 1,000 impressions. What is its link CTR by impressions?</legend><label class="option"><input type="radio" name="quiz-2" value="0"> 4%</label><label class="option"><input type="radio" name="quiz-2" value="1"> 5%</label><label class="option"><input type="radio" name="quiz-2" value="2"> 40%</label><p class="feedback" data-feedback></p></fieldset>
+<fieldset data-question data-correct="2" data-explanation="Reach describes the recorded audience count. Other outcomes and causes need other evidence."><legend>3. One post has the highest reach. What can you conclude from that fact alone?</legend><label class="option"><input type="radio" name="quiz-3" value="0"> It earned the most sign-ups</label><label class="option"><input type="radio" name="quiz-3" value="1"> Its visual caused the best performance</label><label class="option"><input type="radio" name="quiz-3" value="2"> It reached the most distinct accounts in this table</label><p class="feedback" data-feedback></p></fieldset>
+<fieldset data-question data-correct="1" data-explanation="Changing one main element with comparable conditions helps interpret the outcome."><legend>4. What makes the strongest test of a new call to action?</legend><label class="option"><input type="radio" name="quiz-4" value="0"> Change the call to action, image and schedule together</label><label class="option"><input type="radio" name="quiz-4" value="1"> Compare an updated call to action with an otherwise similar post over the same window</label><label class="option"><input type="radio" name="quiz-4" value="2"> Check that the AI recommends it and skip measuring</label><p class="feedback" data-feedback></p></fieldset>
+<div class="actions"><button class="button primary" type="submit">Check answers</button><button class="button secondary" type="reset">Clear answers</button></div><p id="quiz-score" class="feedback" role="status"></p>
+</form><div class="actions"><a class="button primary" href="lab.html">Open the Practice Lab →</a></div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="shell foot-inner"><strong>Innovate with Generative AI</strong><span>IGAI–TL14 · Session 14</span><a href="#main">Back to top ↑</a></div></footer>
+</body>
+</html>

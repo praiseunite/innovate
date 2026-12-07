@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn why image generators struggle with text, how to use visual hierarchy, and how to build a readable poster and 3-slide presentation.">
+  <title>Student Lesson | Session 5 | Innovate with Generative AI</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../visual-examples.css">
+  <script defer src="../course-workbook.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">✦</span><span>Innovate with<br>Generative AI</span></a>
+      <nav aria-label="Main navigation"><a href="../index.html">Course home</a><a href="index.html">Overview</a><a href="lesson.html" aria-current="page">Student Lesson</a><a href="lab.html">Practice Lab</a><a href="lab.html#assessment">Assessment</a></nav>
+    </div>
+  </header>
+  <div class="session-picker-bar">
+    <nav class="shell session-picker" aria-label="Select a session">
+      <span class="session-picker-label">Select a session</span>
+      <a href="../session-1/index.html">Session 1</a>
+      <a href="../session-2/index.html">Session 2</a>
+      <a href="../session-3/index.html">Session 3</a>
+      <a href="../session-4/index.html">Session 4</a>
+      <a href="../session-5/index.html" aria-current="true">Session 5</a>
+      <a href="../session-6/index.html">Session 6</a>
+      <a href="../session-7/index.html">Session 7</a>
+      <a href="../session-8/index.html">Session 8</a>
+      <a href="../session-9/index.html">Session 9</a>
+      <a href="../session-10/index.html">Session 10</a>
+      <a href="../session-11/index.html">Session 11</a>
+      <a href="../session-12/index.html">Session 12</a>
+      <a href="../session-13/index.html">Session 13</a>
+      <a href="../session-14/index.html">Session 14</a>
+      <a href="../session-15/index.html">Session 15</a>
+      <a href="../capstone/index.html">Capstone</a>
+      <a href="../workshop-review/index.html">Content review</a>
+      <a href="../workshop-workflow/index.html">Reusable workflows</a>
+      <a href="../workshop-audience/index.html">Audience adaptation</a>
+      <a href="../workshop-feedback/index.html">Audience feedback</a>
+      <a href="../workshop-evidence/index.html">Source-grounded briefs</a>
+      <a href="../workshop-faq/index.html">Source-grounded FAQs</a>
+    </nav>
+  </div>
+  <main id="main" class="shell" tabindex="-1">
+    <section class="hero page-hero">
+      <p class="eyebrow">SESSION 5 · STUDENT LESSON</p>
+      <h1>From visual brief to finished design</h1>
+      <p class="lead">Discover why AI image tools should paint your artwork—while <em>you</em> place the exact words, hierarchy, and slides your audience needs.</p>
+    </section>
+    <div class="content">
+      <nav class="subnav" aria-label="On this page">
+        <a href="#why">The two-layer rule</a>
+        <a href="#tools">Visual tools</a>
+        <a href="#worked">Worked example</a>
+        <a href="#checks">5-second checks</a>
+        <a href="#trap-drill">Spot the trap</a>
+        <a href="#quiz">Knowledge check</a>
+      </nav>
+
+      <section class="wide-section callout" aria-labelledby="lesson-route">
+        <h2 id="lesson-route">Your route through Session 5</h2>
+        <p><strong>In class:</strong> learn why image tools and layout canvases do different jobs, build the Campus Plant Swap poster and 3-slide outline, then design your own Campus Puzzle Hour materials in the Practice Lab. <strong>Offline or no account?</strong> Sketch the exact frames on paper—every design decision works identically without software.</p>
+      </section>
+
+      <section id="outcomes" class="content-section">
+        <h2>What you will be able to do</h2>
+        <ul>
+          <li><strong>Pick the right multimedia tool:</strong> separate image generation, editable poster layout, and slide sequencing.</li>
+          <li><strong>Prompt for clean composition:</strong> describe subject, style, framing, and quiet text space—and fix cluttered results.</li>
+          <li><strong>Build and verify readable designs:</strong> apply visual hierarchy to a poster and a 3-slide presentation, then run a 5-second readability check.</li>
+        </ul>
+      </section>
+
+      <section id="why" class="content-section">
+        <h2>1. The Big Idea: Why AI “posters” go wrong—and the Two-Layer Rule</h2>
+        <p>When beginners open an AI image tool for the first time, they often type: <em>“Make a poster for our Plant Swap on Wednesday.”</em> What comes back usually looks impressive for half a second—until you zoom in. The picture is packed with people, the room number is missing, a giant banner yells <em>“FREE PLANTZ!”</em>, and you can’t click the letters to fix a spelling mistake because they are painted into the background pixels. (Newer image tools spell better than older ones, but they can still misspell or invent words, so keep important text in an editable text box.)</p>
+
+        <div class="why-box">
+          <h3>Plain-English Rule: Paint the picture separately from the words</h3>
+          <p><strong>Layer 1 (Image generator or sketch):</strong> Creates a clean visual with <strong>quiet empty space</strong> and <em>zero</em> letters or logos.<br>
+          <strong>Layer 2 (Design canvas like Canva or Slides):</strong> Places <strong>editable text boxes</strong> on top of that quiet space—so your dates, rooms, and rules stay 100% accurate and editable anytime.</p>
+        </div>
+
+                <figure class="diagram svg-figure">
+          <figcaption>The Two-Layer Rule, pulled apart</figcaption>
+          <svg viewBox="0 0 640 240" role="img" aria-label="Exploded view. Layer 1 at the back is an AI-generated picture of a potted plant with empty quiet space and no text. Layer 2 in front is transparent with editable text boxes for the title, date and place. Together they make the finished poster on the right.">
+            <g transform="translate(30 40) skewY(-8)"><rect width="150" height="170" rx="6" fill="#f6f2e6" stroke="#b9c4bd"/><path d="M98 150 h34 l-4 -26 h-26 z" fill="#ad5239"/><line x1="115" y1="124" x2="115" y2="96" stroke="#174731" stroke-width="3"/><ellipse cx="102" cy="100" rx="14" ry="7" fill="#3b7652"/><ellipse cx="128" cy="92" rx="14" ry="7" fill="#3b7652"/><rect x="12" y="14" width="80" height="90" fill="none" stroke="#9aa" stroke-dasharray="4 3"/><text x="52" y="62" text-anchor="middle" font-size="10" fill="#777">quiet space</text></g>
+            <g transform="translate(200 40) skewY(-8)"><rect width="150" height="170" rx="6" fill="#ffffff" fill-opacity=".35" stroke="#106657" stroke-dasharray="6 4"/><rect x="12" y="18" width="110" height="30" rx="3" fill="#fff" stroke="#106657"/><text x="18" y="38" font-size="13" font-weight="700" fill="#163b30">Plant Swap</text><rect x="12" y="56" width="90" height="38" rx="3" fill="#fff" stroke="#106657"/><text x="18" y="72" font-size="10" fill="#163b30">Wed · noon–1 pm</text><text x="18" y="86" font-size="10" fill="#163b30">Courtyard</text></g>
+            <text x="105" y="236" text-anchor="middle" font-size="12" font-weight="700" fill="#122c2b">Layer 1: picture only</text><text x="275" y="236" text-anchor="middle" font-size="12" font-weight="700" fill="#122c2b">Layer 2: editable text</text>
+            <text x="105" y="22" text-anchor="middle" font-size="11" fill="#495e5b">made in an image generator</text><text x="275" y="22" text-anchor="middle" font-size="11" fill="#495e5b">added in Canva or Slides</text>
+            <text x="380" y="130" font-size="28" font-weight="700" fill="#106657">=</text>
+            <rect x="420" y="30" width="190" height="190" rx="8" fill="#f6f2e6" stroke="#b9c4bd"/><text x="434" y="64" font-size="20" font-weight="700" fill="#163b30">Plant Swap</text><text x="434" y="88" font-size="12" fill="#163b30">Wed · noon–1 pm</text><text x="434" y="104" font-size="12" fill="#163b30">Courtyard</text><path d="M548 200 h40 l-5 -30 h-30 z" fill="#ad5239"/><line x1="568" y1="170" x2="568" y2="138" stroke="#174731" stroke-width="3"/><ellipse cx="552" cy="142" rx="16" ry="8" fill="#3b7652"/><ellipse cx="584" cy="134" rx="16" ry="8" fill="#3b7652"/>
+            <text x="515" y="236" text-anchor="middle" font-size="12" font-weight="700" fill="#122c2b">Finished poster</text>
+          </svg>
+          <p>If the room changes, you edit one text box in Layer 2. You never have to regenerate the picture.</p>
+        </figure>
+<div class="compare-grid" aria-label="Illustrated comparison of baked-in clutter versus two-layer design">
+          <figure class="bad-card">
+            <figcaption><span class="badge badge-warn">Trap: One-shot AI poster</span></figcaption>
+            <svg viewBox="0 0 320 200" width="100%" role="img" aria-label="Illustration of a cluttered AI poster with overlapping objects and an invented Free Plants banner">
+              <rect width="320" height="200" rx="10" fill="#f3ddd5"/>
+              <circle cx="70" cy="110" r="46" fill="#7aa178" opacity=".6"/>
+              <circle cx="155" cy="120" r="55" fill="#527a57" opacity=".55"/>
+              <circle cx="245" cy="105" r="48" fill="#89aa76" opacity=".6"/>
+              <rect x="20" y="18" width="280" height="36" rx="6" fill="#a43723"/>
+              <text x="160" y="42" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="700">FREE PLANTZ!! SIGN UP</text>
+              <text x="160" y="102" text-anchor="middle" fill="#2d201c" font-size="19" font-weight="700">Plant Swap Event</text>
+              <text x="160" y="130" text-anchor="middle" fill="#2d201c" font-size="11">Wed? Courtyard? (Hard to read over leaves)</text>
+              <rect x="75" y="154" width="170" height="26" rx="4" fill="#2d201c" opacity=".75"/>
+              <text x="160" y="171" text-anchor="middle" fill="#f7f8f2" font-size="11">Baked-in pixels = can’t edit!</text>
+            </svg>
+            <p class="notice">Invented “FREE” claim, busy leaves behind tiny text, and words glued into the image.</p>
+          </figure>
+
+          <figure class="good-card">
+            <figcaption><span class="badge badge-ok">Winner: Two-layer layout</span></figcaption>
+            <svg viewBox="0 0 320 200" width="100%" role="img" aria-label="Illustration of a clean two-layer poster with quiet space on the left for clear editable text and a single potted cutting in the lower right">
+              <rect width="320" height="200" rx="10" fill="#f6f2e6"/>
+              <text x="20" y="42" fill="#122c2b" font-size="22" font-weight="700" font-family="Georgia, serif">Campus Plant Swap</text>
+              <text x="20" y="70" fill="#163b30" font-size="13" font-weight="700">Wednesday · noon–1 pm</text>
+              <text x="20" y="90" fill="#495e5b" font-size="13">Courtyard</text>
+              <rect x="20" y="108" width="175" height="26" rx="5" fill="#106657"/>
+              <text x="28" y="125" fill="#ffffff" font-size="11.5" font-weight="700">Bring 1 labelled plant cutting</text>
+              <text x="20" y="156" fill="#495e5b" font-size="11">Up to 20 people · first come</text>
+              <!-- Clean corner illustration -->
+              <rect x="238" y="142" width="44" height="32" rx="6" fill="#ad5239"/>
+              <rect x="258" y="96" width="4" height="46" fill="#174731"/>
+              <ellipse cx="242" cy="112" rx="18" ry="8" transform="rotate(-20 242 112)" fill="#3b7652"/>
+              <ellipse cx="277" cy="104" rx="18" ry="8" transform="rotate(15 277 104)" fill="#3b7652"/>
+            </svg>
+            <p class="notice">Single subject tucked in lower right; quiet background keeps every editable fact crisp.</p>
+          </figure>
+        </div>
+      </section>
+
+      <section id="tools" class="content-section">
+        <h2>2. Pick your visual tool by deliverable</h2>
+        <p>Some apps bundle all three features inside one website (like Canva), while other setups split them up. Always choose the tool feature that lets <strong>you</strong> keep control of the wording:</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Visual tools and uses">
+          <table>
+            <thead><tr><th scope="col">Deliverable</th><th scope="col">Tool or feature</th><th scope="col">Plain-English job &amp; first check</th></tr></thead>
+            <tbody>
+              <tr>
+                <th scope="row">1. Custom image</th>
+                <td><strong>Canva Magic Media</strong>, Gemini/ChatGPT image tool, or paper sketch</td>
+                <td>Turns a text description into artwork. Describe <strong>one subject</strong>, the <strong>orientation</strong> (portrait = tall for phones; landscape = wide for slides), and ask for <strong>quiet space with no lettering</strong>.</td>
+              </tr>
+              <tr>
+                <th scope="row">2. Poster</th>
+                <td><strong>Canva Poster Editor</strong> or a clean design canvas</td>
+                <td>Combines your image with <strong>editable text boxes</strong>. Never bake event times into the image—type them in boxes you can resize, contrast-check, and update in seconds.</td>
+              </tr>
+              <tr>
+                <th scope="row">3. Presentation</th>
+                <td><strong>Canva Presentations</strong>, <strong>PowerPoint</strong>, or <strong>Google Slides</strong></td>
+                <td>Arranges a story into <strong>one job per slide</strong>. Use an AI outline assistant to draft structure if allowed, then put extra talk points in <strong>speaker notes</strong> (private notes under each slide that only the presenter sees)—and preview from across the room.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="notice"><strong>Permissions &amp; privacy:</strong> Use fictional or approved public briefs in class. Never generate or upload someone’s photo or likeness without permission.</p>
+      </section>
+
+      <section id="worked" class="content-section">
+        <h2>3. Worked walkthrough · Campus Plant Swap</h2>
+        <div class="callout">
+          <h3>Source brief (Ground truth)</h3>
+          <ul>
+            <li><strong>Confirmed:</strong> Campus Plant Swap · Wednesday, noon–1 pm · Courtyard. Bring one labelled plant cutting to swap. Up to 20 people, first come, first served.</li>
+            <li><strong>Not stated (Unknown):</strong> Indoor rain backup or registration requirement.</li>
+          </ul>
+        </div>
+
+        <h3 class="steps-heading">Step 1 · Prompt for a clean image (not a finished poster)</h3>
+        <div class="compare-grid">
+          <div class="bad-card">
+            <p><span class="badge badge-warn">Weak prompt</span></p>
+            <pre class="sample">Make a picture for a plant swap.</pre>
+            <p><strong>Simulated result:</strong> Crowded garden shop with shoppers and a banner reading “FREE PLANTS”. Leaves zero room for your title.</p>
+          </div>
+          <div class="good-card">
+            <p><span class="badge badge-ok">Grounded visual prompt</span></p>
+            <pre class="sample">Create a vertical flat illustration of one small potted green cutting. Place the pot in the lower right. Leave the upper and left areas quiet on a pale cream background for text I will add later. Omit lettering, logos, and people.</pre>
+            <p><strong>Why it works:</strong> Specifies <strong>orientation</strong> (vertical), <strong>subject count</strong> (one cutting), <strong>placement</strong> (lower right), <strong>quiet zone</strong>, and <strong>what to omit</strong>.</p>
+          </div>
+        </div>
+
+        <h3 class="steps-heading">Step 2 · Assemble the poster using Visual Hierarchy</h3>
+        <p><strong>Visual hierarchy</strong> simply means controlling <em>the order in which a reader’s eyes land on your page</em>. Make the event name biggest, group the time and place neatly below it, and make what to bring stand out clearly.</p>
+        <figure class="diagram svg-figure">
+          <figcaption>Visual hierarchy: the order the eye follows</figcaption>
+          <svg viewBox="0 0 640 230" role="img" aria-label="A poster with numbered circles showing reading order. 1 the large title Campus Plant Swap. 2 the time and place, Wednesday noon to 1 pm, Courtyard. 3 what to bring, one labelled cutting. 4 the small detail, 20 seats. Arrows connect 1 to 4 in a Z path.">
+            <rect x="170" y="10" width="300" height="210" rx="8" fill="#f6f2e6" stroke="#b9c4bd"/>
+            <text x="196" y="56" font-size="28" font-weight="700" fill="#163b30">Campus Plant Swap</text>
+            <text x="196" y="96" font-size="17" font-weight="700" fill="#163b30">Wed · noon–1 pm · Courtyard</text>
+            <rect x="196" y="116" width="210" height="34" rx="6" fill="#fff" stroke="#376654"/><text x="208" y="139" font-size="15" fill="#163b30">Bring one labelled cutting</text>
+            <text x="196" y="190" font-size="12" fill="#495e5b">20 seats · first come, first served</text>
+            <g font-size="13" font-weight="700" fill="#fff"><circle cx="150" cy="48" r="13" fill="#c03a22"/><text x="150" y="53" text-anchor="middle">1</text><circle cx="150" cy="90" r="13" fill="#c03a22"/><text x="150" y="95" text-anchor="middle">2</text><circle cx="150" cy="134" r="13" fill="#c03a22"/><text x="150" y="139" text-anchor="middle">3</text><circle cx="150" cy="186" r="13" fill="#c03a22"/><text x="150" y="191" text-anchor="middle">4</text></g>
+            <g font-size="12" fill="#122c2b"><text x="490" y="52">1 · Biggest: what</text><text x="490" y="94">2 · When and where</text><text x="490" y="138">3 · Boxed: the action</text><text x="490" y="190">4 · Smallest: details</text></g>
+          </svg>
+          <p class="fig-note">Size, weight and boxes decide the order. If a reader’s eye jumps to a decoration first, the hierarchy is broken.</p>
+        </figure>
+
+        <div class="explorer-box" data-explorer>
+          <h3>Interactive Explorer · Stress-test the design</h3>
+          <p>Switch views below to see how hierarchy and viewing context change the exact same Campus Plant Swap facts:</p>
+          <div class="tab-bar" role="tablist" aria-label="Design previews">
+            <button type="button" class="tab-btn" role="tab" data-tab="good-poster" aria-selected="true">Phone poster (Good hierarchy)</button>
+            <button type="button" class="tab-btn" role="tab" data-tab="bad-poster" aria-selected="false">Phone poster (Broken hierarchy)</button>
+            <button type="button" class="tab-btn" role="tab" data-tab="slides" aria-selected="false">3-Slide class deck</button>
+          </div>
+
+          <div class="explorer-panel" role="tabpanel" data-panel="good-poster">
+            <div class="explorer-meta"><span><strong>Eye path:</strong> 1. Event title → 2. Day/time/place → 3. What to bring → 4. 20-person rule</span></div>
+            <figure class="design-example" style="max-width:26rem;">
+              <div class="demo-poster plant">
+                <div>
+                  <strong>Campus Plant Swap</strong>
+                  <p>Wednesday · noon–1 pm</p>
+                  <p>Courtyard</p>
+                  <b>Bring one labelled plant cutting</b>
+                  <p>Up to 20 people · first come, first served</p>
+                </div>
+                <div class="design-art" aria-hidden="true"><span class="art-leaf leaf-left"></span><span class="art-leaf leaf-right"></span><span class="art-stem"></span><span class="art-pot"></span></div>
+              </div>
+            </figure>
+          </div>
+
+          <div class="explorer-panel" role="tabpanel" data-panel="bad-poster" hidden>
+            <div class="explorer-meta"><span><strong>What went wrong:</strong> Unconfirmed shouty banner steals #1 spot, and time/place shrink underneath.</span></div>
+            <figure class="design-example" style="max-width:26rem;">
+              <div class="demo-poster crowded">
+                <div>
+                  <b>FREE PLANTS · REGISTER NOW</b>
+                  <strong>Campus Plant Swap</strong>
+                  <p>Wednesday · 12 pm</p>
+                  <p>Courtyard · Bring a labelled cutting</p>
+                </div>
+              </div>
+            </figure>
+            <p class="notice" style="margin-top:.6rem;">Notice how the red bar yells two invented claims (“FREE” and “REGISTER”), drops the 1 pm end time, and hides the 20-person cap!</p>
+          </div>
+
+          <div class="explorer-panel" role="tabpanel" data-panel="slides" hidden>
+            <div class="explorer-meta"><span><strong>Rule:</strong> One job per slide, big type for the back row, extra notes for the speaker.</span></div>
+            <div class="grid three design-slides">
+              <figure class="design-example"><figcaption>Slide 1 · Invite</figcaption><div class="slide-preview"><strong>Campus Plant Swap</strong><span>Bring one labelled cutting</span></div><p><strong>Job:</strong> Grab attention and explain the activity in 3 seconds.</p></figure>
+              <figure class="design-example"><figcaption>Slide 2 · Prepare</figcaption><div class="slide-preview"><strong>Label your cutting</strong><span>Write the plant name on a tag</span></div><p><strong>Job:</strong> Tell students the one prep step before arriving.</p></figure>
+              <figure class="design-example"><figcaption>Slide 3 · Act</figcaption><div class="slide-preview"><strong>Meet in the Courtyard</strong><span>Wednesday · noon–1 pm · 20 seats max</span></div><p><strong>Job:</strong> Show exact logistics—keep the 20-person cap ON the slide if shared without a presenter!</p></figure>
+            </div>
+          </div>
+        </div>
+
+        <div class="trap-box">
+          <h3>Common Trap: Hiding critical rules in Speaker Notes</h3>
+          <p>Speaker notes are great for extra examples while you talk live. But if you send a PDF or slide deck into a class chat where no one is speaking aloud, any essential limit (like <em>“20 people, first come, first served”</em>) <strong>must appear right on the slide</strong>.</p>
+        </div>
+      </section>
+
+      <section id="checks" class="content-section">
+        <h2>4. Run the 5-Second Test &amp; Accessibility Checks</h2>
+        <p>Before you export or share any visual design, test it like a stranger seeing it for the very first time:</p>
+        <ol>
+          <li><strong>The 5-Second Squint Test (Readability):</strong> Shrink the poster to the size of a phone screen (or hold your sketch at arm’s length). Ask a classmate: <em>“In five seconds, tell me what the event is, when, where, and what to bring.”</em> If they hesitate, enlarge the text or boost contrast.</li>
+          <li><strong>Fact-Check Every Pixel (Accuracy):</strong> Check editable text boxes <em>and</em> any background illustrations for invented signs, logos, or wrong times.</li>
+          <li><strong>Contrast &amp; Alt Text (Access):</strong> Dark ink on a light solid surface (or bright text on a deep solid surface) helps everyone read in bright sunlight or on old projectors. When posting online, add short <strong>alt text</strong> describing informative images so screen-reader users get the same message. (<strong>Alt text</strong> is a hidden written description that a screen reader speaks aloud for blind or low-vision users. In Canva, select the image, open the <em>…</em> (More) menu and choose <em>Alternative text</em>; most social apps offer “Add alt text” when you upload.) <strong>Contrast</strong> means how different the text colour is from the background: high contrast is easy to read.</li>
+          <li><strong>Open the Final Export:</strong> Always open the exported `.png`, `.pdf`, or slide file before sending—and keep your editable project file so you can fix a room change fast!</li>
+        </ol>
+
+        <div class="try-it">
+          <h3>Try it (45 seconds)</h3>
+          <p>Suppose your friend placed dark green text directly over a busy photo of a forest for a phone poster. What <strong>two fixes</strong> would immediately make it pass the 5-second test?</p>
+          <details><summary>Check two simple fixes</summary><p>1) Place a solid light or dark background box behind the text for high contrast, OR crop/replace the image so the text sits in a quiet plain area. 2) Test it at actual phone width (arm’s length) to confirm the room and time pop immediately.</p></details>
+        </div>
+      </section>
+
+      <section id="trap-drill" class="content-section">
+        <h2>5. Interactive Drill: Spot the Visual Trap</h2>
+        <p>Using the <strong>Campus Plant Swap</strong> brief (<em>Wednesday noon–1 pm, Courtyard, 1 labelled cutting, max 20 people; no registration or rain plan</em>), decide if each design decision is <strong>Ready to ship</strong> or <strong>Needs a fix</strong>:</p>
+        <div data-claim-game>
+          <div class="claim-card" data-answer="fix" data-reason="Even if the lettering is inside an AI-generated illustration rather than a text box, an unconfirmed “SIGN UP ONLINE” sign misleads attendees—crop, regenerate, or replace the image!">
+            <p><strong>Design check 1:</strong> Your generated illustration looks gorgeous, except a tiny cartoon chalkboard in the corner reads “SIGN UP ONLINE”.</p>
+            <div class="claim-actions">
+              <button type="button" class="claim-btn" data-choice="ok" aria-pressed="false">Ready to ship</button>
+              <button type="button" class="claim-btn" data-choice="fix" aria-pressed="false">Needs a fix</button>
+            </div>
+            <p class="claim-feedback" aria-live="polite"></p>
+          </div>
+          <div class="claim-card" data-answer="fix" data-reason="Projectors wash out thin grey text and viewers sit far away. Put at most one job per slide in large, high-contrast type.">
+            <p><strong>Design check 2:</strong> Slide 1 squeezes all event facts, a paragraph of plant-care tips, and the 20-person limit onto one slide in small grey font.</p>
+            <div class="claim-actions">
+              <button type="button" class="claim-btn" data-choice="ok" aria-pressed="false">Ready to ship</button>
+              <button type="button" class="claim-btn" data-choice="fix" aria-pressed="false">Needs a fix</button>
+            </div>
+            <p class="claim-feedback" aria-live="polite"></p>
+          </div>
+          <div class="claim-card" data-answer="ok" data-reason="Clean illustration tucked in the corner, high-contrast editable wording, all confirmed facts included, and unconfirmed claims omitted!">
+            <p><strong>Design check 3:</strong> Poster puts “Campus Plant Swap” largest at the top-left on a pale cream background, lists Wednesday noon–1 pm · Courtyard · Bring 1 labelled cutting · Max 20, and places a single potted cutting in the bottom right.</p>
+            <div class="claim-actions">
+              <button type="button" class="claim-btn" data-choice="ok" aria-pressed="false">Ready to ship</button>
+              <button type="button" class="claim-btn" data-choice="fix" aria-pressed="false">Needs a fix</button>
+            </div>
+            <p class="claim-feedback" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="summary" class="content-section">
+        <h2>Key terms and recap</h2>
+        <div class="key-terms"><h3>Key terms</h3><dl><dt>Two-Layer Rule</dt><dd>Generate the picture without words; add all text as editable text boxes on top.</dd><dt>Visual hierarchy</dt><dd>The order in which a reader’s eye lands on parts of a design.</dd><dt>5-second test</dt><dd>Show the design for five seconds at its real size; can someone say what, when, where and what to bring?</dd><dt>Contrast</dt><dd>How different text is from its background. More contrast = easier to read.</dd><dt>Alt text</dt><dd>A short written description of an image, read aloud by screen readers.</dd><dt>Speaker notes</dt><dd>Notes under a slide that only the presenter sees.</dd></dl><p class="notice"><a href="../glossary.html">Open the full course glossary →</a></p></div>
+        <div class="recap"><h3>Recap</h3><ol><li>Image tools can misspell or invent text, so keep facts in editable text boxes.</li><li>Make the most important information biggest, and test at the size people will really see it.</li><li>Check facts, contrast and alt text, then open the final export before sharing.</li></ol></div>
+      </section>
+      <section id="quiz" class="content-section">
+        <h2>Knowledge check</h2>
+        <form id="knowledge-check">
+          <fieldset data-question data-correct="1" data-explanation="A single subject plus reserved quiet space gives you room to place crisp, editable text boxes.">
+            <legend>1. You need an AI-generated illustration to sit behind a readable event title. What should your prompt specify?</legend>
+            <label class="option"><input type="radio" name="quiz-1" value="0"> Ask the image tool to paint all event dates and rules inside the picture</label>
+            <label class="option"><input type="radio" name="quiz-1" value="1"> A single subject, quiet background space for text, and no baked-in lettering</label>
+            <label class="option"><input type="radio" name="quiz-1" value="2"> A busy crowd scene with lots of colourful banners</label>
+            <p class="feedback" data-feedback></p>
+          </fieldset>
+          <fieldset data-question data-correct="0" data-explanation="Keeping times and rooms in editable text boxes lets you fix errors and resize for phones in seconds.">
+            <legend>2. Which element must remain editable on your poster canvas?</legend>
+            <label class="option"><input type="radio" name="quiz-2" value="0"> The event title, exact time, location, and action</label>
+            <label class="option"><input type="radio" name="quiz-2" value="1"> Only the decorative border</label>
+            <label class="option"><input type="radio" name="quiz-2" value="2"> Only the image file name</label>
+            <p class="feedback" data-feedback></p>
+          </fieldset>
+          <fieldset data-question data-correct="2" data-explanation="Giving each slide one clear purpose keeps slides scannable from the back of the room.">
+            <legend>3. What makes a three-slide class announcement easy for an audience to follow?</legend>
+            <label class="option"><input type="radio" name="quiz-3" value="0"> Putting the entire paragraph on every slide</label>
+            <label class="option"><input type="radio" name="quiz-3" value="1"> Using five different decorative fonts per slide</label>
+            <label class="option"><input type="radio" name="quiz-3" value="2"> Giving each slide one clear job and keeping essential limits visible if shared standalone</label>
+            <p class="feedback" data-feedback></p>
+          </fieldset>
+          <fieldset data-question data-correct="0" data-explanation="Background illustrations can hallucinate false promises just like generated text—always verify or replace them.">
+            <legend>4. An AI-generated picture includes a small “Register at Front Desk” sign, even though your brief mentions no registration. What should you do?</legend>
+            <label class="option"><input type="radio" name="quiz-4" value="0"> Remove or replace the image and re-check the brief</label>
+            <label class="option"><input type="radio" name="quiz-4" value="1"> Leave it because it’s only part of the decoration</label>
+            <label class="option"><input type="radio" name="quiz-4" value="2"> Tell attendees to register at the front desk anyway</label>
+            <p class="feedback" data-feedback></p>
+          </fieldset>
+          <div class="actions"><button class="button primary" type="submit">Check answers</button><button class="button secondary" type="reset">Clear answers</button></div>
+          <p id="quiz-score" class="feedback" role="status"></p>
+        </form>
+        <div class="actions"><a class="button primary" href="lab.html">Open the Practice Lab →</a></div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="shell foot-inner"><strong>Innovate with Generative AI</strong><span>IGAI–TL5 · Session 5</span><a href="#main">Back to top ↑</a></div></footer>
+</body>
+</html>
