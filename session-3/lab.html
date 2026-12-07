@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Audit a generated post, build grounded prompts for two readers, and export a checked workbook.">
+  <title>Practice Lab | Session 3 | Innovate with Generative AI</title>
+  <link rel="stylesheet" href="../styles.css">
+  <script defer src="../course-workbook.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">✦</span><span>Innovate with<br>Generative AI</span></a>
+      <nav aria-label="Main navigation"><a href="../index.html">Course home</a><a href="index.html">Overview</a><a href="lesson.html">Student Lesson</a><a href="lab.html" aria-current="page">Practice Lab</a><a href="lab.html#assessment">Assessment</a></nav>
+    </div>
+  </header>
+  <div class="session-picker-bar">
+    <nav class="shell session-picker" aria-label="Select a session">
+      <span class="session-picker-label">Select a session</span>
+      <a href="../session-1/index.html">Session 1</a>
+      <a href="../session-2/index.html">Session 2</a>
+      <a href="../session-3/index.html" aria-current="true">Session 3</a>
+    </nav>
+  </div>
+  <main id="main" class="shell" tabindex="-1">
+    <section class="hero page-hero">
+      <p class="eyebrow">SESSION 3 · PRACTICE LAB</p>
+      <h1>Write, revise and verify</h1>
+      <p class="lead">Rescue a flawed reading-swap draft, then transform one brief into a welcoming blog and a coordinator-ready report.</p>
+    </section>
+    <div class="content">
+      <nav class="subnav" aria-label="On this page"><a href="#start">Start</a><a href="#guided">Lab A</a><a href="#independent">Lab B</a><a href="#assessment">Assessment</a><a href="#submit">Submit</a></nav>
+      <form id="workbook" data-session="3">
+        <section id="start" class="content-section">
+          <h2>Start your workbook</h2>
+          <p>Use an approved text tool for live runs, or open the offline simulations inside each lab and label your source honestly. Your answers save automatically in this browser; download a draft before switching devices.</p>
+          <div class="field"><label for="student">Your name</label><input id="student" type="text" autocomplete="name" data-save required maxlength="120"></div>
+          <label for="work-progress" id="work-count">Workbook progress</label><br><progress id="work-progress" value="0"></progress>
+          <p class="notice" id="storage-status" role="status">Download a copy before closing the workbook.</p>
+        </section>
+
+        <section id="guided" class="content-section" data-submission-section>
+          <h2>Lab A · Rescue a flawed event post</h2>
+          <dl class="practice-meta">
+            <div><dt>Objective</dt><dd>Spot every confirmed, contradicted, unknown, and omitted claim in an AI draft, then rewrite the prompt and post.</dd></div>
+            <div><dt>Materials</dt><dd>The reading-swap brief below, an approved text tool or the offline simulation, and your own judgement.</dd></div>
+          </dl>
+          <div class="callout">
+            <h3>Source brief (Ground truth)</h3>
+            <ul>
+              <li><strong>Confirmed:</strong> Reading Swap · Wednesday, noon–1 pm · Reading Room. Visitors can bring one book to swap. 15 places, first come, first served.</li>
+              <li><strong>Not stated (Unknown):</strong> Any fee, or any advance registration/deadline.</li>
+            </ul>
+          </div>
+          <p>Someone typed <em>“Promote our reading swap”</em> into an AI tool and got this draft:</p>
+          <pre class="sample">Simulated draft: “Register for the free reading swap by Tuesday. Bring two books to the Reading Room on Wednesday, 12–2 pm.”</pre>
+          <ol>
+            <li>Audit the simulated draft line by line against the source brief.</li>
+            <li>Write a grounded revised prompt for a post up to 45 words aimed at first-time students.</li>
+            <li>Run your prompt (or check the offline simulation below), then write your final polished post and name one human edit.</li>
+          </ol>
+          <details><summary>See a hint</summary><p>Look closely at five things: the word <em>“free”</em>, <em>“Register by Tuesday”</em>, <em>“two books”</em>, <em>“12–2 pm”</em>, and what vanished completely from the brief (how many places are available?).</p></details>
+          <details><summary>Use offline practice responses</summary>
+            <p>Write your own revised prompt first before revealing the sample response below.</p>
+            <details><summary>Reveal simulated second draft</summary><p class="sample">“Join our Reading Swap in the Reading Room on Wednesday, noon–1 pm. Bring one book to swap. 15 places, first come, first served.”</p></details>
+          </details>
+          <div class="field"><label for="guided-audit">1. Mark at least three draft claims as confirmed, contradicted, or unknown. Include one important omission.</label><textarea id="guided-audit" data-save data-label="Mark at least three draft claims as confirmed, contradicted or unknown. Include one important omission." required maxlength="12000"></textarea></div>
+          <div class="field"><label for="guided-prompt">2. Write your revised prompt for students seeing the event for the first time.</label><textarea id="guided-prompt" data-save data-label="Write your revised prompt for students seeing the event for the first time." required maxlength="12000"></textarea></div>
+          <div class="field"><label for="guided-post">3. Write the checked post (up to 45 words). Identify one human edit and the source fact that supports it.</label><textarea id="guided-post" data-save data-label="Write the checked post. Identify one human edit and the source fact that supports it." data-word-max="45" required maxlength="12000"></textarea></div>
+        </section>
+
+        <section id="independent" class="content-section" data-submission-section>
+          <h2>Lab B · One brief, two completely different readers</h2>
+          <dl class="practice-meta">
+            <div><dt>Objective</dt><dd>Adapt the exact same verified brief into a welcoming blog entry for newcomers AND an actionable status report for the coordinator.</dd></div>
+            <div><dt>Materials</dt><dd>Approved text assistant (or draft by hand / partner simulation and label it), plus the live word counters below.</dd></div>
+          </dl>
+          <div class="callout">
+            <h3>Source brief (Ground truth)</h3>
+            <ul>
+              <li><strong>Confirmed:</strong> Welcome-desk orientation for new volunteers · Monday, 10–10:30 am · Room C. Volunteers should bring the printed rota. The coordinator will demonstrate the sign-in procedure. Venue seats 10.</li>
+              <li><strong>Not stated (Unknown):</strong> Dress code, or whether advance booking is required.</li>
+              <li><strong>Deliverables:</strong> (1) A welcoming <strong>70–110 word blog entry</strong> for new volunteers. (2) A structured <strong>45–80 word report</strong> for the coordinator with <em>Confirmed details</em>, <em>Open question</em>, and <em>Next action</em>.</li>
+            </ul>
+          </div>
+          <ol>
+            <li>Pick your tool (or offline method) and write the initial prompt for the new-volunteer blog entry.</li>
+            <li>Record the first draft, then audit at least three facts and spot one structural or clarity weakness.</li>
+            <li>Write a second prompt that fixes the audit issue AND switches format and reader to the coordinator report.</li>
+            <li>Polish both final pieces yourself, checking the word counts and verifying every single detail against the brief.</li>
+          </ol>
+          <details><summary>See a hint</summary><p>A blog needs a helpful title and subheadings (like <em>“What should I bring?”</em>). A coordinator report should NOT sound like an invitation—use clear headings so the coordinator immediately sees the 10-seat cap and the open booking/dress-code question.</p></details>
+          <details><summary>Use offline practice responses</summary>
+            <p>Draft your own prompts and outputs first, or ask a partner to act as the AI following your exact prompt. If working alone offline, use these classroom benchmarks only to compare after your attempt.</p>
+            <details><summary>Reveal sample first blog draft (flawed)</summary><p class="sample">“Welcome Volunteers! Join us Monday 10–11 am in Room C for an orientation. Wear smart-casual attire and book your slot online before arriving.”</p></details>
+            <details><summary>Reveal sample coordinator report draft</summary><p class="sample">Confirmed details: Volunteer orientation runs Monday, 10–10:30 am, in Room C (10 seats). Volunteers bring the printed rota; coordinator demos sign-in. Open question: Is booking required for the 10 seats? Next action: Confirm booking rule before inviting volunteers.</p></details>
+          </details>
+
+          <div class="field"><label for="tool">Name the text tool or offline method you used and why it fits the job.</label><textarea id="tool" data-save data-label="Name the text tool or offline method you used and why it fits the job." required maxlength="12000"></textarea></div>
+          <div class="field"><label for="initial-prompt">Write the initial prompt for the blog entry.</label><textarea id="initial-prompt" data-save data-label="Write the initial prompt for the blog entry." required maxlength="12000"></textarea></div>
+          <div class="field"><label for="initial-output">Record the first draft and how you obtained it (live AI, self-drafted, or partner simulation).</label><textarea id="initial-output" data-save data-label="Record the first draft and how you obtained it." required maxlength="12000"></textarea></div>
+          <div class="field"><label for="audit">Audit the first draft: identify a specific defect or improvement and check at least three facts against the source brief.</label><textarea id="audit" data-save data-label="Identify a specific defect or opportunity for improvement. Check at least three facts against the source brief." required maxlength="12000"></textarea></div>
+          <div class="field"><label for="revised-prompt">Write the revised prompt that fixes the audit issue and switches the reader and format to a coordinator report.</label><textarea id="revised-prompt" data-save data-label="Write the revised prompt that addresses the audit and changes the reader and format to a coordinator report." required maxlength="12000"></textarea></div>
+          <div class="field"><label for="revised-output">Record the second draft and how you obtained it.</label><textarea id="revised-output" data-save data-label="Record the second draft and how you obtained it." required maxlength="12000"></textarea></div>
+          <div class="field"><label for="final-blog">Write your final edited blog entry for new volunteers (70–110 words).</label><textarea id="final-blog" data-save data-label="Write your final edited blog entry for new volunteers, 70–110 words." data-word-min="70" data-word-max="110" required maxlength="12000"></textarea></div>
+          <div class="field"><label for="final-report">Write your final edited report for the coordinator (45–80 words).</label><textarea id="final-report" data-save data-label="Write your final edited report for the coordinator, 45–80 words." data-word-min="45" data-word-max="80" required maxlength="12000"></textarea></div>
+          <div class="field"><label for="final-check">Explain one human edit you made and show how you checked accuracy, format, and a clear next action.</label><textarea id="final-check" data-save data-label="Explain one human edit and show how you checked the final drafts for accuracy, format and an appropriate action." required maxlength="12000"></textarea></div>
+        </section>
+
+        <section id="assessment" class="content-section" data-submission-section>
+          <h2>Marked checkpoint</h2>
+          <p>Answer independently in your own words. Show your reasoning clearly.</p>
+          <div class="field"><label for="check-tool">1. You have approved notes and need a beginner-friendly draft. Choose a text tool or feature and explain why it fits.</label><textarea id="check-tool" data-save data-label="1. You have approved notes and need a draft for beginners. Choose a text tool or feature and explain why it fits." required maxlength="12000"></textarea></div>
+          <div class="field"><label for="check-prompt">2. Write two concrete requirements you would add to “Write about our orientation.” Explain what one improves.</label><textarea id="check-prompt" data-save data-label="2. Write two concrete requirements you would add to “Write about our orientation.” Explain what one improves." required maxlength="12000"></textarea></div>
+          <div class="field"><label for="check-format">3. How would an essay and a report organise the same orientation facts differently? Give one structural feature of each.</label><textarea id="check-format" data-save data-label="3. How would an essay and a report organise the same orientation facts differently? Give one structural feature of each." required maxlength="12000"></textarea></div>
+          <div class="field"><label for="check-source">4. A draft says volunteers must book online. The brief is silent on booking. How would you classify and handle this claim?</label><textarea id="check-source" data-save data-label="4. A draft says volunteers must book online. The brief is silent on booking. How would you classify and handle this claim?" required maxlength="12000"></textarea></div>
+        </section>
+
+        <section id="submit" class="content-section">
+          <h2>Submit your work</h2>
+          <div class="field"><label for="exit-note">Exit ticket · Name one requirement in your revised prompt and point to the exact change it caused in the draft.</label><textarea id="exit-note" data-save data-label="Exit ticket · Name one requirement in your revised prompt and show where it changed the draft." required maxlength="12000"></textarea></div>
+          <p>Download your final `.txt` file once all required fields are complete, open it to double-check your answers, and send it through your class channel.</p>
+          <div class="actions"><button class="button primary" type="submit">Download submission (.txt)</button><button id="download-draft" class="button secondary" type="button">Download draft</button><button id="preview-button" class="button secondary" type="button" aria-controls="preview-box" aria-expanded="false">Preview current answers</button><button id="clear-draft" class="button secondary" type="button">Clear saved draft</button></div>
+          <p id="export-status" class="feedback" role="status"></p>
+          <div id="preview-box" hidden><label for="submission-preview">Submission preview</label><textarea id="submission-preview" readonly></textarea></div>
+        </section>
+      </form>
+
+      <section id="homework" class="content-section">
+        <h2>Homework · Try an essay outline</h2>
+        <p>Use the orientation brief to outline a short essay answering: <em>“How can a 30-minute orientation help a new volunteer prepare?”</em> Write one thesis, two reasons grounded in the brief (e.g., seeing the sign-in demo and bringing the printed rota), and a closing sentence. Frame benefits as reasons or possibilities—never invent fake attendance numbers.</p>
+      </section>
+      <section id="next" class="content-section">
+        <h2>Continue to Session 4</h2>
+        <p>Bring your drafts into the editorial clinic to practise surgical peer feedback and rapid format switching.</p>
+        <a class="button secondary" href="../session-4/index.html">Open Session 4 →</a>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="shell foot-inner"><strong>Innovate with Generative AI</strong><span>IGAI–TL3 · Session 3</span><a href="#main">Back to top ↑</a></div></footer>
+</body>
+</html>

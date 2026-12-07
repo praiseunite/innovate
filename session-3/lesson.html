@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Understand why AI guesses, choose the right text tool, build grounded prompts, and transform one brief into an essay, report, social post, and blog.">
+  <title>Student Lesson | Session 3 | Innovate with Generative AI</title>
+  <link rel="stylesheet" href="../styles.css">
+  <script defer src="../course-workbook.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">✦</span><span>Innovate with<br>Generative AI</span></a>
+      <nav aria-label="Main navigation"><a href="../index.html">Course home</a><a href="index.html">Overview</a><a href="lesson.html" aria-current="page">Student Lesson</a><a href="lab.html">Practice Lab</a><a href="lab.html#assessment">Assessment</a></nav>
+    </div>
+  </header>
+  <div class="session-picker-bar">
+    <nav class="shell session-picker" aria-label="Select a session">
+      <span class="session-picker-label">Select a session</span>
+      <a href="../session-1/index.html">Session 1</a>
+      <a href="../session-2/index.html">Session 2</a>
+      <a href="../session-3/index.html" aria-current="true">Session 3</a>
+    </nav>
+  </div>
+  <main id="main" class="shell" tabindex="-1">
+    <section class="hero page-hero">
+      <p class="eyebrow">SESSION 3 · STUDENT LESSON</p>
+      <h1>From brief to checked draft</h1>
+      <p class="lead">Learn why AI writing sounds confident even when it invents facts, how to lock truth into your prompt, and how one brief becomes four different formats.</p>
+    </section>
+    <div class="content">
+      <nav class="subnav" aria-label="On this page">
+        <a href="#why">Why AI guesses</a>
+        <a href="#tools">Text tools</a>
+        <a href="#process">Prompt builder</a>
+        <a href="#demo">Worked example</a>
+        <a href="#formats">Four formats</a>
+        <a href="#trap-drill">Spot the trap</a>
+        <a href="#quiz">Knowledge check</a>
+      </nav>
+
+      <section class="wide-section callout" aria-labelledby="lesson-route">
+        <h2 id="lesson-route">Your route through Session 3</h2>
+        <p><strong>In class:</strong> explore why vague prompts cause hallucinations, test the interactive Prompt Builder, compare the four formats on one real scenario, then repair and adapt drafts in the Practice Lab. <strong>For self-study:</strong> complete the Spot-the-Trap drill, check the extra format examples, and finish the homework essay outline.</p>
+        <p>Aptech’s Book Session 2 outcomes cover choosing text tools, writing effective prompts, and crafting <strong>essays, reports, social media posts, and blogs</strong>.</p>
+      </section>
+
+      <section id="outcomes" class="content-section">
+        <h2>What you will be able to do</h2>
+        <ul>
+          <li><strong>Pick the right tool for the job:</strong> separate drafting from confirmed notes vs. hunting for fresh public evidence.</li>
+          <li><strong>Write grounded prompts:</strong> combine reader, purpose, confirmed facts, guardrails, and format so the AI stops guessing.</li>
+          <li><strong>Transform one brief into four formats:</strong> explain how an essay, report, social post, and blog differ in purpose and structure, and audit any draft before sharing.</li>
+        </ul>
+      </section>
+
+      <section id="why" class="content-section">
+        <h2>1. The Big Idea: The Confident Stranger Problem</h2>
+        <p>Imagine stopping a smooth-talking stranger in the street and saying: <em>“Hey, write a flyer for our club event on Friday!”</em> They don’t know your room, your time, or your rules—yet they desperately want to hand you a polished flyer. What will they do? <strong>They will make up plausible-sounding details so the sentences look complete.</strong></p>
+        <p>Remember from Session 1: a language model predicts the next likely piece of text. When your prompt leaves gaps, the model fills those gaps with smooth guesses—a wrong closing time, a “free entry” promise, or a “register online” link that does not exist.</p>
+        <p class="notice"><strong>Reminder:</strong> an invented detail that sounds real is called a <strong>hallucination</strong>. The model is not lying on purpose; it is filling a gap with the most likely-sounding words.</p>
+
+        <figure class="diagram">
+          <figcaption>Why vague prompts fail—and how the brief-to-draft workflow fixes them</figcaption>
+          <ol class="diagram-flow">
+            <li><strong>Vagueness invites guesses</strong><span>Missing facts force the model to invent “normal-looking” details.</span></li>
+            <li><strong>A brief locks the truth</strong><span>Write down what is confirmed and what is missing before prompting.</span></li>
+            <li><strong>Format shapes structure</strong><span>Tell the tool who is reading and what action or decision they need.</span></li>
+            <li><strong>Human audit seals quality</strong><span>Check every claim against the brief and polish the opening yourself.</span></li>
+          </ol>
+        </figure>
+
+        <div class="try-it">
+          <h3>Try it (30 seconds)</h3>
+          <p>Suppose someone sends this prompt to an AI assistant: <em>“Write an announcement for our student photography walk tomorrow.”</em> Name <strong>three details</strong> the AI will have to guess in order to write a complete post.</p>
+          <details><summary>Check what you spotted</summary><p>It will have to guess the <strong>time</strong>, the <strong>meeting place</strong>, whether participants need their <strong>own camera or phone</strong>, whether there is a <strong>fee or sign-up link</strong>, and what happens if it rains.</p></details>
+        </div>
+      </section>
+
+      <section id="tools" class="content-section">
+        <h2>2. Choose a text tool by the job you need done</h2>
+        <p>Beginners often open whichever AI app is closest and type a wish. Instead, ask one question first: <strong>Do I already have the facts, or am I still looking for facts?</strong></p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Text tool choices">
+          <table>
+            <thead>
+              <tr><th scope="col">Your job</th><th scope="col">Best tool or feature</th><th scope="col">Why it fits</th><th scope="col">What you must check</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Draft from notes you already confirmed</th>
+                <td><strong>ChatGPT</strong>, <strong>Claude</strong>, or an approved text assistant</td>
+                <td>Excellent at turning bullet points into clear, structured prose without needing web search.</td>
+                <td>Compare every date, name, number, and rule line-by-line against your source notes.</td>
+              </tr>
+              <tr>
+                <th scope="row">Rewrite for a brand-new reader</th>
+                <td>A conversational text assistant with follow-up prompts</td>
+                <td>Quickly changes tone, reading level, and layout (e.g., from coordinator notes to a student post).</td>
+                <td>Verify that simplifying the wording did not drop a key condition (like a seat limit or ID rule).</td>
+              </tr>
+              <tr>
+                <th scope="row">Discover public sources you don’t have yet</th>
+                <td><strong>Perplexity</strong> or a search-enabled assistant</td>
+                <td>Surfaces live web pages and numbered citations so you can trace where a claim came from.</td>
+                <td>Open the actual linked page and read the original paragraph—never trust a summary link unread.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="trap-box">
+          <h3>Common Trap: Using a standard chat box as a fact-finder</h3>
+          <p>If you ask an ordinary drafting chat for real-world schedules, prices, or current rules without pasting the source, it may answer fluently from outdated training patterns. (A model learns from text collected up to a certain date, called its <strong>training cutoff</strong>. It does not automatically know anything that changed after that date.) Keep private records out of prompts, use fictional or approved public briefs in class, and if you are offline, run the exact same prompt-and-audit checklist by hand or with a partner.</p>
+        </div>
+      </section>
+
+      <section id="process" class="content-section">
+        <h2>3. Turn a brief into a prompt that cannot wander</h2>
+        <p>Before touching any AI tool, write a <strong>brief</strong>. Think of the brief as the <em>anchor</em>—a short fact sheet separating <strong>what is confirmed</strong> from <strong>what is unknown</strong>. Your prompt then translates that brief into clear instructions.</p>
+
+        <div class="why-box">
+          <h3>Brief vs. Prompt: What’s the difference?</h3>
+          <p>A <strong>brief</strong> is for <em>humans</em>: it lists the goal, audience, confirmed facts, and gaps. A <strong>prompt</strong> is for the <em>AI</em>: it feeds those confirmed facts in and sets rules on format, length, and what NOT to invent.</p>
+        </div>
+
+        <figure class="diagram svg-figure">
+          <figcaption>A brief is for humans; a prompt is for the AI</figcaption>
+          <svg viewBox="0 0 640 250" role="img" aria-label="Left: a brief written as a fact sheet with goal, reader, confirmed facts and unknowns. An arrow labelled you translate leads to the right: a prompt that includes the task, the reader, the pasted facts, a guardrail rule use only these facts, and the format and length.">
+            <rect x="16" y="16" width="260" height="218" rx="8" fill="#fff4d6" stroke="#d9a520"/>
+            <text x="30" y="40" font-size="14" font-weight="700" fill="#5c4300">BRIEF (fact sheet)</text>
+            <g font-size="12" fill="#5c4300"><text x="30" y="66"><tspan font-weight="700">Goal:</tspan> get students to the clinic</text><text x="30" y="88"><tspan font-weight="700">Reader:</tspan> first-year students</text><text x="30" y="110" font-weight="700">Confirmed facts:</text><text x="40" y="128">• Tuesday, 3–5 pm</text><text x="40" y="146">• Room 4, bring the broken item</text><text x="30" y="170" font-weight="700">Unknown:</text><text x="40" y="188">• cost? (not confirmed)</text><text x="30" y="220" font-style="italic">Who reads it: you and your team</text></g>
+            <path d="M282 125 h60" stroke="#106657" stroke-width="3"/><polygon points="342,117 356,125 342,133" fill="#106657"/>
+            <text x="318" y="112" text-anchor="middle" font-size="11" font-weight="700" fill="#084638">you translate</text>
+            <rect x="362" y="16" width="262" height="218" rx="8" fill="#e3eff9" stroke="#8cb6db"/>
+            <text x="376" y="40" font-size="14" font-weight="700" fill="#164873">PROMPT (instructions)</text>
+            <g font-size="12" fill="#164873"><text x="376" y="66">Write a social post for first-year</text><text x="376" y="82">students about the repair clinic.</text><text x="376" y="106">Facts: Tuesday, 3–5 pm, Room 4.</text><text x="376" y="122">Bring the broken item.</text>
+            <rect x="372" y="134" width="244" height="40" rx="4" fill="#fde2dc"/><text x="380" y="150" fill="#8c2612" font-weight="700">Guardrail: Use only these facts.</text><text x="380" y="166" fill="#8c2612">Do not mention cost.</text>
+            <text x="376" y="196">Format: under 45 words, one</text><text x="376" y="212">clear call to action.</text><text x="376" y="228" font-style="italic">Who reads it: the AI</text></g>
+          </svg>
+        </figure>
+        <ol>
+          <li><strong>Name the reader and their next action.</strong> Who is reading, and what do they need to decide or do after reading?</li>
+          <li><strong>Paste the confirmed facts.</strong> Put the exact times, places, items, and limits inside the prompt. Never make the AI guess.</li>
+          <li><strong>Add a "no-invention" guardrail</strong> (a guardrail is a rule in your prompt that keeps the AI from going off track). Tell the tool: <em>“Use only these facts. If a detail is missing, leave it out (or list it as an open question).”</em></li>
+          <li><strong>Specify format, structure, and length.</strong> Ask for a 45-word social post, or a report with headings, or a 3-subheading blog.</li>
+          <li><strong>Audit and do the human polish.</strong> Mark every claim in the output as <em>Confirmed</em>, <em>Contradicted</em>, or <em>Unknown</em>. Then look the other way: any confirmed fact from the brief that the draft left out is <em>Omitted</em>. Fix omissions and tighten the opening line yourself.</li>
+        </ol>
+
+        <div class="explorer-box" id="prompt-builder">
+          <h3>Interactive Lab · Watch hallucinations disappear</h3>
+          <p>Toggle the prompt ingredients below and watch how each instruction changes both the prompt and what a typical text assistant produces for our Campus Repair Clinic brief.</p>
+          <div class="toggle-pills" role="group" aria-label="Prompt ingredients">
+            <label class="toggle-pill"><input type="checkbox" id="ing-audience"> + Audience (first-time students)</label>
+            <label class="toggle-pill"><input type="checkbox" id="ing-facts"> + Confirmed brief facts</label>
+            <label class="toggle-pill"><input type="checkbox" id="ing-guard"> + "Use only these facts" guardrail</label>
+            <label class="toggle-pill"><input type="checkbox" id="ing-format"> + Format &amp; 45-word limit</label>
+          </div>
+          <div class="compare-grid">
+            <div class="explorer-panel">
+              <h4>Your prompt</h4>
+              <pre class="sample" id="pb-prompt"></pre>
+            </div>
+            <div class="explorer-panel">
+              <h4>Simulated AI output</h4>
+              <p id="pb-draft"></p>
+              <p id="pb-audit" class="notice"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="demo" class="content-section">
+        <h2>4. Worked walkthrough · The Campus Repair Clinic</h2>
+        <p>Let’s trace a complete real-world workflow from messy first try to a verified, publish-ready notice.</p>
+        <div class="callout">
+          <h3>The Source Brief (Ground Truth)</h3>
+          <ul>
+            <li><strong>Confirmed:</strong> Campus Repair Clinic · Friday, 2–4 pm · Lab B. Student volunteers show visitors how to mend loose notebook covers. Bring one notebook. Capacity: 12 places, first come, first served.</li>
+            <li><strong>Not stated (Unknown):</strong> Fee, advance sign-up/registration link, other repair items.</li>
+          </ul>
+        </div>
+
+        <div class="compare-grid">
+          <article class="bad-card">
+            <p><span class="badge badge-warn">Attempt 1 · Vague prompt</span></p>
+            <pre class="sample">Write an announcement for our repair clinic.</pre>
+            <p><strong>Simulated draft:</strong> “Join our free repair clinic this Friday from 2 to 5 pm in Lab B. Register online and bring any broken item.”</p>
+            <p><strong>Audit:</strong> Friday &amp; Lab B = <span class="badge badge-ok">Confirmed</span>. 5 pm &amp; “any broken item” = <span class="badge badge-warn">Contradicted</span>. “Free” &amp; “register online” = <span class="badge badge-info">Unknown</span>. 12-place limit = <span class="badge badge-warn">Omitted</span>.</p>
+          </article>
+
+          <article class="good-card">
+            <p><span class="badge badge-ok">Attempt 2 · Grounded prompt + Human edit</span></p>
+            <pre class="sample">Write a post up to 45 words for first-time students. Lead with the activity. Use only: Friday, 2–4 pm, Lab B, mend loose notebook covers, bring one notebook, 12 places first come, first served. Omit fee and registration.</pre>
+            <p><strong>Simulated draft:</strong> “Learn to mend a loose notebook cover at the Campus Repair Clinic. Come to Lab B Friday, 2–4 pm, and bring one notebook. We have 12 places on a first-come, first-served basis.”</p>
+            <p><strong>Human edit (tightened hook):</strong> “Got a loose notebook cover? Bring one notebook to Lab B this Friday, 2–4 pm—student volunteers will show you how to mend it. 12 places, first come, first served.”</p>
+          </article>
+        </div>
+
+        <div class="why-box">
+          <h3>Notice what the human edit added</h3>
+          <p>The AI draft was factually safe, but started slowly (“Learn to mend…”). The human editor flipped the opening into a relatable question (<em>“Got a loose notebook cover?”</em>) and mentioned <em>student volunteers</em> so nervous newcomers know who is helping them—without inventing a single unconfirmed detail.</p>
+        </div>
+      </section>
+
+      <section id="formats" class="content-section">
+        <h2>5. Same facts, four totally different jobs</h2>
+        <p>Many beginners think switching formats just means “make it longer” or “sound casual.” Actually, <strong>each format answers a completely different question in the reader’s head</strong>. If you give a busy organiser a chatty blog post, or give a scrolling student a formal report, the writing fails—even if every fact is true.</p>
+
+                <figure class="diagram svg-figure">
+          <figcaption>What each format looks like at a glance</figcaption>
+          <svg viewBox="0 0 640 220" role="img" aria-label="Four page shapes. Essay: a title and long unbroken paragraphs. Report: a title with bold headings and bullet points. Social post: a phone screen with a short post, emoji and a link. Blog: a title, a picture and short sections with subheadings.">
+            <g font-size="13" font-weight="700" fill="#122c2b" text-anchor="middle"><text x="85" y="210">Essay</text><text x="240" y="210">Report</text><text x="395" y="210">Social post</text><text x="555" y="210">Blog</text></g>
+            <rect x="20" y="14" width="130" height="176" rx="4" fill="#fff" stroke="#d3ded4"/><rect x="34" y="26" width="80" height="8" fill="#122c2b"/><g fill="#b9c4bd"><rect x="34" y="44" width="102" height="5"/><rect x="34" y="54" width="102" height="5"/><rect x="34" y="64" width="102" height="5"/><rect x="34" y="74" width="90" height="5"/><rect x="34" y="90" width="102" height="5"/><rect x="34" y="100" width="102" height="5"/><rect x="34" y="110" width="102" height="5"/><rect x="34" y="120" width="70" height="5"/><rect x="34" y="136" width="102" height="5"/><rect x="34" y="146" width="102" height="5"/><rect x="34" y="156" width="96" height="5"/><rect x="34" y="166" width="60" height="5"/></g>
+            <rect x="175" y="14" width="130" height="176" rx="4" fill="#fff" stroke="#d3ded4"/><rect x="189" y="26" width="80" height="8" fill="#122c2b"/><rect x="189" y="44" width="50" height="6" fill="#106657"/><g fill="#b9c4bd"><circle cx="192" cy="60" r="2"/><rect x="198" y="58" width="80" height="4"/><circle cx="192" cy="70" r="2"/><rect x="198" y="68" width="70" height="4"/></g><rect x="189" y="84" width="60" height="6" fill="#106657"/><g fill="#b9c4bd"><circle cx="192" cy="100" r="2"/><rect x="198" y="98" width="84" height="4"/><circle cx="192" cy="110" r="2"/><rect x="198" y="108" width="60" height="4"/></g><rect x="189" y="124" width="56" height="6" fill="#106657"/><rect x="189" y="138" width="100" height="30" fill="none" stroke="#b9c4bd"/><line x1="189" y1="148" x2="289" y2="148" stroke="#b9c4bd"/><line x1="239" y1="138" x2="239" y2="168" stroke="#b9c4bd"/>
+            <rect x="350" y="14" width="90" height="176" rx="12" fill="#193d34"/><rect x="358" y="30" width="74" height="100" rx="4" fill="#fff"/><circle cx="368" cy="42" r="6" fill="#d9f4a9"/><rect x="378" y="39" width="40" height="5" fill="#122c2b"/><g fill="#b9c4bd"><rect x="364" y="56" width="62" height="4"/><rect x="364" y="65" width="54" height="4"/><rect x="364" y="74" width="40" height="4"/></g><text x="364" y="96" font-size="10" fill="#106657">🔧 Tue 3 pm</text><rect x="364" y="104" width="44" height="12" rx="6" fill="#106657"/>
+            <rect x="490" y="14" width="130" height="176" rx="4" fill="#fff" stroke="#d3ded4"/><rect x="504" y="26" width="90" height="8" fill="#122c2b"/><rect x="504" y="42" width="102" height="40" fill="#e9f1ea"/><rect x="504" y="90" width="60" height="6" fill="#106657"/><g fill="#b9c4bd"><rect x="504" y="102" width="102" height="4"/><rect x="504" y="110" width="80" height="4"/></g><rect x="504" y="124" width="56" height="6" fill="#106657"/><g fill="#b9c4bd"><rect x="504" y="136" width="102" height="4"/><rect x="504" y="144" width="70" height="4"/></g><rect x="504" y="158" width="60" height="6" fill="#106657"/><rect x="504" y="170" width="90" height="4" fill="#b9c4bd"/>
+          </svg>
+          <p class="fig-note">Essay = connected argument in paragraphs. Report = headings and bullets a busy reader can scan. Social post = very short, one action. Blog = friendly sections with subheadings.</p>
+        </figure>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Comparing the four writing formats">
+          <table>
+            <thead>
+              <tr><th scope="col">Format</th><th scope="col">The reader’s question</th><th scope="col">Winning structure</th><th scope="col">#1 beginner mistake</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Essay</th>
+                <td><em>“Why does this idea matter? Convince me.”</em></td>
+                <td>Hook + clear thesis → 2–3 reasoned body paragraphs → takeaway conclusion.</td>
+                <td>Inventing statistics or claiming results (“attendance doubled”) that aren’t in the brief.</td>
+              </tr>
+              <tr>
+                <th scope="row">Report</th>
+                <td><em>“What do we know, what’s missing, and what do I decide next?”</em></td>
+                <td>Purpose → Confirmed facts → Open questions → Next action.</td>
+                <td>Burying an unconfirmed gap inside smooth prose instead of flagging it under a heading.</td>
+              </tr>
+              <tr>
+                <th scope="row">Social media post</th>
+                <td><em>“Why care—and what do I do right now?”</em></td>
+                <td>Scroll-stopping opening → 1 clear action + exact logistics → seat/time rule.</td>
+                <td>Writing a polite introduction and hiding the time, room, or limit at the end.</td>
+              </tr>
+              <tr>
+                <th scope="row">Blog</th>
+                <td><em>“Walk me through this like a helpful guide.”</em></td>
+                <td>Curiosity title → relatable opening → question-based subheadings → practical close.</td>
+                <td>Generic textbook headings (“Overview”, “Details”) instead of real questions readers ask.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="explorer-box" data-explorer>
+          <h3>Interactive Explorer · One brief, four complete transformations</h3>
+          <p><strong>Scenario Brief:</strong> <em>Youth Podcast &amp; Mic Night</em> · Thursday, 5–6:30 pm · Media Studio 2. Beginners test recording equipment and record a 60-second intro story. Bring a written topic idea. 14 seats, first come, first served. <strong>Missing from brief:</strong> whether food is allowed, or whether audio files are emailed afterward.</p>
+          <div class="tab-bar" role="tablist" aria-label="Choose a writing format">
+            <button type="button" class="tab-btn" role="tab" data-tab="social" aria-selected="true">Social media post</button>
+            <button type="button" class="tab-btn" role="tab" data-tab="report" aria-selected="false">Coordinator report</button>
+            <button type="button" class="tab-btn" role="tab" data-tab="blog" aria-selected="false">Blog post</button>
+            <button type="button" class="tab-btn" role="tab" data-tab="essay" aria-selected="false">Short essay</button>
+          </div>
+
+          <div class="explorer-panel" role="tabpanel" data-panel="social">
+            <div class="explorer-meta"><span><strong>Reader:</strong> Curious student scrolling chat</span><span><strong>Goal:</strong> Show up ready</span><span><strong>Target:</strong> Under 45 words</span></div>
+            <pre class="sample">Want to hear how your voice sounds on a studio mic? Bring one topic idea to Media Studio 2 this Thursday, 5–6:30 pm, and record a 60-second intro at Youth Podcast &amp; Mic Night. 14 seats, first come, first served.</pre>
+            <p><strong>Why it works:</strong> Opens with an instant hook, puts the required item + room + time in sentence two, and keeps snacks/audio-file rules out because they are unconfirmed.</p>
+          </div>
+
+          <div class="explorer-panel" role="tabpanel" data-panel="report" hidden>
+            <div class="explorer-meta"><span><strong>Reader:</strong> Event coordinator</span><span><strong>Goal:</strong> Spot gaps before launch</span><span><strong>Target:</strong> Scannable headings</span></div>
+            <pre class="sample">Purpose: Confirm readiness for Thursday’s Youth Podcast &amp; Mic Night.
+
+Confirmed details: Thursday, 5–6:30 pm in Media Studio 2. Beginners test mics and record a 60-second intro. Participants bring a written topic idea. Capacity is 14 seats, first come, first served.
+
+Open questions: Are snacks permitted in Media Studio 2, and how will participants receive their audio clips?
+
+Next action: Confirm studio rules and file delivery with the Media Studio technician before posting the invitation.</pre>
+            <p><strong>Why it works:</strong> Doesn’t waste words on hype. Separates confirmed truth from open risks so the coordinator can fix both in two minutes.</p>
+          </div>
+
+          <div class="explorer-panel" role="tabpanel" data-panel="blog" hidden>
+            <div class="explorer-meta"><span><strong>Reader:</strong> Nervous first-timer</span><span><strong>Goal:</strong> Build confidence to attend</span><span><strong>Target:</strong> Q&amp;A subheadings</span></div>
+            <pre class="sample">Title: Never Touched a Studio Mic? Try a 60-Second Story This Thursday
+
+Heading 1: Do I need podcasting experience?
+No. Youth Podcast &amp; Mic Night is designed for beginners who want to test recording equipment in a low-pressure room.
+
+Heading 2: What should I bring?
+Just one written topic idea—no finished script required. You’ll record a short 60-second intro story.
+
+Heading 3: When and where?
+Thursday, 5–6:30 pm in Media Studio 2. There are 14 seats, first come, first served.</pre>
+            <p><strong>Why it works:</strong> Uses subheadings that mirror the exact anxieties a beginner has, while staying 100% faithful to the brief.</p>
+          </div>
+
+          <div class="explorer-panel" role="tabpanel" data-panel="essay" hidden>
+            <div class="explorer-meta"><span><strong>Reader:</strong> Faculty / club reviewer</span><span><strong>Goal:</strong> Argue why small practice works</span><span><strong>Target:</strong> Thesis + reasons + honest boundary</span></div>
+            <pre class="sample">[Thesis] Short, low-stakes practice sessions help beginners start creating audio far sooner than long theory lectures.
+
+[Reason 1: Narrow scope] Asking newcomers to record only a 60-second intro removes the pressure of producing a full episode on day one.
+
+[Reason 2: Concrete preparation] Having students arrive with a single written topic idea lets them spend studio time learning microphone habits rather than staring at a blank page.
+
+[Conclusion] A 90-minute open mic capped at 14 seats gives newcomers a practical first step—though long-term confidence would need follow-up sessions to measure.</pre>
+            <p><strong>Why it works:</strong> Notice the essay argues a reasoned position and explicitly avoids inventing fake numbers like “95% of attendees started a podcast.”</p>
+          </div>
+        </div>
+
+        <div class="try-it">
+          <h3>Try it (60 seconds)</h3>
+          <p>Look back at the <strong>Coordinator report</strong> tab above. If the coordinator asks you to convert it into a <strong>1-line reminder for people already standing outside Media Studio 2 at 4:55 pm</strong>, which detail becomes #1 and which detail can you drop?</p>
+          <details><summary>Compare your thinking</summary><p>Put <strong>“Have your topic idea ready—14 seats, first come, first served”</strong> first! Since they are already outside Media Studio 2 at 4:55 pm, they already found the room and time—they need the entry rule and preparation check.</p></details>
+        </div>
+      </section>
+
+      <section id="trap-drill" class="content-section">
+        <h2>6. Interactive Drill: Spot the AI Trap</h2>
+        <p>Before the quiz, test the single most important habit in this course. Suppose our brief is still the <strong>Campus Repair Clinic</strong> (<em>Friday 2–4 pm, Lab B, mend loose notebook covers, bring one notebook, 12 places first come first served; fee &amp; registration absent</em>). Classify each sentence an AI draft added:</p>
+
+        <div data-claim-game>
+          <div class="claim-card" data-answer="contradicted" data-reason="The brief specifies Friday 2–4 pm, so 5 pm directly disagrees with the source.">
+            <p><strong>Claim 1:</strong> “Drop by Lab B on Friday anytime between 2 pm and 5 pm.”</p>
+            <div class="claim-actions">
+              <button type="button" class="claim-btn" data-choice="confirmed" aria-pressed="false">Confirmed</button>
+              <button type="button" class="claim-btn" data-choice="contradicted" aria-pressed="false">Contradicted</button>
+              <button type="button" class="claim-btn" data-choice="unknown" aria-pressed="false">Unknown</button>
+            </div>
+            <p class="claim-feedback" aria-live="polite"></p>
+          </div>
+
+          <div class="claim-card" data-answer="unknown" data-reason="The brief never mentions cost. Missing information is Unknown—never guess “free” OR “paid” until the organiser confirms!">
+            <p><strong>Claim 2:</strong> “Entry is completely free for all students.”</p>
+            <div class="claim-actions">
+              <button type="button" class="claim-btn" data-choice="confirmed" aria-pressed="false">Confirmed</button>
+              <button type="button" class="claim-btn" data-choice="contradicted" aria-pressed="false">Contradicted</button>
+              <button type="button" class="claim-btn" data-choice="unknown" aria-pressed="false">Unknown</button>
+            </div>
+            <p class="claim-feedback" aria-live="polite"></p>
+          </div>
+
+          <div class="claim-card" data-answer="confirmed" data-reason="The brief explicitly says “Bring one notebook” and “12 places, first come, first served.”">
+            <p><strong>Claim 3:</strong> “Bring one notebook—there are 12 places, first come, first served.”</p>
+            <div class="claim-actions">
+              <button type="button" class="claim-btn" data-choice="confirmed" aria-pressed="false">Confirmed</button>
+              <button type="button" class="claim-btn" data-choice="contradicted" aria-pressed="false">Contradicted</button>
+              <button type="button" class="claim-btn" data-choice="unknown" aria-pressed="false">Unknown</button>
+            </div>
+            <p class="claim-feedback" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="summary" class="content-section">
+        <h2>Key terms and recap</h2>
+        <div class="key-terms"><h3>Key terms</h3><dl><dt>Brief</dt><dd>A short fact sheet for humans: goal, reader, confirmed facts and unknowns.</dd><dt>Grounded prompt</dt><dd>A prompt that contains the confirmed facts, so the AI does not need to guess.</dd><dt>Guardrail</dt><dd>A rule in the prompt that keeps the AI on track, such as “Use only these facts.”</dd><dt>Hallucination</dt><dd>A confident, invented detail that sounds real.</dd><dt>Omitted</dt><dd>A confirmed fact from the brief that the draft left out.</dd></dl></div>
+        <div class="recap"><h3>Recap</h3><ol><li>Write the brief first, then turn it into a prompt with facts, a guardrail and a format.</li><li>Each format answers a different reader question; change structure, not just tone.</li><li>Audit every draft: Confirmed, Contradicted, Unknown, then look for anything Omitted.</li></ol></div>
+      </section>
+      <section id="quiz" class="content-section">
+        <h2>Knowledge check</h2>
+        <p>Test your understanding before heading into the Practice Lab.</p>
+        <form id="knowledge-check">
+          <fieldset data-question data-correct="0" data-explanation="When you already hold the verified notes, a text assistant can draft and reshape alternatives without needing to search the open web.">
+            <legend>1. Your team already confirmed all event facts in a brief. You need three ways to word an invitation. Which tool fits best?</legend>
+            <label class="option"><input type="radio" name="quiz-1" value="0"> A text assistant (like ChatGPT or Claude) that drafts alternatives from supplied notes</label>
+            <label class="option"><input type="radio" name="quiz-1" value="1"> An image generator that draws the room</label>
+            <label class="option"><input type="radio" name="quiz-1" value="2"> A spam classifier that labels emails</label>
+            <p class="feedback" data-feedback></p>
+          </fieldset>
+          <fieldset data-question data-correct="1" data-explanation="Locking the prompt to supplied facts and forcing missing details into the open prevents smooth hallucinations.">
+            <legend>2. Which prompt instruction directly stops the AI from inventing a registration link?</legend>
+            <label class="option"><input type="radio" name="quiz-2" value="0"> Make it sound exciting and persuasive</label>
+            <label class="option"><input type="radio" name="quiz-2" value="1"> Use only the confirmed facts above and omit or flag anything not stated</label>
+            <label class="option"><input type="radio" name="quiz-2" value="2"> Add a helpful sign-up section at the bottom</label>
+            <p class="feedback" data-feedback></p>
+          </fieldset>
+          <fieldset data-question data-correct="2" data-explanation="A coordinator needs decisions and risks separated from confirmed facts—not marketing hype.">
+            <legend>3. Which structure best serves an organiser deciding whether an event is ready to announce?</legend>
+            <label class="option"><input type="radio" name="quiz-3" value="0"> Scroll-stopping hook and hashtags</label>
+            <label class="option"><input type="radio" name="quiz-3" value="1"> Personal story opening with no headings</label>
+            <label class="option"><input type="radio" name="quiz-3" value="2"> Confirmed details, open questions, and next action</label>
+            <p class="feedback" data-feedback></p>
+          </fieldset>
+          <fieldset data-question data-correct="0" data-explanation="An important omission can cause too many people to show up or bring the wrong item, even if every printed word is true.">
+            <legend>4. An AI draft lists the right day and room, but silently drops the 12-seat limit. What should you do?</legend>
+            <label class="option"><input type="radio" name="quiz-4" value="0"> Restore the 12-seat limit and check the full brief again</label>
+            <label class="option"><input type="radio" name="quiz-4" value="1"> Publish it anyway because nothing written is false</label>
+            <label class="option"><input type="radio" name="quiz-4" value="2"> Write “plenty of space available” so readers feel welcome</label>
+            <p class="feedback" data-feedback></p>
+          </fieldset>
+          <div class="actions"><button class="button primary" type="submit">Check answers</button><button class="button secondary" type="reset">Clear answers</button></div>
+          <p id="quiz-score" class="feedback" role="status"></p>
+        </form>
+        <div class="actions"><a class="button primary" href="lab.html">Open the Practice Lab →</a></div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="shell foot-inner"><strong>Innovate with Generative AI</strong><span>IGAI–TL3 · Session 3</span><a href="#main">Back to top ↑</a></div></footer>
+</body>
+</html>
