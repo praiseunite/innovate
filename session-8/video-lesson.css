@@ -1,0 +1,16 @@
+.course-demo {
+  margin: 1rem 0;
+  max-width: 50rem;
+}
+.course-demo video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: .65rem;
+  background: var(--deep);
+}
+.course-demo figcaption {
+  color: var(--muted);
+  font-size: .95rem;
+  margin-top: .5rem;
+}
