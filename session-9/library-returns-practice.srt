@@ -1,0 +1,11 @@
+1
+00:00:00,250 --> 00:00:03,300
+Returning a library book?
+
+2
+00:00:03,000 --> 00:00:05,100
+Leave borrowed books on the return shelf in the library lobby by Friday at 5 pm.
+
+3
+00:00:14,500 --> 00:00:17,800
+Shelf full? Pay at the help desk.
