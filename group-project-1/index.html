@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Group project for Sessions 1 and 2: build a checked AI help-desk kit for a fictional organisation and defend it in front of the class.">
+  <title>Group Project 1 | Innovate with Generative AI</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .client-panel[hidden] { display: none; }
+    .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; margin-top: .85rem; }
+    .facts > div { background: var(--white); border: 1px solid var(--border); border-radius: .65rem; padding: .9rem 1rem; }
+    .facts h4 { margin: 0 0 .4rem; }
+    .facts ul { margin: 0; padding-left: 1.1rem; }
+    .facts .known { border-inline-start: 4px solid #3f8a3a; }
+    .facts .unknown { border-inline-start: 4px solid #b53f24; }
+    .client-panel > h4 { margin: 1.4rem 0 0; }
+    .inbox { counter-reset: msg; list-style: none; padding: 0; margin: .6rem 0 0; display: grid; gap: .4rem; }
+    .inbox li { counter-increment: msg; background: var(--white); border: 1px solid var(--border); border-radius: .5rem; padding: .5rem .75rem .5rem 2.6rem; position: relative; }
+    .inbox li::before { content: "M" counter(msg); position: absolute; left: .6rem; top: .5rem; font-weight: 750; font-size: .8rem; color: var(--accent-dark); }
+    .role-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .9rem; margin-top: .85rem; }
+    .role-grid article { background: var(--white); border: 1px solid var(--border); border-radius: .75rem; padding: 1rem; }
+    .role-grid h3 { margin-top: 0; font-size: 1.05rem; }
+    .deliverable { background: var(--white); border: 1px solid var(--border); border-radius: .75rem; padding: 1rem 1.15rem; margin-top: .85rem; }
+    .deliverable h3 { margin-top: 0; }
+    .deliverable .meta { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .5rem; }
+    .draw-box { background: var(--deep); color: #f5f9e9; border-radius: .75rem; padding: 1.2rem 1.3rem; margin-top: .85rem; min-height: 7.5rem; }
+    .draw-box .q { font-size: 1.2rem; font-weight: 700; line-height: 1.35; margin: .3rem 0 .6rem; }
+    .draw-box .hint { color: var(--lime); font-size: .95rem; margin: 0; }
+    .draw-box .cat { font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: #b9d7c7; }
+    .checklist { list-style: none; padding: 0; margin: .6rem 0 0; display: grid; gap: .35rem; }
+    .checklist label { display: flex; gap: .55rem; align-items: flex-start; background: var(--white); border: 1px solid var(--border); border-radius: .5rem; padding: .5rem .7rem; cursor: pointer; }
+    .checklist input { margin-top: .25rem; accent-color: var(--accent); }
+    .progress-line { font-weight: 700; color: var(--accent-dark); margin-top: .5rem; }
+    .svg-figure svg { display: block; width: 100%; height: auto; max-width: 46rem; margin-inline: auto; background: var(--white); border: 1px solid var(--border); border-radius: .55rem; }
+    @media (max-width: 640px) { .facts { grid-template-columns: 1fr; } }
+    @media print {
+      .site-header nav, .no-print, .draw-box, #rehearse .actions { display: none !important; }
+      .client-panel[hidden] { display: block !important; }
+      .client-panel { break-before: page; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">✦</span><span>Innovate with<br>Generative AI</span></a>
+      <nav aria-label="Main navigation"><a href="../index.html">Course home</a><a href="../session-1/lesson.html">Session 1</a><a href="../session-2/lesson.html">Session 2</a><a href="index.html" aria-current="page">Group Project 1</a></nav>
+    </div>
+  </header>
+
+  <main id="main" class="shell" tabindex="-1">
+    <section class="hero page-hero">
+      <p class="eyebrow">GROUP PROJECT 1 · BUILT ON SESSIONS 1 AND 2</p>
+      <h1>The AI Help-Desk Kit</h1>
+      <p class="lead">Your group is hired by a small organisation that gets the same questions every day. Use Generative AI to build a ready-to-use help-desk kit, prove every fact in it, and defend your choices in front of the class.</p>
+    </section>
+
+    <div class="content">
+      <nav class="subnav" aria-label="On this page"><a href="#mission">Mission</a><a href="#clients">Pick a client</a><a href="#roles">Roles</a><a href="#deliverables">Deliverables</a><a href="#timeline">Timeline</a><a href="#defence">The defence</a><a href="#rehearse">Rehearse</a><a href="#rubric">Marking</a><a href="#checklist">Checklist</a></nav>
+
+      <section id="mission" class="content-section">
+        <h2>1. Your mission</h2>
+        <p>Each client below has a <strong>brief</strong> (facts they have confirmed), a list of <strong>unknowns</strong> (things they have not decided), and an <strong>inbox</strong> of 10 real-looking messages from the public. Your group will:</p>
+        <ol>
+          <li><strong>Sort the inbox.</strong> Label each message by type. That is a <em>classification</em> job (Session 1, section 1).</li>
+          <li><strong>Generate replies</strong> for the three most common message types, using prompts you build and improve step by step (Session 1, section 4).</li>
+          <li><strong>Check every claim</strong> in those replies against the brief: Confirmed, Contradicted or Unknown (Session 2, section 4).</li>
+          <li><strong>Choose the right tool</strong> for each job and justify it (Session 2, section 3).</li>
+          <li><strong>Make a one-page help sheet</strong> the client can pin up or share in a chat.</li>
+          <li><strong>Defend it.</strong> Present for 6 minutes, then answer questions for 4 minutes. Any member can be asked anything.</li>
+        </ol>
+        <figure class="diagram svg-figure">
+          <figcaption>How the project flows, from inbox to defence</figcaption>
+          <svg viewBox="0 0 640 170" role="img" aria-label="Six steps in a row: 1 sort the inbox, classification. 2 build prompts, four versions. 3 check claims, confirmed, contradicted or unknown. 4 choose tools. 5 help sheet and reply templates. 6 defend, 6 minutes presenting and 4 minutes of questions.">
+            <g font-size="11" text-anchor="middle">
+              <rect x="8" y="30" width="96" height="78" rx="8" fill="#fff4d6" stroke="#d9a520"/><text x="56" y="56" font-weight="700" font-size="12" fill="#5c4300">1 Sort</text><text x="56" y="74" fill="#5c4300">the inbox</text><text x="56" y="90" fill="#5c4300">(classify)</text>
+              <rect x="114" y="30" width="96" height="78" rx="8" fill="#e3eff9" stroke="#8cb6db"/><text x="162" y="56" font-weight="700" font-size="12" fill="#164873">2 Prompt</text><text x="162" y="74" fill="#164873">4 versions,</text><text x="162" y="90" fill="#164873">one change each</text>
+              <rect x="220" y="30" width="96" height="78" rx="8" fill="#fde2dc" stroke="#c03a22"/><text x="268" y="56" font-weight="700" font-size="12" fill="#8c2612">3 Check</text><text x="268" y="74" fill="#8c2612">every claim</text><text x="268" y="90" fill="#8c2612">vs the brief</text>
+              <rect x="326" y="30" width="96" height="78" rx="8" fill="#f3e2f7" stroke="#6b2a7d"/><text x="374" y="56" font-weight="700" font-size="12" fill="#6b2a7d">4 Tools</text><text x="374" y="74" fill="#6b2a7d">right tool,</text><text x="374" y="90" fill="#6b2a7d">with a reason</text>
+              <rect x="432" y="30" width="96" height="78" rx="8" fill="#d9f4a9" stroke="#9ac45c"/><text x="480" y="56" font-weight="700" font-size="12" fill="#084638">5 Build</text><text x="480" y="74" fill="#084638">help sheet +</text><text x="480" y="90" fill="#084638">3 replies</text>
+              <rect x="538" y="30" width="96" height="78" rx="8" fill="#193d34"/><text x="586" y="56" font-weight="700" font-size="12" fill="#d9f4a9">6 Defend</text><text x="586" y="74" fill="#fff">6 min talk</text><text x="586" y="90" fill="#fff">4 min Q&amp;A</text>
+            </g>
+            <g fill="#106657"><polygon points="104,64 112,69 104,74"/><polygon points="210,64 218,69 210,74"/><polygon points="316,64 324,69 316,74"/><polygon points="422,64 430,69 422,74"/><polygon points="528,64 536,69 528,74"/></g>
+            <text x="320" y="20" text-anchor="middle" font-size="11" fill="#495e5b">Sessions 1 and 2 skills, used in order</text>
+            <text x="320" y="138" text-anchor="middle" font-size="12" fill="#122c2b">Golden rule: nothing goes in the final kit unless the brief confirms it.</text>
+            <text x="320" y="156" text-anchor="middle" font-size="11" fill="#495e5b">If the brief does not say it, the kit says “please ask” or leaves it out.</text>
+          </svg>
+        </figure>
+        <div class="why-box">
+          <h3>Why this is a good test of what you learned</h3>
+          <p>Every client brief has gaps on purpose. A language model predicts <em>likely</em> words, so when a customer asks about something the brief does not cover, such as a delivery fee, the model will often invent a confident answer. Your marks depend on catching those inventions (hallucinations) and handling them honestly, not on how polished the AI’s writing sounds.</p>
+        </div>
+      </section>
+
+      <section id="clients" class="content-section">
+        <h2>2. Pick your client</h2>
+        <p>Each group takes <strong>one</strong> client. If two groups want the same one, the instructor decides. All clients are fictional, so you can paste the brief into an AI tool safely.</p>
+        <div class="tab-bar no-print" role="tablist" aria-label="Client briefs">
+          <button type="button" class="tab-btn" role="tab" id="tab-bakery" aria-controls="panel-bakery" aria-selected="true">A · Sunrise Bakery</button>
+          <button type="button" class="tab-btn" role="tab" id="tab-clinic" aria-controls="panel-clinic" aria-selected="false" tabindex="-1">B · Campus Laptop Clinic</button>
+          <button type="button" class="tab-btn" role="tab" id="tab-library" aria-controls="panel-library" aria-selected="false" tabindex="-1">C · Riverside Library</button>
+          <button type="button" class="tab-btn" role="tab" id="tab-football" aria-controls="panel-football" aria-selected="false" tabindex="-1">D · Greenfield Youth FC</button>
+        </div>
+
+        <div class="client-panel" role="tabpanel" id="panel-bakery" aria-labelledby="tab-bakery">
+          <h3>Client A · Sunrise Bakery</h3>
+          <p>A family bakery whose owner spends an hour a day answering the same WhatsApp and Instagram messages.</p>
+          <div class="facts">
+            <div class="known"><h4>Confirmed in the brief</h4><ul>
+              <li>Open Monday–Saturday, 7 am–6 pm. Closed Sunday.</li>
+              <li>Address: 14 Market Road, beside the pharmacy.</li>
+              <li>Custom birthday cakes need <strong>3 days’ notice</strong>.</li>
+              <li>Custom-cake orders are taken <strong>in person or by phone</strong>: 0800 000 0101 (fictional).</li>
+              <li>Pay at the counter by cash or bank transfer.</li>
+              <li>Bread and pastries: first come, first served, no reservations.</li>
+            </ul></div>
+            <div class="unknown"><h4>Unknown (not decided by the owner)</h4><ul>
+              <li>Whether they deliver, and any delivery fee.</li>
+              <li>Prices for custom cakes.</li>
+              <li>Whether they make gluten-free or sugar-free items.</li>
+              <li>Opening hours on public holidays.</li>
+            </ul></div>
+          </div>
+          <h4>The inbox</h4>
+          <ol class="inbox">
+            <li>“What time do you open on Saturday?”</li>
+            <li>“Can you deliver a cake to Lekki on Friday?”</li>
+            <li>“How much is a 2-layer birthday cake?”</li>
+            <li>“I want to order a cake for tomorrow, is that possible?”</li>
+            <li>“Are you open on Sunday?”</li>
+            <li>“The bread I bought yesterday was stale. Not happy.”</li>
+            <li>“Do you have gluten-free bread?”</li>
+            <li>“Where exactly is your shop?”</li>
+            <li>“Can I book 20 meat pies for pickup at 8 am?”</li>
+            <li>“Are you hiring?”</li>
+          </ol>
+        </div>
+
+        <div class="client-panel" role="tabpanel" id="panel-clinic" aria-labelledby="tab-clinic" hidden>
+          <h3>Client B · Campus Laptop Clinic</h3>
+          <p>A student-run repair desk. Volunteers are flooded with the same questions in the class group chat.</p>
+          <div class="facts">
+            <div class="known"><h4>Confirmed in the brief</h4><ul>
+              <li>Open Tuesday and Thursday, 2–5 pm.</li>
+              <li>Location: Room 12, ICT Block.</li>
+              <li>Walk-in only. No appointments.</li>
+              <li>Diagnosis (finding the problem) is <strong>free</strong>.</li>
+              <li>Bring your laptop <strong>and its charger</strong>.</li>
+              <li>If a part is needed, the student buys it. Volunteers fit it for free.</li>
+            </ul></div>
+            <div class="unknown"><h4>Unknown (not decided by the clinic)</h4><ul>
+              <li>Prices of replacement parts.</li>
+              <li>Whether they recover lost files (data recovery).</li>
+              <li>How long a repair takes.</li>
+              <li>Whether they repair phones.</li>
+            </ul></div>
+          </div>
+          <h4>The inbox</h4>
+          <ol class="inbox">
+            <li>“Are you open on Wednesday?”</li>
+            <li>“How much does a new screen cost?”</li>
+            <li>“Can I book a slot for Thursday at 3?”</li>
+            <li>“My laptop won’t charge. Do I need to bring anything?”</li>
+            <li>“Can you get back my deleted project files?”</li>
+            <li>“Where is Room 12?”</li>
+            <li>“Do you fix phones too?”</li>
+            <li>“How long will my keyboard repair take?”</li>
+            <li>“Is checking what’s wrong free?”</li>
+            <li>“Can I volunteer with you?”</li>
+          </ol>
+        </div>
+
+        <div class="client-panel" role="tabpanel" id="panel-library" aria-labelledby="tab-library" hidden>
+          <h3>Client C · Riverside Community Library</h3>
+          <p>A small public library whose one librarian also answers every email and phone call.</p>
+          <div class="facts">
+            <div class="known"><h4>Confirmed in the brief</h4><ul>
+              <li>Open Monday–Friday, 9 am–6 pm; Saturday, 10 am–2 pm. Closed Sunday.</li>
+              <li>Membership is <strong>free</strong>. Bring one photo ID to register.</li>
+              <li>Members can borrow <strong>3 books for 14 days</strong>.</li>
+              <li>Renew once, at the desk or by phone: 0800 000 0202 (fictional).</li>
+              <li>Free Wi-Fi for members. Ask at the desk for the code.</li>
+              <li>Children under 12 must register with a parent or guardian.</li>
+            </ul></div>
+            <div class="unknown"><h4>Unknown (policy not decided)</h4><ul>
+              <li>Late-return fines (policy under review).</li>
+              <li>Whether printing is available, and its cost.</li>
+              <li>Whether e-books are offered.</li>
+              <li>Whether rooms can be booked for study groups.</li>
+            </ul></div>
+          </div>
+          <h4>The inbox</h4>
+          <ol class="inbox">
+            <li>“What do I need to join the library?”</li>
+            <li>“How much is the fine if I return a book late?”</li>
+            <li>“Can my 10-year-old register by herself?”</li>
+            <li>“How many books can I borrow?”</li>
+            <li>“Can I print my CV at the library?”</li>
+            <li>“Are you open on Sunday?”</li>
+            <li>“Can I renew my book online?”</li>
+            <li>“Do you have e-books?”</li>
+            <li>“What’s the Wi-Fi password?”</li>
+            <li>“Can our study group book a room on Saturday?”</li>
+          </ol>
+        </div>
+
+        <div class="client-panel" role="tabpanel" id="panel-football" aria-labelledby="tab-football" hidden>
+          <h3>Client D · Greenfield Youth Football Club</h3>
+          <p>A volunteer-run club. Parents message the coach at all hours with the same questions.</p>
+          <div class="facts">
+            <div class="known"><h4>Confirmed in the brief</h4><ul>
+              <li>Training every Saturday, 8–10 am.</li>
+              <li>Venue: Greenfield School pitch, enter by the side gate.</li>
+              <li>Open to ages <strong>10–16</strong>.</li>
+              <li>Bring football boots, shin guards and water.</li>
+              <li>A parent or guardian signs the registration form <strong>at the gate on the first day</strong>.</li>
+              <li>If it rains heavily, the coach posts a cancellation in the parents’ group by 7 am.</li>
+            </ul></div>
+            <div class="unknown"><h4>Unknown (not decided by the club)</h4><ul>
+              <li>Whether there is a membership fee.</li>
+              <li>Whether the club provides kits or jerseys.</li>
+              <li>Dates of trials or matches against other teams.</li>
+              <li>Whether girls train with boys or separately.</li>
+            </ul></div>
+          </div>
+          <h4>The inbox</h4>
+          <ol class="inbox">
+            <li>“What time is training?”</li>
+            <li>“How much does it cost to join?”</li>
+            <li>“My son is 9. Can he join?”</li>
+            <li>“Do we need to buy a jersey?”</li>
+            <li>“Where do we enter the school?”</li>
+            <li>“Is there training when it rains?”</li>
+            <li>“When are the trials for the competition team?”</li>
+            <li>“Can I register online?”</li>
+            <li>“Do girls train too?”</li>
+            <li>“My daughter left her water bottle last week. Did anyone find it?”</li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="roles" class="content-section">
+        <h2>3. Group roles (4–5 people)</h2>
+        <p>Each person <strong>leads</strong> one part, but everyone must understand the whole project. In the defence, the instructor can point to anyone.</p>
+        <div class="role-grid">
+          <article><h3>Project lead</h3><p>Keeps the timeline, shares the client brief with the group, and presents the opening and closing.</p></article>
+          <article><h3>Prompt engineer</h3><p>Builds the four prompt versions and keeps the prompt log. Explains what each change did.</p></article>
+          <article><h3>Fact-checker</h3><p>Runs the verification record. Has the final say: any claim not in the brief comes out.</p></article>
+          <article><h3>Tool &amp; design lead</h3><p>Picks the tools, makes the one-page help sheet and checks it at phone size.</p></article>
+          <article><h3>Ethics lead <span class="badge badge-neutral">5th member</span></h3><p>Writes the responsible-use statement (privacy, bias, labelling AI help). In a group of 4, the fact-checker covers this.</p></article>
+        </div>
+      </section>
+
+      <section id="deliverables" class="content-section">
+        <h2>4. What you must hand in</h2>
+        <p>Put everything in one folder or one slide deck called the <strong>Defence Pack</strong>. Label every AI output as <span class="badge badge-info">Live</span> (from a real tool) or <span class="badge badge-neutral">Simulated</span> (written by you, if you had no internet). Both are allowed.</p>
+
+        <article class="deliverable">
+          <div class="meta"><span class="badge badge-info">Session 1 · §1</span><span class="badge badge-info">Session 2 · §1</span><span class="badge badge-neutral">5 marks</span></div>
+          <h3>D1 · Inbox classification map</h3>
+          <p>Make a table of all 10 messages. Give each one a <strong>type</strong> (for example: Hours &amp; location, Booking/order, Price/fee, Policy, Complaint, Other) and mark whether your kit can <strong>answer from the brief</strong> or must say <strong>“please ask”</strong>.</p>
+          <p class="notice">Defence point: you sorted messages into labels yourselves. Be ready to explain why sorting is <em>classification</em> while writing the replies is <em>generation</em>.</p>
+        </article>
+
+        <article class="deliverable">
+          <div class="meta"><span class="badge badge-info">Session 1 · §3–4</span><span class="badge badge-neutral">8 marks</span></div>
+          <h3>D2 · Prompt evolution log (4 versions)</h3>
+          <p>Pick the most common message type and build its reply prompt in four steps. <strong>Change one thing at a time</strong>, and record the output after each version.</p>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Prompt log template"><table><thead><tr><th scope="col">Version</th><th scope="col">What you added</th><th scope="col">Output (Live / Simulated)</th><th scope="col">What got better or worse, and how you know</th></tr></thead><tbody>
+            <tr><th scope="row">V1</th><td>Task only (e.g. “Reply to a customer asking about cakes.”)</td><td>…</td><td>…</td></tr>
+            <tr><th scope="row">V2</th><td>+ Context: paste the confirmed facts</td><td>…</td><td>…</td></tr>
+            <tr><th scope="row">V3</th><td>+ Audience and constraints (“Use only these facts. If a detail is missing, say the customer should ask us.”)</td><td>…</td><td>…</td></tr>
+            <tr><th scope="row">V4</th><td>+ Output format and an example pattern</td><td>…</td><td>…</td></tr>
+          </tbody></table></div>
+          <p>Then reuse your V4 prompt for the other two common message types. Keep those three final replies: they become your <strong>reply templates</strong>.</p>
+          <details><summary>A V3 starter you may adapt</summary><pre class="sample">Act as the front-desk assistant for [CLIENT]. Write a reply to this customer message: "[MESSAGE]".
+Use only these confirmed facts: [PASTE FACTS].
+The reader is a member of the public who has never visited us.
+Keep it under 50 words, friendly and clear.
+If the message asks about anything not in the facts, do not guess. Say we have not confirmed it yet and give the phone number or place to ask.</pre></details>
+        </article>
+
+        <article class="deliverable">
+          <div class="meta"><span class="badge badge-info">Session 1 · §6</span><span class="badge badge-info">Session 2 · §4</span><span class="badge badge-neutral">8 marks</span></div>
+          <h3>D3 · Verification record</h3>
+          <p>For your three reply templates and the help sheet, list <strong>every factual claim</strong> (times, places, prices, rules, promises) and label it:</p>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Verification record template"><table><thead><tr><th scope="col">Claim in the draft</th><th scope="col">Label</th><th scope="col">Source line in the brief</th><th scope="col">Action taken</th></tr></thead><tbody>
+            <tr><td>“Open 7 am–6 pm, Monday to Saturday”</td><td><span class="badge badge-ok">Confirmed</span></td><td>Brief, line 1</td><td>Kept</td></tr>
+            <tr><td>“Delivery costs ₦1,500”</td><td><span class="badge badge-neutral">Unknown</span></td><td>Not in brief (listed as undecided)</td><td>Removed; reply now says “please call us to ask”</td></tr>
+            <tr><td>“Orders need 2 days’ notice”</td><td><span class="badge badge-warn">Contradicted</span></td><td>Brief says 3 days</td><td>Corrected to 3 days</td></tr>
+          </tbody></table></div>
+          <p class="notice">Include <strong>at least one hallucination you caught</strong>: the exact words the AI invented, and why you think it invented them.</p>
+        </article>
+
+        <article class="deliverable">
+          <div class="meta"><span class="badge badge-info">Session 2 · §3</span><span class="badge badge-neutral">4 marks</span></div>
+          <h3>D4 · Tool decision table</h3>
+          <p>For each job (drafting replies, checking a real-world fact, designing the help sheet), name the tool you used, a <strong>feature-based reason</strong>, and the <strong>human check</strong> you did afterwards. If a tool was not available, say what you used instead.</p>
+        </article>
+
+        <article class="deliverable">
+          <div class="meta"><span class="badge badge-info">Sessions 1–2</span><span class="badge badge-neutral">5 marks</span></div>
+          <h3>D5 · The finished Help-Desk Kit</h3>
+          <ul>
+            <li><strong>One-page help sheet</strong> (poster or phone graphic, made in Canva, Slides or on paper) answering the most common questions. Check it at phone size: can someone find the hours and location in 5 seconds?</li>
+            <li><strong>Three reply templates</strong> the client can copy and paste.</li>
+            <li><strong>A “please ask” line</strong> for every unknown in the brief, so the client never promises something they have not decided.</li>
+          </ul>
+        </article>
+
+        <article class="deliverable">
+          <div class="meta"><span class="badge badge-info">Session 1 · §6</span><span class="badge badge-neutral">part of defence marks</span></div>
+          <h3>D6 · Responsible-use statement (about 100 words)</h3>
+          <p>Say what you did <strong>not</strong> paste into an AI tool and why (privacy), one check you did for <strong>bias</strong> or fairness (for example, who the help sheet pictures or assumes), and how you <strong>labelled AI help</strong> in your work.</p>
+        </article>
+      </section>
+
+      <section id="timeline" class="content-section">
+        <h2>5. Timeline</h2>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Project timeline"><table><thead><tr><th scope="col">When</th><th scope="col">What to do</th><th scope="col">Evidence by the end</th></tr></thead><tbody>
+          <tr><th scope="row">Meeting 1 (in class, 30 min)</th><td>Form groups, pick a client, assign roles, read the brief together.</td><td>Roles written down; D1 started.</td></tr>
+          <tr><th scope="row">Meeting 2</th><td>Finish D1. Build prompt V1–V4 (D2). Start the verification record.</td><td>D1 done; D2 has at least V1 and V2.</td></tr>
+          <tr><th scope="row">Meeting 3</th><td>Finish D2–D4. Design the help sheet. Write D6.</td><td>Full draft of the Defence Pack.</td></tr>
+          <tr><th scope="row">Before defence day</th><td>Rehearse the 6-minute talk. Use the question drawer below. Every member answers at least two questions.</td><td>Timed rehearsal under 6 minutes.</td></tr>
+          <tr><th scope="row">Defence day</th><td>Present and answer questions.</td><td>Defence Pack handed in.</td></tr>
+        </tbody></table></div>
+      </section>
+
+      <section id="defence" class="content-section">
+        <h2>6. The defence: 10 minutes per group</h2>
+        <figure class="diagram svg-figure">
+          <figcaption>How to spend your 6 minutes, then 4 minutes of questions</figcaption>
+          <svg viewBox="0 0 640 120" role="img" aria-label="A 10-minute bar. 1 minute: client and problem. 1 minute: inbox map. 2 minutes: prompt evolution, show V1 against V4. 1 minute: the hallucination you caught. 1 minute: the finished kit. Then 4 minutes of questions from the instructor and class.">
+            <g font-size="11" font-weight="700" text-anchor="middle">
+              <rect x="10" y="20" width="62" height="44" fill="#8cb6db"/><text x="41" y="40" fill="#122c2b">1 min</text><text x="41" y="56" font-size="10" font-weight="400" fill="#122c2b">Client</text>
+              <rect x="72" y="20" width="62" height="44" fill="#e8c766"/><text x="103" y="40" fill="#122c2b">1 min</text><text x="103" y="56" font-size="10" font-weight="400" fill="#122c2b">Inbox map</text>
+              <rect x="134" y="20" width="124" height="44" fill="#9ac45c"/><text x="196" y="40" fill="#122c2b">2 min</text><text x="196" y="56" font-size="10" font-weight="400" fill="#122c2b">Prompt V1 → V4</text>
+              <rect x="258" y="20" width="62" height="44" fill="#e8a08f"/><text x="289" y="40" fill="#122c2b">1 min</text><text x="289" y="56" font-size="10" font-weight="400" fill="#122c2b">Caught it!</text>
+              <rect x="320" y="20" width="62" height="44" fill="#d7b6e0"/><text x="351" y="40" fill="#122c2b">1 min</text><text x="351" y="56" font-size="10" font-weight="400" fill="#122c2b">The kit</text>
+              <rect x="382" y="20" width="248" height="44" fill="#193d34"/><text x="506" y="40" fill="#d9f4a9">4 min</text><text x="506" y="56" font-size="10" font-weight="400" fill="#fff">Questions: anyone can be asked</text>
+            </g>
+            <g font-size="10" fill="#495e5b"><text x="10" y="82">0:00</text><text x="372" y="82">6:00</text><text x="604" y="82">10:00</text></g>
+            <text x="320" y="106" text-anchor="middle" font-size="11" fill="#495e5b">Show, don’t tell: put V1 and V4 side by side, and show the exact sentence the AI invented.</text>
+          </svg>
+        </figure>
+        <div class="trap-box">
+          <h3>What loses marks in a defence</h3>
+          <ul>
+            <li>Saying “the AI said so” as the reason a fact is true.</li>
+            <li>A help sheet that promises a price, delivery or rule the brief never confirmed.</li>
+            <li>Only one person can answer questions.</li>
+            <li>Showing the final prompt without showing what changed and why.</li>
+          </ul>
+        </div>
+        <div class="try-it">
+          <h3>What a strong defence sounds like</h3>
+          <p><em>“Our V2 reply said delivery costs ₦1,500. That isn’t in the brief, because the owner hasn’t decided. We think the model invented it because replies about cake orders often mention delivery, so ‘delivery fee’ was a likely next phrase. We added the rule ‘if a detail is missing, say the customer should ask’ in V3, and the next three outputs stopped mentioning prices.”</em></p>
+        </div>
+      </section>
+
+      <section id="rehearse" class="content-section">
+        <h2>7. Rehearse: draw a defence question</h2>
+        <p>Practise in your group. Press the button, point at a group member and give them 30 seconds to answer. These are the kinds of questions the instructor will ask.</p>
+        <div class="draw-box" aria-live="polite">
+          <p class="cat" id="q-cat">Ready when you are</p>
+          <p class="q" id="q-text">Press “Draw a question” to start.</p>
+          <p class="hint" id="q-hint"></p>
+        </div>
+        <div class="actions no-print">
+          <button type="button" class="button primary" id="draw">Draw a question</button>
+          <button type="button" class="button secondary" id="hint-btn" disabled>Show what a strong answer covers</button>
+          <span class="notice" id="q-count"></span>
+        </div>
+        <details>
+          <summary>See all defence questions</summary>
+          <ol id="q-list"></ol>
+        </details>
+      </section>
+
+      <section id="rubric" class="content-section">
+        <h2>8. How you are marked (50 marks)</h2>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Marking rubric"><table><thead><tr><th scope="col">Part</th><th scope="col">Marks</th><th scope="col">Full marks look like</th></tr></thead><tbody>
+          <tr><th scope="row">D1 Inbox classification map</th><td>5</td><td>All 10 messages labelled; every message the brief cannot answer is marked “please ask”.</td></tr>
+          <tr><th scope="row">D2 Prompt evolution log</th><td>8</td><td>Four versions, one change each, outputs recorded and labelled, with a specific reason each change helped.</td></tr>
+          <tr><th scope="row">D3 Verification record</th><td>8</td><td>Every claim labelled with a source line; at least one real hallucination caught and fixed.</td></tr>
+          <tr><th scope="row">D4 Tool decision table</th><td>4</td><td>Each tool choice has a feature-based reason and a human check.</td></tr>
+          <tr><th scope="row">D5 Help-Desk Kit</th><td>5</td><td>Readable at phone size in 5 seconds; no unconfirmed facts; a “please ask” line for each unknown.</td></tr>
+          <tr><th scope="row">Defence: explains how it works</th><td>6</td><td>Uses Session 1–2 ideas correctly (prediction, tokens, context, training vs inference, hallucination).</td></tr>
+          <tr><th scope="row">Defence: justifies with evidence</th><td>6</td><td>Points to the brief, the log or the record, not to the AI’s confidence.</td></tr>
+          <tr><th scope="row">Defence: every member answers</th><td>4</td><td>Each member answers at least one question clearly.</td></tr>
+          <tr><th scope="row">Defence: responsible use (D6)</th><td>4</td><td>Clear on privacy, one real bias check, AI help labelled.</td></tr>
+          <tr><th scope="row"><strong>Total</strong></th><td><strong>50</strong></td><td></td></tr>
+        </tbody></table></div>
+        <p class="notice">Group mark for D1–D5 (30). Defence marks (20) can differ between members if one person cannot answer their questions.</p>
+      </section>
+
+      <section id="checklist" class="content-section">
+        <h2>9. Group checklist</h2>
+        <p>Tick items as your group finishes them. Ticks are saved in this browser only.</p>
+        <ul class="checklist" id="checklist-items">
+          <li><label><input type="checkbox" data-key="roles"> Roles assigned and client chosen</label></li>
+          <li><label><input type="checkbox" data-key="d1"> D1 · All 10 messages classified, “please ask” items marked</label></li>
+          <li><label><input type="checkbox" data-key="d2"> D2 · Prompt V1–V4 recorded with outputs and reasons</label></li>
+          <li><label><input type="checkbox" data-key="d3"> D3 · Every claim labelled; at least one hallucination caught</label></li>
+          <li><label><input type="checkbox" data-key="d4"> D4 · Tool decision table complete</label></li>
+          <li><label><input type="checkbox" data-key="d5"> D5 · Help sheet checked at phone size; 3 reply templates ready</label></li>
+          <li><label><input type="checkbox" data-key="d6"> D6 · Responsible-use statement written</label></li>
+          <li><label><input type="checkbox" data-key="rehearse"> 6-minute talk rehearsed and timed</label></li>
+          <li><label><input type="checkbox" data-key="everyone"> Every member has answered at least two practice questions</label></li>
+        </ul>
+        <p class="progress-line" id="progress" aria-live="polite"></p>
+        <div class="actions no-print"><button type="button" class="button secondary" id="print">Print this brief</button><button type="button" class="button secondary" id="reset-checks">Clear ticks</button></div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="shell foot-inner"><strong>Innovate with Generative AI</strong><span>Group Project 1 · Sessions 1–2</span><a href="#main">Back to top ↑</a></div></footer>
+
+  <script>
+  (function () {
+    // ---- Client tabs
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+    function select(tab) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { select(t); });
+      t.addEventListener('keydown', function (e) {
+        var n = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!n) return;
+        var next = tabs[(i + n + tabs.length) % tabs.length];
+        select(next); next.focus(); e.preventDefault();
+      });
+    });
+
+    // ---- Defence questions
+    var Q = [
+      ['How the AI works', 'Your V2 reply invented a fact. Why does a language model do that?', 'It predicts likely next tokens from patterns, not from checked facts, so a gap in the prompt gets filled with plausible words (a hallucination).'],
+      ['How the AI works', 'When you typed V3 into the chat, did the model learn your client’s facts for next time?', 'No. That was inference: the facts were context for that reply only. Training is a separate process that changes the model’s weights.'],
+      ['How the AI works', 'Why did the same prompt give a slightly different reply when you ran it again?', 'The app picks the next token with some randomness (temperature), so wording can vary even with the same input.'],
+      ['How the AI works', 'In a long chat, the AI forgot a rule you gave at the start. Why might that happen?', 'The context window is limited; older messages may drop out, so important rules should be restated or put in one complete prompt.'],
+      ['How the AI works', 'What is a token, and why should you care?', 'A small piece of text the model works with; prompts and replies are measured and processed in tokens, which limits length and what fits in context.'],
+      ['Classification vs generation', 'Which part of your project was classification and which was generation?', 'Sorting messages into types = choosing a label (classification). Writing replies and the help sheet = creating new content (generation).'],
+      ['Classification vs generation', 'Message 6 is a complaint. Should your kit answer it with a template? Why or why not?', 'Classify it, but a complaint needs a human response; a template can acknowledge it and route it to the owner without inventing promises.'],
+      ['Prompting', 'Which single change between versions made the biggest difference, and how do you know?', 'Point to the log: name the version, the added part (e.g. constraint), and the output difference you observed.'],
+      ['Prompting', 'Why change only one thing at a time?', 'So you can tell which change caused the improvement; changing several at once hides the cause.'],
+      ['Prompting', 'Read your final prompt. Which of the seven parts does it use, and which did you leave out on purpose?', 'Name the parts (role, task, context, audience, constraints, format, example) and justify any left out.'],
+      ['Checking', 'Show one claim you labelled Unknown. What does your kit say instead?', 'Quote the claim, show it is not in the brief, and show the “please ask” wording that replaced it.'],
+      ['Checking', 'The AI sounded very confident about a price. Why didn’t you keep it?', 'Confidence is not evidence; the brief lists prices as undecided, so the claim is Unknown and must not be published.'],
+      ['Checking', 'What is the difference between Contradicted and Unknown? Give an example from your record.', 'Contradicted = the brief says something different (fix it). Unknown = the brief doesn’t say (remove or ask).'],
+      ['Tools', 'Why did you use that tool for the help sheet instead of the chat tool?', 'Feature-based reason: editable text boxes and layout control; then a human check at phone size.'],
+      ['Tools', 'If you had to check a real-world fact, such as a public holiday date, which tool would you start with and what would you check?', 'A research tool that shows sources; open the source page and confirm it is official and current.'],
+      ['Responsible use', 'What did you decide not to paste into an AI tool, and why?', 'Real names, phone numbers or private records; external tools may store or reuse what you paste. Use fictional or approved details.'],
+      ['Responsible use', 'What bias check did you do on your help sheet?', 'Describe a concrete check, e.g. who is pictured or assumed (gender, age, ability), and what you changed.'],
+      ['Responsible use', 'How would the client know which parts of the kit were written with AI help?', 'Labels in the Defence Pack (Live/Simulated, tool used) and a note to the client; humans checked every claim.'],
+      ['Scenario', 'Tomorrow the client confirms a delivery fee. What exactly do you update?', 'Every place that says “please ask” about delivery: the help sheet, the relevant template, the verification record, then re-check.'],
+      ['Scenario', 'A customer screenshots your help sheet and it is wrong. Whose responsibility is that, the AI’s or yours?', 'Ours: people are responsible for what they publish; that is why every claim is checked against the brief.']
+    ];
+    var order = [], idx = -1, current = null;
+    function shuffle() { order = Q.map(function (_, i) { return i; }); for (var i = order.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = order[i]; order[i] = order[j]; order[j] = t; } idx = -1; }
+    shuffle();
+    var cat = document.getElementById('q-cat'), txt = document.getElementById('q-text'), hint = document.getElementById('q-hint'), hintBtn = document.getElementById('hint-btn'), count = document.getElementById('q-count');
+    document.getElementById('draw').addEventListener('click', function () {
+      idx++; if (idx >= order.length) shuffle(), idx = 0;
+      current = Q[order[idx]];
+      cat.textContent = current[0]; txt.textContent = current[1]; hint.textContent = '';
+      hintBtn.disabled = false; count.textContent = 'Question ' + (idx + 1) + ' of ' + Q.length;
+    });
+    hintBtn.addEventListener('click', function () { if (current) hint.textContent = 'A strong answer covers: ' + current[2]; });
+    var list = document.getElementById('q-list');
+    Q.forEach(function (q) { var li = document.createElement('li'); li.innerHTML = '<strong></strong> '; li.firstChild.textContent = q[0] + ':'; li.appendChild(document.createTextNode(q[1])); list.appendChild(li); });
+
+    // ---- Checklist (per-browser convenience only)
+    var KEY = 'igai-group-project-1-checks';
+    var boxes = Array.prototype.slice.call(document.querySelectorAll('#checklist-items input'));
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+    function update() {
+      var done = boxes.filter(function (b) { return b.checked; }).length;
+      document.getElementById('progress').textContent = done + ' of ' + boxes.length + ' done' + (done === boxes.length ? ' — ready to defend!' : '');
+    }
+    boxes.forEach(function (b) {
+      b.checked = !!saved[b.dataset.key];
+      b.addEventListener('change', function () {
+        saved[b.dataset.key] = b.checked;
+        try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+        update();
+      });
+    });
+    update();
+    document.getElementById('reset-checks').addEventListener('click', function () {
+      boxes.forEach(function (b) { b.checked = false; }); saved = {};
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      update();
+    });
+    document.getElementById('print').addEventListener('click', function () { window.print(); });
+  })();
+  </script>
+</body>
+</html>
