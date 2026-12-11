@@ -11,7 +11,10 @@ The exercises are companion teaching materials. They include offline practice fo
 - **Sessions 1–15:** each has an overview, a student lesson with diagrams, a key terms and recap box, a knowledge check and a practice lab workbook.
 - **Capstone:** present one course artifact, the revision you made and how you checked it, with a showcase template and marking rubric.
 - **Workshops:** content review, reusable workflows, audience adaptation, audience feedback, source-grounded briefs and source-grounded FAQs.
-- **Group Project 1:** `group-project-1/index.html`. After Sessions 1–2, groups build a checked AI help-desk kit for a fictional client and defend it in front of the class. It includes client briefs, roles, deliverables, a practice-question drawer and the marking rubric.
+- **Group projects** (practical, defended in class):
+  - Project 1, after Sessions 1–2: `group-project-1/`. Build a checked AI help-desk kit.
+  - Project 2, after Sessions 3–9: `group-project-2/`. Turn one fact sheet into a post, report, poster, slide and captioned video.
+  - Project 3, after Sessions 10–15: `group-project-3/`. Write a story ad, plan its release, handle a change and analyse campaign results.
 - **Glossary:** `glossary.html` explains every key term in plain English.
 
 Instructor guides are not part of this student site.
