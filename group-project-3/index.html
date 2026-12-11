@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Group project for Sessions 10 to 15: a story ad, a production plan, a change-day re-plan and a results analysis, defended in class.">
+  <title>Group Project 3 | Innovate with Generative AI</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .client-panel[hidden] { display: none; }
+    .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; margin-top: .85rem; }
+    .facts > div { background: var(--white); border: 1px solid var(--border); border-radius: .65rem; padding: .9rem 1rem; }
+    .facts h4 { margin: 0 0 .4rem; }
+    .facts ul { margin: 0; padding-left: 1.1rem; }
+    .facts .known { border-inline-start: 4px solid #3f8a3a; }
+    .facts .unknown { border-inline-start: 4px solid #b53f24; }
+    .client-panel > h4 { margin: 1.4rem 0 0; }
+    .inbox { counter-reset: msg; list-style: none; padding: 0; margin: .6rem 0 0; display: grid; gap: .4rem; }
+    .inbox li { counter-increment: msg; background: var(--white); border: 1px solid var(--border); border-radius: .5rem; padding: .5rem .75rem .5rem 2.6rem; position: relative; }
+    .inbox li::before { content: "M" counter(msg); position: absolute; left: .6rem; top: .5rem; font-weight: 750; font-size: .8rem; color: var(--accent-dark); }
+    .role-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .9rem; margin-top: .85rem; }
+    .role-grid article { background: var(--white); border: 1px solid var(--border); border-radius: .75rem; padding: 1rem; }
+    .role-grid h3 { margin-top: 0; font-size: 1.05rem; }
+    .deliverable { background: var(--white); border: 1px solid var(--border); border-radius: .75rem; padding: 1rem 1.15rem; margin-top: .85rem; }
+    .deliverable h3 { margin-top: 0; }
+    .deliverable .meta { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .5rem; }
+    .draw-box { background: var(--deep); color: #f5f9e9; border-radius: .75rem; padding: 1.2rem 1.3rem; margin-top: .85rem; min-height: 7.5rem; }
+    .draw-box .q { font-size: 1.2rem; font-weight: 700; line-height: 1.35; margin: .3rem 0 .6rem; }
+    .draw-box .hint { color: var(--lime); font-size: .95rem; margin: 0; }
+    .draw-box .cat { font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: #b9d7c7; }
+    .checklist { list-style: none; padding: 0; margin: .6rem 0 0; display: grid; gap: .35rem; }
+    .checklist label { display: flex; gap: .55rem; align-items: flex-start; background: var(--white); border: 1px solid var(--border); border-radius: .5rem; padding: .5rem .7rem; cursor: pointer; }
+    .checklist input { margin-top: .25rem; accent-color: var(--accent); }
+    .progress-line { font-weight: 700; color: var(--accent-dark); margin-top: .5rem; }
+    .svg-figure svg { display: block; width: 100%; height: auto; max-width: 46rem; margin-inline: auto; background: var(--white); border: 1px solid var(--border); border-radius: .55rem; }
+    @media (max-width: 640px) { .facts { grid-template-columns: 1fr; } }
+    @media print {
+      .site-header nav, .no-print, .draw-box, #rehearse .actions { display: none !important; }
+      .client-panel[hidden] { display: block !important; }
+      .client-panel { break-before: page; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">✦</span><span>Innovate with<br>Generative AI</span></a>
+      <nav aria-label="Main navigation"><a href="../index.html">Course home</a><a href="../session-10/lesson.html">Sessions 10–15</a><a href="index.html" aria-current="page">Group Project 3</a></nav>
+    </div>
+  </header>
+
+  <main id="main" class="shell" tabindex="-1">
+    <section class="hero page-hero">
+      <p class="eyebrow">GROUP PROJECT 3 · BUILT ON SESSIONS 10–15</p>
+      <h1>Story, Plan, Results</h1>
+      <p class="lead">Your client’s first campaign has run. Now they want a story-based ad, a plan to publish it on time, a quick re-plan when something changes, and an honest reading of last week’s numbers. Your group delivers all four with AI help and defends every decision.</p>
+    </section>
+
+    <div class="content">
+      <nav class="subnav" aria-label="On this page"><a href="#mission">Mission</a><a href="#clients">Pick a client</a><a href="#roles">Roles</a><a href="#deliverables">Deliverables</a><a href="#timeline">Timeline</a><a href="#defence">The defence</a><a href="#rehearse">Rehearse</a><a href="#rubric">Marking</a><a href="#checklist">Checklist</a></nav>
+
+      <section id="mission" class="content-section">
+        <h2>1. Your mission</h2>
+        <p>You can take the same client your group had in Group Project 2, or a new one. You do not need your Project 2 work to do this project. Your group will:</p>
+        <ol>
+          <li><strong>Write a short story ad</strong> using goal → obstacle → choice → consequence, prompting in stages, then revise it as an editor (Sessions 10–11).</li>
+          <li><strong>Plan the production:</strong> a task table with owners, due times and dependencies, worked backward from the publish time (Session 12).</li>
+          <li><strong>Handle a change:</strong> partway through, your instructor hands you a <strong>change card</strong>. Find every affected item, act by its status and re-plan (Session 13).</li>
+          <li><strong>Read the results</strong> of last week’s two test posts: the right metric, the right denominator, percentage points vs percent, rate vs count (Sessions 14–15).</li>
+          <li><strong>Recommend</strong> what the client should do next, with evidence, in a one-page memo.</li>
+          <li><strong>Defend it.</strong> 7 minutes of presenting and 5 minutes of questions.</li>
+        </ol>
+        <figure class="diagram svg-figure">
+          <figcaption>Four jobs, one client: each one feeds the recommendation</figcaption>
+          <svg viewBox="0 0 640 160" role="img" aria-label="Four boxes in a row: Story ad, sessions 10 and 11. Plan, session 12. Change card, session 13, marked with a lightning symbol. Results, sessions 14 and 15. All four point down to one box: recommendation memo to the client.">
+            <g font-size="12" text-anchor="middle">
+              <rect x="10" y="12" width="140" height="58" rx="9" fill="#f3e2f7" stroke="#6b2a7d"/><text x="80" y="36" font-weight="700" fill="#6b2a7d">Story ad</text><text x="80" y="54" font-size="11" fill="#6b2a7d">Sessions 10–11</text>
+              <rect x="170" y="12" width="140" height="58" rx="9" fill="#e3eff9" stroke="#8cb6db"/><text x="240" y="36" font-weight="700" fill="#164873">Plan</text><text x="240" y="54" font-size="11" fill="#164873">Session 12</text>
+              <rect x="330" y="12" width="140" height="58" rx="9" fill="#fde2dc" stroke="#c03a22"/><text x="400" y="36" font-weight="700" fill="#8c2612">⚡ Change card</text><text x="400" y="54" font-size="11" fill="#8c2612">Session 13</text>
+              <rect x="490" y="12" width="140" height="58" rx="9" fill="#fff4d6" stroke="#d9a520"/><text x="560" y="36" font-weight="700" fill="#5c4300">Results</text><text x="560" y="54" font-size="11" fill="#5c4300">Sessions 14–15</text>
+              <rect x="200" y="104" width="240" height="44" rx="9" fill="#193d34"/><text x="320" y="124" font-weight="700" fill="#d9f4a9">Recommendation memo</text><text x="320" y="140" font-size="11" fill="#fff">what to do next, and the evidence</text>
+            </g>
+            <g stroke="#106657" stroke-width="1.5"><line x1="80" y1="70" x2="250" y2="104"/><line x1="240" y1="70" x2="300" y2="104"/><line x1="400" y1="70" x2="340" y2="104"/><line x1="560" y1="70" x2="390" y2="104"/></g>
+          </svg>
+        </figure>
+        <div class="why-box">
+          <h3>Why this is a good test of what you learned</h3>
+          <p>AI tools are good at producing a neat story, a tidy table and a confident summary of numbers. Each can hide a mistake: a story where the problem solves itself, a plan with an invented deadline, a “winner” picked on the wrong denominator. Your marks come from finding those.</p>
+        </div>
+      </section>
+
+      <section id="clients" class="content-section">
+        <h2>2. Pick your client</h2>
+        <p>Each client has the same next job: <strong>publish a story ad on Friday at 9 am</strong>, with a <strong>printed poster in the window by Thursday 5 pm</strong> and an <strong>email to subscribers on Friday at 12 noon</strong>. Your team can work Monday to Thursday. Each client also sent last week’s results.</p>
+        <div class="tab-bar no-print" role="tablist" aria-label="Client briefs and results">
+          <button type="button" class="tab-btn" role="tab" id="tab-juice" aria-controls="panel-juice" aria-selected="true">A · Kora Juice Bar</button>
+          <button type="button" class="tab-btn" role="tab" id="tab-tailor" aria-controls="panel-tailor" aria-selected="false" tabindex="-1">B · Unity Tailoring Studio</button>
+          <button type="button" class="tab-btn" role="tab" id="tab-health" aria-controls="panel-health" aria-selected="false" tabindex="-1">C · Harbour Health Fair</button>
+        </div>
+
+        <div class="client-panel" role="tabpanel" id="panel-juice" aria-labelledby="tab-juice">
+          <h3>Client A · Kora Juice Bar</h3>
+          <div class="facts">
+            <div class="known"><h4>Story ad brief (confirmed)</h4><ul>
+              <li>Goal of the ad: get students to try the new Lake Street branch.</li>
+              <li>Lake Street branch: 22 Lake Street, opposite the bus stop.</li>
+              <li>Juices are made fresh to order.</li>
+              <li>Bring a reusable cup for 10% off any drink.</li>
+              <li>New: open <strong>Monday–Saturday, 8 am–6 pm</strong>.</li>
+            </ul></div>
+            <div class="unknown"><h4>Still unknown</h4><ul>
+              <li>Prices.</li>
+              <li>Delivery apps.</li>
+              <li>Sunday opening.</li>
+            </ul></div>
+          </div>
+          <h4>Last week’s results: two posts, both ran Monday–Wednesday</h4>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Kora Juice Bar results"><table><thead><tr><th scope="col">Post</th><th scope="col">Reach</th><th scope="col">Impressions</th><th scope="col">Interactions</th><th scope="col">Link clicks</th></tr></thead><tbody>
+            <tr><th scope="row">A · Photo of the juices</th><td>1,500</td><td>2,000</td><td>90</td><td>40</td></tr>
+            <tr><th scope="row">B · “Free juice” countdown</th><td>800</td><td>1,000</td><td>72</td><td>30</td></tr>
+          </tbody></table></div>
+          <p>The owner says: <em>“Post B is our winner, isn’t it? Let’s only do countdowns from now on.”</em></p>
+        </div>
+
+        <div class="client-panel" role="tabpanel" id="panel-tailor" aria-labelledby="tab-tailor" hidden>
+          <h3>Client B · Unity Tailoring Studio</h3>
+          <div class="facts">
+            <div class="known"><h4>Story ad brief (confirmed)</h4><ul>
+              <li>Goal of the ad: get young adults to book a fitting before interview season.</li>
+              <li>Studio: 5 Station Road, first floor (stairs only).</li>
+              <li>Fittings now by appointment: call 0800 000 0303 (fictional).</li>
+              <li>A fitting takes about 15 minutes. Bring a garment that fits you well.</li>
+            </ul></div>
+            <div class="unknown"><h4>Still unknown</h4><ul>
+              <li>Prices.</li>
+              <li>How long a finished outfit takes.</li>
+              <li>Home visits.</li>
+            </ul></div>
+          </div>
+          <h4>Last week’s results: two posts</h4>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Unity Tailoring Studio results"><table><thead><tr><th scope="col">Post</th><th scope="col">Ran for</th><th scope="col">Reach</th><th scope="col">Impressions</th><th scope="col">Interactions</th><th scope="col">Link clicks</th></tr></thead><tbody>
+            <tr><th scope="row">A · Before-and-after fitting photo</th><td>3 days</td><td>1,200</td><td>1,500</td><td>48</td><td>30</td></tr>
+            <tr><th scope="row">B · “Interview-ready” tip card</th><td>7 days</td><td>2,000</td><td>2,500</td><td>60</td><td>25</td></tr>
+          </tbody></table></div>
+          <p>The owner says: <em>“The tip card reached way more people, so it must be better.”</em></p>
+        </div>
+
+        <div class="client-panel" role="tabpanel" id="panel-health" aria-labelledby="tab-health" hidden>
+          <h3>Client C · Harbour Community Health Fair</h3>
+          <div class="facts">
+            <div class="known"><h4>Story ad brief (confirmed)</h4><ul>
+              <li>Goal of the ad: get older residents to come to the next health fair.</li>
+              <li>Next fair: Saturday, 9 am–1 pm, Harbour Community Hall (Dock Road entrance).</li>
+              <li>Free blood pressure and eye checks. Bring a list of your medicines.</li>
+              <li>The hall has a ramp and seating while you wait.</li>
+            </ul></div>
+            <div class="unknown"><h4>Still unknown</h4><ul>
+              <li>Vaccinations or blood tests.</li>
+              <li>Names of volunteers.</li>
+              <li>Free glasses.</li>
+            </ul></div>
+          </div>
+          <h4>Last week’s results: two posts, both ran Thursday–Sunday</h4>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Harbour Health Fair results"><table><thead><tr><th scope="col">Post</th><th scope="col">Reach</th><th scope="col">Impressions</th><th scope="col">Interactions</th><th scope="col">Link clicks</th></tr></thead><tbody>
+            <tr><th scope="row">A · Photo of a volunteer nurse</th><td>2,400</td><td>3,000</td><td>96</td><td>45</td></tr>
+            <tr><th scope="row">B · “What to bring” checklist</th><td>1,000</td><td>1,200</td><td>50</td><td>24</td></tr>
+          </tbody></table></div>
+          <p>The coordinator says: <em>“The checklist did 0.5% better, so it hardly matters which we use.”</em></p>
+        </div>
+        <p class="notice">Use <strong>link clicks ÷ impressions</strong> for click-through rate and <strong>interactions ÷ reach</strong> for engagement rate, as in Session 14. Show the numerator and denominator every time.</p>
+      </section>
+
+      <section id="roles" class="content-section">
+        <h2>3. Group roles (4–5 people)</h2>
+        <div class="role-grid">
+          <article><h3>Project lead</h3><p>Runs the timeline, receives the change card and leads the re-plan (D3).</p></article>
+          <article><h3>Story lead</h3><p>Prompts the story in stages and leads the editor’s revision (D1).</p></article>
+          <article><h3>Planner</h3><p>Builds the task table and dependency chart, and keeps the assumptions list (D2).</p></article>
+          <article><h3>Data lead</h3><p>Calculates every rate by hand and checks any AI calculation (D4).</p></article>
+          <article><h3>Client lead <span class="badge badge-neutral">5th member</span></h3><p>Writes the recommendation memo (D5). In a group of 4, the data lead covers this.</p></article>
+        </div>
+      </section>
+
+      <section id="deliverables" class="content-section">
+        <h2>4. What you must hand in</h2>
+        <p>Put everything in one <strong>Results Pack</strong>. Label every AI output <span class="badge badge-info">Live</span> or <span class="badge badge-neutral">Simulated</span>.</p>
+
+        <article class="deliverable">
+          <div class="meta"><span class="badge badge-info">Session 10</span><span class="badge badge-info">Session 11</span><span class="badge badge-neutral">8 marks</span></div>
+          <h3>D1 · Story ad (150–250 words)</h3>
+          <ul>
+            <li>A short story about a <strong>fictional</strong> customer: goal → obstacle → choice → consequence. The client’s service should help, but the <strong>character must make the choice</strong>. No convenient rescue.</li>
+            <li><strong>Staged prompting log:</strong> (1) outline prompt and output, (2) scene prompt and output, (3) one targeted revision prompt and what it changed.</li>
+            <li><strong>Editor’s check:</strong> quote the sentence for each of the four beats, and check every fact against the brief.</li>
+            <li>Label it clearly as a story (e.g. “A story inspired by our customers”). A made-up story must never look like a real review.</li>
+          </ul>
+        </article>
+
+        <article class="deliverable">
+          <div class="meta"><span class="badge badge-info">Session 12</span><span class="badge badge-neutral">6 marks</span></div>
+          <h3>D2 · Production plan</h3>
+          <ul>
+            <li>A task table: <strong>Task, Owner, Due, Depends on</strong>. Cover the story post, the poster (design, review, print, put up) and the email.</li>
+            <li>Work <strong>backward</strong> from Friday 9 am, Thursday 5 pm and Friday 12 noon. Put review before anything is published.</li>
+            <li>A dependency sketch or simple Gantt chart.</li>
+            <li>If an AI drafted the table, include its <strong>Assumptions</strong> list and show which ones you removed.</li>
+          </ul>
+        </article>
+
+        <article class="deliverable">
+          <div class="meta"><span class="badge badge-info">Session 13</span><span class="badge badge-neutral">6 marks</span></div>
+          <h3>D3 · Change-day re-plan</h3>
+          <p>At Meeting 3 your instructor hands you a <strong>change card</strong>. Within that meeting:</p>
+          <ol>
+            <li>List <strong>every item</strong> that mentions the changed fact, with its <strong>status</strong> on the card.</li>
+            <li>Give each item its action: draft = edit · queued = pause and fix · published = correct · printed = withdraw and reprint.</li>
+            <li>Re-plan backward from the next deadline. Every action gets a named owner and a time.</li>
+          </ol>
+        </article>
+
+        <article class="deliverable">
+          <div class="meta"><span class="badge badge-info">Session 14</span><span class="badge badge-info">Session 15</span><span class="badge badge-neutral">7 marks</span></div>
+          <h3>D4 · Results analysis</h3>
+          <ul>
+            <li>Click-through rate and engagement rate for both posts, each written as <strong>numerator ÷ denominator</strong>.</li>
+            <li>The difference in <strong>percentage points</strong> and in <strong>percent</strong>.</li>
+            <li>Rate vs count: which post got <strong>more clicks in total</strong>, and does it matter for the client’s goal?</li>
+            <li>Is the comparison <strong>fair</strong>? (Same time window? Big enough numbers?)</li>
+            <li>Three sentences: what the data shows · what might explain it · what test would check that idea (change one thing only).</li>
+            <li>If you asked an AI to calculate, show its answer and your by-hand check.</li>
+          </ul>
+        </article>
+
+        <article class="deliverable">
+          <div class="meta"><span class="badge badge-info">Sessions 14–15</span><span class="badge badge-neutral">3 marks</span></div>
+          <h3>D5 · Recommendation memo (one page)</h3>
+          <p>Write to the client in plain language: answer their comment about the results, say what to do next week, and name the one test you would run. Every claim must point to your D4 numbers.</p>
+        </article>
+      </section>
+
+      <section id="timeline" class="content-section">
+        <h2>5. Timeline</h2>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Project timeline"><table><thead><tr><th scope="col">When</th><th scope="col">What to do</th><th scope="col">Evidence by the end</th></tr></thead><tbody>
+          <tr><th scope="row">Meeting 1</th><td>Groups, client, roles. Story outline and scene (D1 stages 1–2). Start the plan.</td><td>Outline, first scene, draft task table.</td></tr>
+          <tr><th scope="row">Meeting 2</th><td>Story revision and editor’s check. Finish the plan (D2). Calculate the results (D4).</td><td>Final story; full plan; rates by hand.</td></tr>
+          <tr><th scope="row">Meeting 3</th><td><strong>Change card arrives.</strong> Re-plan (D3). Finish D4 and write the memo (D5).</td><td>Re-plan table; memo draft.</td></tr>
+          <tr><th scope="row">Defence day</th><td>Present and answer questions.</td><td>Results Pack handed in.</td></tr>
+        </tbody></table></div>
+      </section>
+
+      <section id="defence" class="content-section">
+        <h2>6. The defence: 12 minutes per group</h2>
+        <figure class="diagram svg-figure">
+          <figcaption>How to spend your 7 minutes, then 5 minutes of questions</figcaption>
+          <svg viewBox="0 0 640 120" role="img" aria-label="A 12-minute bar. 1.5 minutes: read the story and show its four beats. 1.5 minutes: the plan. 1.5 minutes: the change card and re-plan. 2 minutes: the results and recommendation. 0.5 minutes: close. Then 5 minutes of questions.">
+            <g font-size="11" font-weight="700" text-anchor="middle">
+              <rect x="10" y="20" width="78" height="44" fill="#d7b6e0"/><text x="49" y="40" fill="#122c2b">1.5</text><text x="49" y="56" font-size="9" font-weight="400" fill="#122c2b">Story</text>
+              <rect x="88" y="20" width="78" height="44" fill="#8cb6db"/><text x="127" y="40" fill="#122c2b">1.5</text><text x="127" y="56" font-size="9" font-weight="400" fill="#122c2b">Plan</text>
+              <rect x="166" y="20" width="78" height="44" fill="#e8a08f"/><text x="205" y="40" fill="#122c2b">1.5</text><text x="205" y="56" font-size="9" font-weight="400" fill="#122c2b">Change card</text>
+              <rect x="244" y="20" width="104" height="44" fill="#e8c766"/><text x="296" y="40" fill="#122c2b">2</text><text x="296" y="56" font-size="9" font-weight="400" fill="#122c2b">Results + advice</text>
+              <rect x="348" y="20" width="26" height="44" fill="#9ac45c"/><text x="361" y="46" font-size="9" fill="#122c2b">.5</text>
+              <rect x="374" y="20" width="256" height="44" fill="#193d34"/><text x="502" y="40" fill="#d9f4a9">5 min</text><text x="502" y="56" font-size="10" font-weight="400" fill="#fff">Questions: anyone can be asked</text>
+            </g>
+            <g font-size="10" fill="#495e5b"><text x="10" y="82">0:00</text><text x="362" y="82">7:00</text><text x="604" y="82">12:00</text></g>
+            <text x="320" y="106" text-anchor="middle" font-size="11" fill="#495e5b">Show your working on screen: the beat quotes, the dependency chart and every fraction.</text>
+          </svg>
+        </figure>
+        <div class="trap-box">
+          <h3>What loses marks in a defence</h3>
+          <ul>
+            <li>A story where the problem solves itself, or a made-up story that looks like a real review.</li>
+            <li>A plan where something is published before it is reviewed, or the poster is printed after Thursday 5 pm.</li>
+            <li>Missing an item on the change card, or “fixing” a printed poster by editing the file.</li>
+            <li>Saying “1% better” when you mean 1 percentage point, or using reach where impressions belong.</li>
+            <li>Calling a winner without checking whether the comparison was fair.</li>
+          </ul>
+        </div>
+        <div class="try-it">
+          <h3>What a strong defence sounds like</h3>
+          <p><em>“Post B has the higher click-through rate: 30 ÷ 1,000 is 3%, against 40 ÷ 2,000, which is 2%. That’s 1 percentage point, or 50% higher. But post A got 40 clicks to B’s 30, because it was shown twice as often. So we wouldn’t drop photos. Next week we’d test the countdown text on top of the photo, changing only that one thing, over the same three days.”</em></p>
+        </div>
+      </section>
+
+      <section id="rehearse" class="content-section">
+        <h2>7. Rehearse: draw a defence question</h2>
+        <p>Press the button, point at a group member and give them 30 seconds to answer.</p>
+        <div class="draw-box" aria-live="polite">
+          <p class="cat" id="q-cat">Ready when you are</p>
+          <p class="q" id="q-text">Press “Draw a question” to start.</p>
+          <p class="hint" id="q-hint"></p>
+        </div>
+        <div class="actions no-print">
+          <button type="button" class="button primary" id="draw">Draw a question</button>
+          <button type="button" class="button secondary" id="hint-btn" disabled>Show what a strong answer covers</button>
+          <span class="notice" id="q-count"></span>
+        </div>
+        <details>
+          <summary>See all defence questions</summary>
+          <ol id="q-list"></ol>
+        </details>
+      </section>
+
+      <section id="rubric" class="content-section">
+        <h2>8. How you are marked (50 marks)</h2>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Marking rubric"><table><thead><tr><th scope="col">Part</th><th scope="col">Marks</th><th scope="col">Full marks look like</th></tr></thead><tbody>
+          <tr><th scope="row">D1 Story ad</th><td>8</td><td>Four clear beats with the character choosing; staged log shows what each stage changed; facts all confirmed; labelled as a story.</td></tr>
+          <tr><th scope="row">D2 Production plan</th><td>6</td><td>Every task has an owner, due time and dependency; review before publishing; all three deadlines met; assumptions handled.</td></tr>
+          <tr><th scope="row">D3 Change-day re-plan</th><td>6</td><td>Every affected item found; each action matches its status; owners and times realistic.</td></tr>
+          <tr><th scope="row">D4 Results analysis</th><td>7</td><td>All rates correct with fractions shown; points vs percent right; rate vs count discussed; fairness checked; one-change test proposed.</td></tr>
+          <tr><th scope="row">D5 Recommendation memo</th><td>3</td><td>Answers the client’s comment honestly in plain language, backed by D4.</td></tr>
+          <tr><th scope="row">Defence: explains how it works</th><td>6</td><td>Uses Session 10–15 ideas correctly (beats, staged prompting, dependencies, status rule, denominators).</td></tr>
+          <tr><th scope="row">Defence: justifies with evidence</th><td>6</td><td>Points to the beat quotes, the plan, the card or the numbers.</td></tr>
+          <tr><th scope="row">Defence: every member answers</th><td>4</td><td>Each member answers at least one question clearly.</td></tr>
+          <tr><th scope="row">Defence: responsible use</th><td>4</td><td>Fictional story labelled; no invented facts or testimonials; AI help labelled; honest about uncertain results.</td></tr>
+          <tr><th scope="row"><strong>Total</strong></th><td><strong>50</strong></td><td></td></tr>
+        </tbody></table></div>
+        <p class="notice">D1–D5 (30) is a group mark. Defence marks (20) are given to each member.</p>
+      </section>
+
+      <section id="checklist" class="content-section">
+        <h2>9. Group checklist</h2>
+        <p>Tick items as your group finishes them. Ticks are saved in this browser only.</p>
+        <ul class="checklist" id="checklist-items">
+          <li><label><input type="checkbox" data-key="roles"> Roles assigned and client chosen</label></li>
+          <li><label><input type="checkbox" data-key="d1"> D1 · Story written in stages, beats quoted, facts checked, labelled as a story</label></li>
+          <li><label><input type="checkbox" data-key="d2"> D2 · Task table and dependency chart meet all three deadlines</label></li>
+          <li><label><input type="checkbox" data-key="d3"> D3 · Change card handled: every item, every action, every owner</label></li>
+          <li><label><input type="checkbox" data-key="d4"> D4 · Rates by hand, points vs percent, rate vs count, fairness, next test</label></li>
+          <li><label><input type="checkbox" data-key="d5"> D5 · Recommendation memo written</label></li>
+          <li><label><input type="checkbox" data-key="rehearse"> 7-minute talk rehearsed and timed</label></li>
+          <li><label><input type="checkbox" data-key="everyone"> Every member has answered at least two practice questions</label></li>
+        </ul>
+        <p class="progress-line" id="progress" aria-live="polite"></p>
+        <div class="actions no-print"><button type="button" class="button secondary" id="print">Print this brief</button><button type="button" class="button secondary" id="reset-checks">Clear ticks</button></div>
+      </section>
+    </div>
+
+  </main>
+  <footer class="site-footer"><div class="shell foot-inner"><strong>Innovate with Generative AI</strong><span>Group Project 3 · Sessions 10–15</span><a href="#main">Back to top ↑</a></div></footer>
+
+  <script>
+  (function () {
+    // ---- Client tabs
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+    function select(tab) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { select(t); });
+      t.addEventListener('keydown', function (e) {
+        var n = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!n) return;
+        var next = tabs[(i + n + tabs.length) % tabs.length];
+        select(next); next.focus(); e.preventDefault();
+      });
+    });
+
+    // ---- Defence questions
+    var Q = [
+ [
+  "Story",
+  "Point to the sentence where your character makes the choice.",
+  "Quote it; the character, not luck or the shop, decides; explain how the consequence follows."
+ ],
+ [
+  "Story",
+  "Why prompt in stages instead of asking for the whole story at once?",
+  "Outline first lets you fix structure cheaply; then the scene; then one targeted revision; each stage is checkable."
+ ],
+ [
+  "Story",
+  "What did your one targeted revision change, and why that and not more?",
+  "Name the single problem (e.g. convenient rescue), the revision prompt and the before/after; smallest useful change."
+ ],
+ [
+  "Story",
+  "Your customer is fictional. How do you stop the ad misleading people?",
+  "Label it as a story; no fake names presented as reviews; only confirmed facts about the service."
+ ],
+ [
+  "Plan",
+  "Which task has the most other tasks depending on it?",
+  "Point to the dependency chart; explain the knock-on effect if it is late."
+ ],
+ [
+  "Plan",
+  "Why does review come before posting in your plan?",
+  "Once published, mistakes reach readers and must be corrected publicly; review first is cheaper."
+ ],
+ [
+  "Plan",
+  "Show one assumption the AI made that you removed.",
+  "Quote it, show the brief does not confirm it, and what replaced it."
+ ],
+ [
+  "Change",
+  "Walk us through your change card: which item was hardest to fix?",
+  "Usually the printed poster: withdraw and reprint, with owner and time before the deadline."
+ ],
+ [
+  "Change",
+  "Why does a queued post need different action from a draft?",
+  "Queued will publish automatically; pause it first, then fix; a draft can just be edited."
+ ],
+ [
+  "Change",
+  "How did you make sure you found every item that mentioned the changed fact?",
+  "Searched the plan or asset list, counted items, checked each against the card."
+ ],
+ [
+  "Results",
+  "Say your click-through rates as fractions.",
+  "Numerator link clicks, denominator impressions, for each post, with the result."
+ ],
+ [
+  "Results",
+  "What is the difference between 1 percentage point and 1 percent?",
+  "Points = subtract the rates (3% − 2% = 1 point); percent = relative change (1 ÷ 2 = 50% higher)."
+ ],
+ [
+  "Results",
+  "One post had the better rate. Did it also get more clicks? Why does that matter?",
+  "Rate vs count: a post shown more often can get more clicks at a lower rate; the goal decides which matters."
+ ],
+ [
+  "Results",
+  "Was your comparison fair?",
+  "Same time window and similar conditions? Numbers large enough? If not, say what you can and cannot conclude."
+ ],
+ [
+  "Results",
+  "What one-change test would you run next week?",
+  "Change one thing only, keep everything else and the window the same, decide the metric before running it."
+ ],
+ [
+  "Responsible use",
+  "The client wanted a clear winner. How did you stay honest?",
+  "Reported what the data shows, what it does not, and proposed a test instead of overclaiming."
+ ],
+ [
+  "Scenario",
+  "The AI’s calculation disagreed with yours. What did you do?",
+  "Rechecked numerator and denominator by hand; trusted the shown working, not the confident tone."
+ ]
+];
+    var order = [], idx = -1, current = null;
+    function shuffle() { order = Q.map(function (_, i) { return i; }); for (var i = order.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = order[i]; order[i] = order[j]; order[j] = t; } idx = -1; }
+    shuffle();
+    var cat = document.getElementById('q-cat'), txt = document.getElementById('q-text'), hint = document.getElementById('q-hint'), hintBtn = document.getElementById('hint-btn'), count = document.getElementById('q-count');
+    document.getElementById('draw').addEventListener('click', function () {
+      idx++; if (idx >= order.length) shuffle(), idx = 0;
+      current = Q[order[idx]];
+      cat.textContent = current[0]; txt.textContent = current[1]; hint.textContent = '';
+      hintBtn.disabled = false; count.textContent = 'Question ' + (idx + 1) + ' of ' + Q.length;
+    });
+    hintBtn.addEventListener('click', function () { if (current) hint.textContent = 'A strong answer covers: ' + current[2]; });
+    var list = document.getElementById('q-list');
+    Q.forEach(function (q) { var li = document.createElement('li'); li.innerHTML = '<strong></strong> '; li.firstChild.textContent = q[0] + ':'; li.appendChild(document.createTextNode(q[1])); list.appendChild(li); });
+
+    // ---- Checklist (per-browser convenience only)
+    var KEY = 'igai-group-project-3-checks';
+    var boxes = Array.prototype.slice.call(document.querySelectorAll('#checklist-items input'));
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+    function update() {
+      var done = boxes.filter(function (b) { return b.checked; }).length;
+      document.getElementById('progress').textContent = done + ' of ' + boxes.length + ' done' + (done === boxes.length ? ' — ready to defend!' : '');
+    }
+    boxes.forEach(function (b) {
+      b.checked = !!saved[b.dataset.key];
+      b.addEventListener('change', function () {
+        saved[b.dataset.key] = b.checked;
+        try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+        update();
+      });
+    });
+    update();
+    document.getElementById('reset-checks').addEventListener('click', function () {
+      boxes.forEach(function (b) { b.checked = false; }); saved = {};
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      update();
+    });
+    document.getElementById('print').addEventListener('click', function () { window.print(); });
+  })();
+  </script>
+</body>
+</html>
