@@ -124,17 +124,21 @@ There are **47 new explanatory figures**, plus a rebuilt Session 8 timeline. The
 - **Capstone:** showcase template with timing bar.
 - **Workshops:** one diagram each.
 
-## 3. Still recommended (not done in this pass)
+## 3. Follow-up work (2026-12-09 to 2026-12-11)
 
-1. **Real screenshots.** The tool drawings are deliberately generic. If you want real screenshots, capture them yourselves and plan to refresh them every term, because interfaces change.
-2. **Session 1 is still long** for one 2-hour beginner session: 7 concepts plus 10 labs. Consider moving tools and labs D–J into Session 2.
-3. **The second half of the course has little AI content.** Sessions 11–15 are mostly story editing, project planning and analytics. Consider one live prompt demo per session, such as asking an AI for a task table or for formulas with a checked answer.
-4. **Every scenario is a campus event.** One business or community scenario would help learners see how the skills transfer.
-5. **Two style systems.** Sessions 1–2 use their own `styles.css`/`site.js`, while the rest share the root files. They match today but could drift apart; consider merging.
-6. **Instructor guides** were not updated. Wording that now differs:
-   - Session 4: "Contradicted (False)".
-   - Session 5: speaker-note slide references.
-7. **Zip packs** in the parent folder still contain the old version. Rebuild them from this folder before you distribute.
+Done:
+
+1. **Session 1 length.** The lesson now opens with a route table: sections 1–4 are *Core* (about 75 minutes), sections 5–6 are marked *Preview* because Session 2 teaches them fully, and labs D–J are *Optional*. No workbook fields were moved, so saved answers are unaffected.
+2. **AI in Sessions 11–15.** Each lesson has a "Try it live with AI" box: a prompt to copy, the checks to run on the answer, and an offline alternative. Sessions 14 and 15 give the correct numbers so learners can catch a wrong denominator or "1% vs 1 percentage point".
+3. **Beyond campus.** "Same skill at work" examples (pharmacy, bakery, mechanic, charity, restaurant, online shop) in Sessions 3, 5, 7, 10, 12 and 14. All three group projects use business or community clients.
+4. **Group projects.** Three defend-in-class projects: Project 1 after Sessions 1–2, Project 2 after Sessions 3–9 (one fact sheet into post, report, poster, slide and captioned video), Project 3 after Sessions 10–15 (story ad, plan, change card, results analysis). Each has an instructor guide with answer keys and a marking sheet.
+5. **Instructor guides** for Sessions 2, 3, 4, 8 and 9 now match the lessons. The save note in the Session 2–6 labs now matches the other labs.
+6. **Zip packs** rebuilt from this folder; the originals are in `../_previous packs/`.
+
+Deliberately not done:
+
+- **Real screenshots.** These need your own logged-in accounts, and interfaces change every few months. The drawings stay generic. If you add screenshots, capture them yourselves and date them.
+- **Merging the two style systems.** Sessions 1–2 keep their own `styles.css`/`site.js` because that is what lets them ship as standalone Session 1 and Session 2 packs. Instead, the shared badge styles were copied into both so the new route table renders the same everywhere. If you change shared components in the root `styles.css`, copy the change into `session-1/styles.css` and `session-2/styles.css`.
 
 ## 4. How the changes were checked
 
