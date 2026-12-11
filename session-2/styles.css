@@ -182,3 +182,10 @@ progress { width: min(100%, 22rem); height: 1rem; margin-top: .25rem; accent-col
 .how-to h3 { margin-top: 0; }
 @media (max-width: 560px) { .key-terms dl { grid-template-columns: 1fr; } .key-terms dd { margin-bottom: .45rem; } }
 @media print { .svg-figure svg { break-inside: avoid; print-color-adjust: exact; } }
+
+/* Status badges (same as the shared course styles.css) */
+.badge { display: inline-block; font-size: .75rem; font-weight: 750; letter-spacing: .04em; text-transform: uppercase; padding: .14rem .48rem; border-radius: .3rem; vertical-align: middle; }
+.badge-ok { background: #dff4d8; color: #194d1e; border: 1px solid #b4dcab; }
+.badge-warn { background: #fce6df; color: #8c2612; border: 1px solid #eabcb0; }
+.badge-info { background: #e3eff9; color: #164873; border: 1px solid #b8d3eb; }
+.badge-neutral { background: var(--wash); color: var(--deep); border: 1px solid var(--border); }
