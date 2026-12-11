@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Group project for Sessions 3 to 9: one fact sheet turned into a post, report, poster, slide and captioned video, then defended in class.">
+  <title>Group Project 2 | Innovate with Generative AI</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .client-panel[hidden] { display: none; }
+    .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; margin-top: .85rem; }
+    .facts > div { background: var(--white); border: 1px solid var(--border); border-radius: .65rem; padding: .9rem 1rem; }
+    .facts h4 { margin: 0 0 .4rem; }
+    .facts ul { margin: 0; padding-left: 1.1rem; }
+    .facts .known { border-inline-start: 4px solid #3f8a3a; }
+    .facts .unknown { border-inline-start: 4px solid #b53f24; }
+    .client-panel > h4 { margin: 1.4rem 0 0; }
+    .inbox { counter-reset: msg; list-style: none; padding: 0; margin: .6rem 0 0; display: grid; gap: .4rem; }
+    .inbox li { counter-increment: msg; background: var(--white); border: 1px solid var(--border); border-radius: .5rem; padding: .5rem .75rem .5rem 2.6rem; position: relative; }
+    .inbox li::before { content: "M" counter(msg); position: absolute; left: .6rem; top: .5rem; font-weight: 750; font-size: .8rem; color: var(--accent-dark); }
+    .role-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .9rem; margin-top: .85rem; }
+    .role-grid article { background: var(--white); border: 1px solid var(--border); border-radius: .75rem; padding: 1rem; }
+    .role-grid h3 { margin-top: 0; font-size: 1.05rem; }
+    .deliverable { background: var(--white); border: 1px solid var(--border); border-radius: .75rem; padding: 1rem 1.15rem; margin-top: .85rem; }
+    .deliverable h3 { margin-top: 0; }
+    .deliverable .meta { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .5rem; }
+    .draw-box { background: var(--deep); color: #f5f9e9; border-radius: .75rem; padding: 1.2rem 1.3rem; margin-top: .85rem; min-height: 7.5rem; }
+    .draw-box .q { font-size: 1.2rem; font-weight: 700; line-height: 1.35; margin: .3rem 0 .6rem; }
+    .draw-box .hint { color: var(--lime); font-size: .95rem; margin: 0; }
+    .draw-box .cat { font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: #b9d7c7; }
+    .checklist { list-style: none; padding: 0; margin: .6rem 0 0; display: grid; gap: .35rem; }
+    .checklist label { display: flex; gap: .55rem; align-items: flex-start; background: var(--white); border: 1px solid var(--border); border-radius: .5rem; padding: .5rem .7rem; cursor: pointer; }
+    .checklist input { margin-top: .25rem; accent-color: var(--accent); }
+    .progress-line { font-weight: 700; color: var(--accent-dark); margin-top: .5rem; }
+    .svg-figure svg { display: block; width: 100%; height: auto; max-width: 46rem; margin-inline: auto; background: var(--white); border: 1px solid var(--border); border-radius: .55rem; }
+    @media (max-width: 640px) { .facts { grid-template-columns: 1fr; } }
+    @media print {
+      .site-header nav, .no-print, .draw-box, #rehearse .actions { display: none !important; }
+      .client-panel[hidden] { display: block !important; }
+      .client-panel { break-before: page; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">✦</span><span>Innovate with<br>Generative AI</span></a>
+      <nav aria-label="Main navigation"><a href="../index.html">Course home</a><a href="../session-3/lesson.html">Sessions 3–9</a><a href="index.html" aria-current="page">Group Project 2</a></nav>
+    </div>
+  </header>
+
+  <main id="main" class="shell" tabindex="-1">
+    <section class="hero page-hero">
+      <p class="eyebrow">GROUP PROJECT 2 · BUILT ON SESSIONS 3–9</p>
+      <h1>One Fact Sheet, Every Format</h1>
+      <p class="lead">A local business or community group needs a launch campaign: a social post, an internal report, a poster, a slide, and an 18-second captioned video. Your group makes all of it with AI help, keeps every fact identical across every format, and defends it in front of the class.</p>
+    </section>
+
+    <div class="content">
+      <nav class="subnav" aria-label="On this page"><a href="#mission">Mission</a><a href="#clients">Pick a client</a><a href="#roles">Roles</a><a href="#deliverables">Deliverables</a><a href="#timeline">Timeline</a><a href="#defence">The defence</a><a href="#rehearse">Rehearse</a><a href="#rubric">Marking</a><a href="#checklist">Checklist</a></nav>
+
+      <section id="mission" class="content-section">
+        <h2>1. Your mission</h2>
+        <p>Real organisations rarely need just one piece of content. The same few facts (what, when, where, what to bring) must appear correctly in a post, a poster, a slide and a video. The more formats, the more chances for a fact to drift. Your group will:</p>
+        <ol>
+          <li><strong>Write the brief and the prompt</strong> (Session 3), then generate a public post and a coordinator report from the same facts (Session 4).</li>
+          <li><strong>Audit every draft</strong> with Confirmed, Contradicted, Unknown and Omitted, and give one round of 4-step feedback (Sessions 3–4).</li>
+          <li><strong>Design a poster and a slide</strong> using the Two-Layer Rule, then test them for size, eye path and contrast (Sessions 5–6).</li>
+          <li><strong>Plan an 18-second video:</strong> a timed script and a 3-shot storyboard (Session 7).</li>
+          <li><strong>Edit the video and caption it</strong> with a checked SRT file, or build it as a paper timeline (Sessions 8–9).</li>
+          <li><strong>Prove consistency:</strong> one table showing every fact in every format.</li>
+          <li><strong>Defend it.</strong> 7 minutes of presenting and 5 minutes of questions. Anyone can be asked anything.</li>
+        </ol>
+        <figure class="diagram svg-figure">
+          <figcaption>One fact sheet feeds every format, and every format is checked back against it</figcaption>
+          <svg viewBox="0 0 640 230" role="img" aria-label="A fact sheet in the centre-left feeds six formats on the right: social post, coordinator report, poster, slide, video script and captions. Arrows go out from the fact sheet to each format. On the right, a dashed box labelled consistency map: every fact times every format equals a tick or a fix.">
+            <rect x="20" y="70" width="150" height="96" rx="10" fill="#193d34"/>
+            <text x="95" y="98" text-anchor="middle" font-size="14" font-weight="700" fill="#d9f4a9">Fact sheet</text>
+            <text x="95" y="120" text-anchor="middle" font-size="11" fill="#fff">what · when · where</text>
+            <text x="95" y="136" text-anchor="middle" font-size="11" fill="#fff">what to bring · limits</text>
+            <text x="95" y="152" text-anchor="middle" font-size="10" fill="#b9d7c7">+ the unknowns list</text>
+            <g font-size="12" font-weight="700" text-anchor="middle">
+              <rect x="300" y="14" width="140" height="30" rx="7" fill="#e3eff9" stroke="#8cb6db"/><text x="370" y="34" fill="#164873">Social post</text>
+              <rect x="300" y="50" width="140" height="30" rx="7" fill="#e3eff9" stroke="#8cb6db"/><text x="370" y="70" fill="#164873">Coordinator report</text>
+              <rect x="300" y="86" width="140" height="30" rx="7" fill="#fff4d6" stroke="#d9a520"/><text x="370" y="106" fill="#5c4300">Poster</text>
+              <rect x="300" y="122" width="140" height="30" rx="7" fill="#fff4d6" stroke="#d9a520"/><text x="370" y="142" fill="#5c4300">Slide</text>
+              <rect x="300" y="158" width="140" height="30" rx="7" fill="#f3e2f7" stroke="#6b2a7d"/><text x="370" y="178" fill="#6b2a7d">Video script</text>
+              <rect x="300" y="194" width="140" height="30" rx="7" fill="#f3e2f7" stroke="#6b2a7d"/><text x="370" y="214" fill="#6b2a7d">Captions (SRT)</text>
+            </g>
+            <g stroke="#106657" stroke-width="1.5" fill="none">
+              <path d="M170 118 L296 29"/><path d="M170 118 L296 65"/><path d="M170 118 L296 101"/><path d="M170 118 L296 137"/><path d="M170 118 L296 173"/><path d="M170 118 L296 209"/>
+            </g>
+            <g fill="#106657"><polygon points="296,25 300,29 294,32"/><polygon points="295,61 300,65 294,68"/><polygon points="295,98 300,101 295,104"/><polygon points="295,134 300,137 295,140"/><polygon points="294,170 300,173 295,176"/><polygon points="294,206 300,209 296,212"/></g>
+            <rect x="470" y="70" width="156" height="96" rx="10" fill="#fde2dc" stroke="#c03a22" stroke-dasharray="5 4"/>
+            <text x="548" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="#8c2612">Consistency map</text>
+            <text x="548" y="116" text-anchor="middle" font-size="11" fill="#8c2612">every fact ×</text>
+            <text x="548" y="131" text-anchor="middle" font-size="11" fill="#8c2612">every format</text>
+            <text x="548" y="150" text-anchor="middle" font-size="11" fill="#8c2612">= ✓ or fixed</text>
+          </svg>
+        </figure>
+        <div class="why-box">
+          <h3>Why this is a good test of what you learned</h3>
+          <p>Each format has its own trap. Text tools invent details. Image tools misspell words in pictures. Auto-captions mishear numbers. A video script can run longer than the clip. Your marks come from catching these, not from how impressive the visuals look.</p>
+        </div>
+      </section>
+
+      <section id="clients" class="content-section">
+        <h2>2. Pick your client</h2>
+        <p>Each group takes <strong>one</strong> client. All three are fictional, so you can paste the fact sheet into an AI tool. Do not add real photos of real people without their permission.</p>
+        <div class="tab-bar no-print" role="tablist" aria-label="Client fact sheets">
+          <button type="button" class="tab-btn" role="tab" id="tab-juice" aria-controls="panel-juice" aria-selected="true">A · Kora Juice Bar</button>
+          <button type="button" class="tab-btn" role="tab" id="tab-tailor" aria-controls="panel-tailor" aria-selected="false" tabindex="-1">B · Unity Tailoring Studio</button>
+          <button type="button" class="tab-btn" role="tab" id="tab-health" aria-controls="panel-health" aria-selected="false" tabindex="-1">C · Harbour Health Fair</button>
+        </div>
+
+        <div class="client-panel" role="tabpanel" id="panel-juice" aria-labelledby="tab-juice">
+          <h3>Client A · Kora Juice Bar: second branch opening</h3>
+          <p>A small juice bar is opening its second branch and wants people to come on opening day.</p>
+          <div class="facts">
+            <div class="known"><h4>Confirmed facts</h4><ul>
+              <li>Opening day: <strong>Saturday, 10 am–4 pm</strong>.</li>
+              <li>New branch: <strong>22 Lake Street</strong>, opposite the bus stop.</li>
+              <li>The <strong>first 50 customers</strong> on opening day get a free small juice.</li>
+              <li>Bring a reusable cup for <strong>10% off</strong> any drink (every day, not just opening day).</li>
+              <li>All juices are made fresh to order.</li>
+            </ul></div>
+            <div class="unknown"><h4>Unknown (not decided)</h4><ul>
+              <li>Prices on the menu.</li>
+              <li>Opening hours after opening day.</li>
+              <li>Whether delivery apps will list the branch.</li>
+              <li>Whether there is parking.</li>
+            </ul></div>
+          </div>
+          <h4>Audiences</h4>
+          <p><strong>Public:</strong> students and office workers who pass the bus stop. <strong>Internal:</strong> the branch manager, who needs a short coordinator report.</p>
+        </div>
+
+        <div class="client-panel" role="tabpanel" id="panel-tailor" aria-labelledby="tab-tailor" hidden>
+          <h3>Client B · Unity Tailoring Studio: free fitting day</h3>
+          <p>A tailoring studio wants new customers to come for a free measurement session.</p>
+          <div class="facts">
+            <div class="known"><h4>Confirmed facts</h4><ul>
+              <li>Free fitting day: <strong>Friday, 9 am–3 pm</strong>.</li>
+              <li>Studio: <strong>5 Station Road, first floor</strong> (stairs only).</li>
+              <li>A free measurement takes about <strong>15 minutes</strong>.</li>
+              <li>Bring <strong>one garment that fits you well</strong>, so the tailor can compare.</li>
+              <li>Walk-in only. The studio can see <strong>40 people</strong> on the day.</li>
+            </ul></div>
+            <div class="unknown"><h4>Unknown (not decided)</h4><ul>
+              <li>Prices for tailoring.</li>
+              <li>Whether there is a discount for orders placed on the day.</li>
+              <li>How long a finished outfit takes.</li>
+              <li>Whether the tailor does home visits.</li>
+            </ul></div>
+          </div>
+          <h4>Audiences</h4>
+          <p><strong>Public:</strong> young adults preparing for interviews, weddings and graduations. <strong>Internal:</strong> the studio owner, who needs a short coordinator report.</p>
+          <p class="notice">Access note: the studio is up a flight of stairs. Your materials must say so, so nobody makes a wasted trip.</p>
+        </div>
+
+        <div class="client-panel" role="tabpanel" id="panel-health" aria-labelledby="tab-health" hidden>
+          <h3>Client C · Harbour Community Health Fair</h3>
+          <p>A volunteer group is running a free health check morning and wants local families to come.</p>
+          <div class="facts">
+            <div class="known"><h4>Confirmed facts</h4><ul>
+              <li><strong>Saturday, 9 am–1 pm</strong>.</li>
+              <li><strong>Harbour Community Hall</strong>, main entrance on Dock Road.</li>
+              <li>Free <strong>blood pressure checks</strong> and <strong>eye checks</strong>.</li>
+              <li>Bring a <strong>list of any medicines</strong> you take.</li>
+              <li>Under-16s must come with an adult.</li>
+            </ul></div>
+            <div class="unknown"><h4>Unknown (not decided)</h4><ul>
+              <li>Names of the volunteer nurses and doctors.</li>
+              <li>Whether vaccinations or blood tests are offered.</li>
+              <li>Whether free glasses are given out.</li>
+              <li>Parking.</li>
+            </ul></div>
+          </div>
+          <h4>Audiences</h4>
+          <p><strong>Public:</strong> local families, including older people. <strong>Internal:</strong> the volunteer coordinator, who needs a short coordinator report.</p>
+          <p class="notice">Health information needs extra care. Do not let an AI add health advice, cures or tests the fact sheet does not list.</p>
+        </div>
+      </section>
+
+      <section id="roles" class="content-section">
+        <h2>3. Group roles (4–5 people)</h2>
+        <p>Each person <strong>leads</strong> one part, but everyone must understand all of it. In the defence, anyone can be asked about any format.</p>
+        <div class="role-grid">
+          <article><h3>Project lead &amp; fact keeper</h3><p>Owns the fact sheet and the consistency map. Nothing is published until they tick it.</p></article>
+          <article><h3>Text lead</h3><p>Writes the brief and prompts, the public post and the coordinator report (D1–D2).</p></article>
+          <article><h3>Design lead</h3><p>Makes the poster and the slide, runs the 5-second test, writes alt text (D3).</p></article>
+          <article><h3>Video lead</h3><p>Writes the timed script and storyboard, and edits the video (D4–D5).</p></article>
+          <article><h3>Caption &amp; access lead <span class="badge badge-neutral">5th member</span></h3><p>Builds and checks the SRT file and the accessibility checks. In a group of 4, the video lead covers this.</p></article>
+        </div>
+      </section>
+
+      <section id="deliverables" class="content-section">
+        <h2>4. What you must hand in</h2>
+        <p>Put everything in one folder or slide deck called the <strong>Campaign Pack</strong>. Label every AI output <span class="badge badge-info">Live</span> or <span class="badge badge-neutral">Simulated</span>. Offline groups can draw the poster on paper and build the video as a 3-row paper timeline.</p>
+
+        <article class="deliverable">
+          <div class="meta"><span class="badge badge-info">Session 3</span><span class="badge badge-info">Session 4</span><span class="badge badge-neutral">5 marks</span></div>
+          <h3>D1 · Brief, prompt and two text formats</h3>
+          <ul>
+            <li>A one-paragraph <strong>brief</strong>: audience, purpose, confirmed facts, unknowns.</li>
+            <li>A <strong>prompt</strong> with the facts, a guardrail (“use only these facts; if something is missing, say so”) and a format.</li>
+            <li>A <strong>public social post</strong> (60 words or fewer) and a <strong>coordinator report</strong> (confirmed facts, open questions, next action).</li>
+          </ul>
+          <p class="notice">Defence point: the unknowns are <em>dropped</em> from the public post but <em>listed as questions</em> in the coordinator report. Be ready to explain why.</p>
+        </article>
+
+        <article class="deliverable">
+          <div class="meta"><span class="badge badge-info">Session 3</span><span class="badge badge-info">Session 4</span><span class="badge badge-neutral">6 marks</span></div>
+          <h3>D2 · Audit record and feedback round</h3>
+          <p>Audit the first AI draft of each text format. Mark each claim <span class="badge badge-ok">Confirmed</span> <span class="badge badge-warn">Contradicted</span> <span class="badge badge-neutral">Unknown</span>, and list anything <strong>Omitted</strong>. Then one member gives another a <strong>4-step comment</strong> on the post (Quote → Cite → Prescribe → Recheck), and you show the before and after.</p>
+        </article>
+
+        <article class="deliverable">
+          <div class="meta"><span class="badge badge-info">Session 5</span><span class="badge badge-info">Session 6</span><span class="badge badge-neutral">6 marks</span></div>
+          <h3>D3 · Poster and slide</h3>
+          <ul>
+            <li><strong>Two-Layer Rule:</strong> generate the picture with <em>no words</em>, then add every fact as editable text on top. Keep the image prompt in your pack.</li>
+            <li><strong>Poster</strong> for phones and noticeboards, and one <strong>slide</strong> for a projector, using the same facts with a different design.</li>
+            <li><strong>Four checks</strong> on each: facts, size (5-second test at real size, with the result written down), eye path, contrast.</li>
+            <li><strong>Alt text</strong> for the poster (one or two sentences, including the key facts).</li>
+          </ul>
+        </article>
+
+        <article class="deliverable">
+          <div class="meta"><span class="badge badge-info">Session 7</span><span class="badge badge-neutral">4 marks</span></div>
+          <h3>D4 · Video script and storyboard</h3>
+          <p>An <strong>18-second</strong> video in <strong>3 shots</strong>. The script must be <strong>40 words or fewer</strong> (people say about 2–2.5 words a second). Read it aloud with a stopwatch and record the time. The storyboard gives each shot a time range, what we see and any on-screen title, with the bottom of each frame kept clear for captions. Note any voice or photo you need permission for.</p>
+        </article>
+
+        <article class="deliverable">
+          <div class="meta"><span class="badge badge-info">Session 8</span><span class="badge badge-info">Session 9</span><span class="badge badge-neutral">6 marks</span></div>
+          <h3>D5 · Edited video and caption file</h3>
+          <ul>
+            <li>The edit (Clipchamp, Canva or similar), or a 3-row paper timeline (picture, narration, captions) with times.</li>
+            <li>An <strong>SRT file</strong> with at least 3 cues: correct words, readable timing, no overlaps. If you used auto-captions, show one error you fixed.</li>
+            <li>The <strong>three-pass export check</strong>: sound on, sound off, and reopening the saved file. Write one sentence for each.</li>
+          </ul>
+        </article>
+
+        <article class="deliverable">
+          <div class="meta"><span class="badge badge-info">All sessions</span><span class="badge badge-neutral">3 marks</span></div>
+          <h3>D6 · Consistency map</h3>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Consistency map template"><table><thead><tr><th scope="col">Fact</th><th scope="col">Post</th><th scope="col">Report</th><th scope="col">Poster</th><th scope="col">Slide</th><th scope="col">Script</th><th scope="col">Captions</th></tr></thead><tbody>
+            <tr><th scope="row">Day and time</th><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>Fixed: auto-caption said “4 pm”</td></tr>
+            <tr><th scope="row">Place</th><td>✓</td><td>✓</td><td>…</td><td>…</td><td>…</td><td>…</td></tr>
+            <tr><th scope="row">What to bring</th><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td></tr>
+            <tr><th scope="row">Limits (numbers, ages, access)</th><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td></tr>
+          </tbody></table></div>
+          <p>A fact may be left out of a short format on purpose (write “left out: too long”), but it must never be <em>different</em>.</p>
+        </article>
+      </section>
+
+      <section id="timeline" class="content-section">
+        <h2>5. Timeline</h2>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Project timeline"><table><thead><tr><th scope="col">When</th><th scope="col">What to do</th><th scope="col">Evidence by the end</th></tr></thead><tbody>
+          <tr><th scope="row">Meeting 1</th><td>Form groups, pick a client, assign roles. Write the fact sheet and brief. Start D1.</td><td>Brief and first prompt.</td></tr>
+          <tr><th scope="row">Meeting 2</th><td>Finish D1–D2. Generate the picture layer and draft the poster.</td><td>Audit record; poster draft.</td></tr>
+          <tr><th scope="row">Meeting 3</th><td>Slide and design checks (D3). Script and storyboard (D4).</td><td>Timed script under 18 seconds.</td></tr>
+          <tr><th scope="row">Meeting 4</th><td>Edit and caption (D5). Fill the consistency map (D6).</td><td>Exported video and SRT file.</td></tr>
+          <tr><th scope="row">Defence day</th><td>Present and answer questions.</td><td>Campaign Pack handed in.</td></tr>
+        </tbody></table></div>
+      </section>
+
+      <section id="defence" class="content-section">
+        <h2>6. The defence: 12 minutes per group</h2>
+        <figure class="diagram svg-figure">
+          <figcaption>How to spend your 7 minutes, then 5 minutes of questions</figcaption>
+          <svg viewBox="0 0 640 120" role="img" aria-label="A 12-minute bar. 1 minute: client and fact sheet. 1 minute: text formats and audit. 1.5 minutes: poster and slide with the 5-second test. 2 minutes: play the video, then show the captions. 1.5 minutes: the consistency map and one fix. Then 5 minutes of questions.">
+            <g font-size="11" font-weight="700" text-anchor="middle">
+              <rect x="10" y="20" width="52" height="44" fill="#8cb6db"/><text x="36" y="40" fill="#122c2b">1</text><text x="36" y="56" font-size="9" font-weight="400" fill="#122c2b">Client</text>
+              <rect x="62" y="20" width="52" height="44" fill="#e8c766"/><text x="88" y="40" fill="#122c2b">1</text><text x="88" y="56" font-size="9" font-weight="400" fill="#122c2b">Text</text>
+              <rect x="114" y="20" width="78" height="44" fill="#9ac45c"/><text x="153" y="40" fill="#122c2b">1.5</text><text x="153" y="56" font-size="9" font-weight="400" fill="#122c2b">Poster + slide</text>
+              <rect x="192" y="20" width="104" height="44" fill="#d7b6e0"/><text x="244" y="40" fill="#122c2b">2</text><text x="244" y="56" font-size="9" font-weight="400" fill="#122c2b">Video + captions</text>
+              <rect x="296" y="20" width="78" height="44" fill="#e8a08f"/><text x="335" y="40" fill="#122c2b">1.5</text><text x="335" y="56" font-size="9" font-weight="400" fill="#122c2b">Consistency</text>
+              <rect x="374" y="20" width="256" height="44" fill="#193d34"/><text x="502" y="40" fill="#d9f4a9">5 min</text><text x="502" y="56" font-size="10" font-weight="400" fill="#fff">Questions: anyone can be asked</text>
+            </g>
+            <g font-size="10" fill="#495e5b"><text x="10" y="82">0:00</text><text x="362" y="82">7:00</text><text x="604" y="82">12:00</text></g>
+            <text x="320" y="106" text-anchor="middle" font-size="11" fill="#495e5b">Minutes shown in each block. Play the video once with sound off first: can the class get every fact?</text>
+          </svg>
+        </figure>
+        <div class="trap-box">
+          <h3>What loses marks in a defence</h3>
+          <ul>
+            <li>A poster where the facts are painted into the AI image instead of editable text.</li>
+            <li>A fact that differs between two formats (for example, “10 am” on the poster and “9 am” in the captions).</li>
+            <li>A script that is longer than 18 seconds when read at a normal pace.</li>
+            <li>Captions that were never proofread, or overlap each other.</li>
+            <li>Only one person can explain the video or the captions.</li>
+          </ul>
+        </div>
+        <div class="try-it">
+          <h3>What a strong defence sounds like</h3>
+          <p><em>“The image tool wrote ‘OPENNIG DAY’ across the picture, which is why we use the Two-Layer Rule: we regenerated it with no text and typed the facts on top. Our auto-captions turned ‘22 Lake Street’ into ‘20 to Lake Street’. Our consistency map caught it because the captions column didn’t match the fact sheet.”</em></p>
+        </div>
+      </section>
+
+      <section id="rehearse" class="content-section">
+        <h2>7. Rehearse: draw a defence question</h2>
+        <p>Press the button, point at a group member and give them 30 seconds to answer.</p>
+        <div class="draw-box" aria-live="polite">
+          <p class="cat" id="q-cat">Ready when you are</p>
+          <p class="q" id="q-text">Press “Draw a question” to start.</p>
+          <p class="hint" id="q-hint"></p>
+        </div>
+        <div class="actions no-print">
+          <button type="button" class="button primary" id="draw">Draw a question</button>
+          <button type="button" class="button secondary" id="hint-btn" disabled>Show what a strong answer covers</button>
+          <span class="notice" id="q-count"></span>
+        </div>
+        <details>
+          <summary>See all defence questions</summary>
+          <ol id="q-list"></ol>
+        </details>
+      </section>
+
+      <section id="rubric" class="content-section">
+        <h2>8. How you are marked (50 marks)</h2>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Marking rubric"><table><thead><tr><th scope="col">Part</th><th scope="col">Marks</th><th scope="col">Full marks look like</th></tr></thead><tbody>
+          <tr><th scope="row">D1 Brief, prompt, two formats</th><td>5</td><td>Prompt has facts, a guardrail and a format; post and report suit their readers; unknowns handled correctly in each.</td></tr>
+          <tr><th scope="row">D2 Audit and feedback</th><td>6</td><td>Every claim labelled correctly; omissions found; a 4-step comment with a visible before and after.</td></tr>
+          <tr><th scope="row">D3 Poster and slide</th><td>6</td><td>Two-Layer Rule used; four checks recorded; designs differ for phone and projector; useful alt text.</td></tr>
+          <tr><th scope="row">D4 Script and storyboard</th><td>4</td><td>40 words or fewer, timed aloud; 3 shots with times; caption space; permissions noted.</td></tr>
+          <tr><th scope="row">D5 Video and captions</th><td>6</td><td>Picture, narration and captions line up; SRT correct and readable; three-pass check recorded.</td></tr>
+          <tr><th scope="row">D6 Consistency map</th><td>3</td><td>Every key fact checked in every format; at least one real mismatch found and fixed.</td></tr>
+          <tr><th scope="row">Defence: explains how it works</th><td>6</td><td>Uses Session 3–9 ideas correctly (guardrails, Two-Layer Rule, hierarchy, words per second, SRT cues).</td></tr>
+          <tr><th scope="row">Defence: justifies with evidence</th><td>6</td><td>Points to the fact sheet, audit, test results or consistency map.</td></tr>
+          <tr><th scope="row">Defence: every member answers</th><td>4</td><td>Each member answers at least one question clearly.</td></tr>
+          <tr><th scope="row">Defence: responsible use</th><td>4</td><td>Permissions for voices and photos, accessibility (captions, contrast, alt text), AI help labelled.</td></tr>
+          <tr><th scope="row"><strong>Total</strong></th><td><strong>50</strong></td><td></td></tr>
+        </tbody></table></div>
+        <p class="notice">D1–D6 (30) is a group mark. Defence marks (20) are given to each member.</p>
+      </section>
+
+      <section id="checklist" class="content-section">
+        <h2>9. Group checklist</h2>
+        <p>Tick items as your group finishes them. Ticks are saved in this browser only.</p>
+        <ul class="checklist" id="checklist-items">
+          <li><label><input type="checkbox" data-key="roles"> Roles assigned, client chosen, fact sheet agreed</label></li>
+          <li><label><input type="checkbox" data-key="d1"> D1 · Brief, prompt, post and coordinator report</label></li>
+          <li><label><input type="checkbox" data-key="d2"> D2 · Audit record and one 4-step feedback round</label></li>
+          <li><label><input type="checkbox" data-key="d3"> D3 · Poster and slide, four checks, alt text</label></li>
+          <li><label><input type="checkbox" data-key="d4"> D4 · Script timed aloud at 18 seconds or less; storyboard</label></li>
+          <li><label><input type="checkbox" data-key="d5"> D5 · Video exported, SRT checked, three-pass check written</label></li>
+          <li><label><input type="checkbox" data-key="d6"> D6 · Consistency map complete</label></li>
+          <li><label><input type="checkbox" data-key="rehearse"> 7-minute talk rehearsed and timed</label></li>
+          <li><label><input type="checkbox" data-key="everyone"> Every member has answered at least two practice questions</label></li>
+        </ul>
+        <p class="progress-line" id="progress" aria-live="polite"></p>
+        <div class="actions no-print"><button type="button" class="button secondary" id="print">Print this brief</button><button type="button" class="button secondary" id="reset-checks">Clear ticks</button></div>
+      </section>
+    </div>
+
+  </main>
+  <footer class="site-footer"><div class="shell foot-inner"><strong>Innovate with Generative AI</strong><span>Group Project 2 · Sessions 3–9</span><a href="#main">Back to top ↑</a></div></footer>
+
+  <script>
+  (function () {
+    // ---- Client tabs
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+    function select(tab) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { select(t); });
+      t.addEventListener('keydown', function (e) {
+        var n = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!n) return;
+        var next = tabs[(i + n + tabs.length) % tabs.length];
+        select(next); next.focus(); e.preventDefault();
+      });
+    });
+
+    // ---- Defence questions
+    var Q = [
+ [
+  "Text",
+  "Why does the public post leave out the unknowns, while the coordinator report lists them?",
+  "Different readers: the public needs only confirmed facts they can act on; the coordinator needs the open questions so someone can get answers."
+ ],
+ [
+  "Text",
+  "What guardrail did you put in your prompt, and what did it stop?",
+  "Quote the guardrail (e.g. use only these facts; say if something is missing) and show a draft claim it prevented or removed."
+ ],
+ [
+  "Text",
+  "Show one claim you marked Contradicted and one you marked Unknown. What is the difference?",
+  "Contradicted = the fact sheet says something different (fix it). Unknown = the fact sheet does not say (remove it or ask)."
+ ],
+ [
+  "Text",
+  "Read your 4-step comment aloud. Which step did the most work?",
+  "Quote, cite the fact sheet, prescribe one exact fix, recheck as the reader; explain why that step mattered for this draft."
+ ],
+ [
+  "Design",
+  "Why didn’t you let the image tool write the facts into the picture?",
+  "Image tools can misspell or invent text; facts typed as editable text on top (Two-Layer Rule) can be checked and corrected."
+ ],
+ [
+  "Design",
+  "What did your 5-second test show, and what did you change?",
+  "Name who tested it, at what size, what they could and couldn’t say, and the design change made."
+ ],
+ [
+  "Design",
+  "Why is your slide different from your poster when the facts are the same?",
+  "Viewing distance and situation: phone or noticeboard close up vs a projector across a room; size, amount of text and layout change."
+ ],
+ [
+  "Design",
+  "Read your alt text. Who is it for, and why does it include the facts?",
+  "Screen-reader users; if the facts are only in the picture, they would otherwise miss them."
+ ],
+ [
+  "Video",
+  "How do you know your script fits in 18 seconds?",
+  "Word count (40 or fewer at about 2–2.5 words per second) and a stopwatch reading aloud; give the measured time."
+ ],
+ [
+  "Video",
+  "Why does the bottom of each frame stay clear?",
+  "Captions sit at the bottom; titles or key visuals there would be covered."
+ ],
+ [
+  "Video",
+  "What did your three-pass export check find?",
+  "Sound on (sync and audio), sound off (can a silent viewer get every fact?), reopen the saved file (did the export work?), with one finding."
+ ],
+ [
+  "Captions",
+  "Explain one cue in your SRT file, line by line.",
+  "Cue number; start --> end time in hours:minutes:seconds,milliseconds; 1–2 short lines of text; a blank line to end the cue."
+ ],
+ [
+  "Captions",
+  "Auto-captions are fast. Why proofread them?",
+  "Speech recognition guesses; numbers, names and addresses are often wrong, and silent viewers trust the caption."
+ ],
+ [
+  "Consistency",
+  "Which fact drifted between formats, and how did you catch it?",
+  "Point to the consistency map row and the format where it differed, and the fix."
+ ],
+ [
+  "Responsible use",
+  "Did you use any real person’s face or voice? What permission did you need?",
+  "Either none (generated or own voice) or permission obtained; explain why permission matters for voices and photos."
+ ],
+ [
+  "Responsible use",
+  "Name two things in your campaign that make it accessible.",
+  "Captions, contrast, alt text, readable size, stating stair access; explain who each helps."
+ ],
+ [
+  "Scenario",
+  "The client changes the time tomorrow. Which items must you update?",
+  "Every row of the consistency map for that fact: post, report, poster, slide, script, captions, plus re-export and recheck."
+ ]
+];
+    var order = [], idx = -1, current = null;
+    function shuffle() { order = Q.map(function (_, i) { return i; }); for (var i = order.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = order[i]; order[i] = order[j]; order[j] = t; } idx = -1; }
+    shuffle();
+    var cat = document.getElementById('q-cat'), txt = document.getElementById('q-text'), hint = document.getElementById('q-hint'), hintBtn = document.getElementById('hint-btn'), count = document.getElementById('q-count');
+    document.getElementById('draw').addEventListener('click', function () {
+      idx++; if (idx >= order.length) shuffle(), idx = 0;
+      current = Q[order[idx]];
+      cat.textContent = current[0]; txt.textContent = current[1]; hint.textContent = '';
+      hintBtn.disabled = false; count.textContent = 'Question ' + (idx + 1) + ' of ' + Q.length;
+    });
+    hintBtn.addEventListener('click', function () { if (current) hint.textContent = 'A strong answer covers: ' + current[2]; });
+    var list = document.getElementById('q-list');
+    Q.forEach(function (q) { var li = document.createElement('li'); li.innerHTML = '<strong></strong> '; li.firstChild.textContent = q[0] + ':'; li.appendChild(document.createTextNode(q[1])); list.appendChild(li); });
+
+    // ---- Checklist (per-browser convenience only)
+    var KEY = 'igai-group-project-2-checks';
+    var boxes = Array.prototype.slice.call(document.querySelectorAll('#checklist-items input'));
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+    function update() {
+      var done = boxes.filter(function (b) { return b.checked; }).length;
+      document.getElementById('progress').textContent = done + ' of ' + boxes.length + ' done' + (done === boxes.length ? ' — ready to defend!' : '');
+    }
+    boxes.forEach(function (b) {
+      b.checked = !!saved[b.dataset.key];
+      b.addEventListener('change', function () {
+        saved[b.dataset.key] = b.checked;
+        try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+        update();
+      });
+    });
+    update();
+    document.getElementById('reset-checks').addEventListener('click', function () {
+      boxes.forEach(function (b) { b.checked = false; }); saved = {};
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      update();
+    });
+    document.getElementById('print').addEventListener('click', function () { window.print(); });
+  })();
+  </script>
+</body>
+</html>
