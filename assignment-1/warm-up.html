@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Warm-up: What’s wrong with this poster? | Assignment 1 | Innovate with Generative AI</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .wu-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 1.2rem; align-items: start; margin-top: 1rem; }
+    .wu-grid svg { display: block; width: 100%; height: auto; max-width: 30rem; margin-inline: auto; border: 1px solid var(--border); border-radius: .5rem; box-shadow: 0 6px 18px rgba(18,44,43,.12); }
+    .fact-card { background: var(--white); border: 1px solid var(--border); border-inline-start: 4px solid #3f8a3a; border-radius: .7rem; padding: 1rem 1.15rem; }
+    .fact-card h3 { margin-top: 0; }
+    .checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; margin-top: 1rem; }
+    .checks div { background: var(--white); border: 1px solid var(--border); border-radius: .55rem; padding: .6rem .8rem; }
+    .checks strong { display: block; }
+    @media (max-width: 760px) { .wu-grid, .checks { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">✦</span><span>Innovate with<br>Generative AI</span></a>
+      <nav aria-label="Main navigation"><a href="../index.html">Course home</a><a href="index.html">Assignment 1</a><a href="warm-up.html" aria-current="page">Warm-up poster</a><a href="feedback-slip.html">Feedback slip</a></nav>
+    </div>
+  </header>
+  <main id="main" class="shell" tabindex="-1">
+    <section class="hero page-hero">
+      <p class="eyebrow">MONDAY WARM-UP · 10 MINUTES</p>
+      <h1>What’s wrong with this poster?</h1>
+      <p class="lead">A volunteer made this poster with an AI image tool in five minutes. Compare it with the fact sheet. In pairs, find <strong>at least six problems</strong> and sort each one into one of the four checks.</p>
+    </section>
+
+    <div class="content">
+      <div class="wu-grid">
+        <svg viewBox="0 0 400 560" role="img" aria-label="A poster with a light green leafy background. At the top, curly painted letters read PLANT MARKRT. In the middle, very large pale yellow words read Come and see! Below, medium text says Free plant for everyone! In the bottom right corner, tiny pale grey text says Sat 9am-1pm. There is no address on the poster.">
+          <defs>
+            <radialGradient id="glow" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#e3f3cf"/><stop offset="1" stop-color="#bfe0a0"/></radialGradient>
+          </defs>
+          <rect width="400" height="560" fill="url(#glow)"/>
+          <!-- busy leaves -->
+          <g fill="#9fcd7a" opacity=".85">
+            <ellipse cx="40" cy="80" rx="46" ry="20" transform="rotate(-30 40 80)"/><ellipse cx="360" cy="60" rx="50" ry="22" transform="rotate(25 360 60)"/>
+            <ellipse cx="70" cy="300" rx="55" ry="22" transform="rotate(40 70 300)"/><ellipse cx="335" cy="270" rx="58" ry="24" transform="rotate(-35 335 270)"/>
+            <ellipse cx="200" cy="230" rx="62" ry="24" transform="rotate(15 200 230)"/><ellipse cx="120" cy="450" rx="60" ry="24" transform="rotate(-20 120 450)"/>
+            <ellipse cx="300" cy="470" rx="62" ry="24" transform="rotate(30 300 470)"/><ellipse cx="210" cy="370" rx="50" ry="20" transform="rotate(-50 210 370)"/>
+          </g>
+          <g fill="#7bb85a" opacity=".7">
+            <ellipse cx="150" cy="140" rx="34" ry="13" transform="rotate(50 150 140)"/><ellipse cx="270" cy="160" rx="36" ry="14" transform="rotate(-45 270 160)"/>
+            <ellipse cx="40" cy="520" rx="40" ry="15" transform="rotate(20 40 520)"/><ellipse cx="370" cy="380" rx="40" ry="15" transform="rotate(-15 370 380)"/>
+          </g>
+          <!-- AI-painted title, misspelled and uneven -->
+          <g font-family="Georgia, serif" font-style="italic" font-weight="700" fill="#5c8a3c" stroke="#e8f5d8" stroke-width=".8">
+            <text x="40" y="92" font-size="38" transform="rotate(-4 40 92)">PLANT</text>
+            <text x="198" y="98" font-size="36" letter-spacing="1" transform="rotate(4 198 98)">MARKRT</text>
+          </g>
+          <!-- huge low-contrast slogan -->
+          <text x="200" y="262" text-anchor="middle" font-family="Arial, sans-serif" font-size="64" font-weight="800" fill="#f3ea8a">Come and</text>
+          <text x="200" y="330" text-anchor="middle" font-family="Arial, sans-serif" font-size="64" font-weight="800" fill="#f3ea8a">see!</text>
+          <!-- contradicted claim -->
+          <text x="200" y="400" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#3f6b2a">Free plant for everyone!</text>
+          <!-- tiny time -->
+          <text x="384" y="545" text-anchor="end" font-family="Arial, sans-serif" font-size="9" fill="#c6d3bf">Sat 9am–1pm</text>
+        </svg>
+
+        <div>
+          <div class="fact-card">
+            <h3>Fact sheet: Greenway Plant Market</h3>
+            <ul>
+              <li>Saturday, 9 am–1 pm.</li>
+              <li>Greenway Community Garden, enter by the Elm Road gate.</li>
+              <li>The first 30 visitors get a free seedling.</li>
+              <li>Bring your own bag.</li>
+              <li>Pay by cash or bank transfer.</li>
+            </ul>
+            <p class="notice">Audience: local families who see the poster on a phone or a noticeboard.</p>
+          </div>
+          <div class="checks">
+            <div><strong>Facts</strong>Wrong, missing, invented or misspelled?</div>
+            <div><strong>Size</strong>Can you read what, when and where in 5 seconds?</div>
+            <div><strong>Eye path</strong>What do you look at first? Should you?</div>
+            <div><strong>Contrast</strong>Is every word easy to read on its background?</div>
+          </div>
+        </div>
+      </div>
+
+      <section class="content-section">
+        <h2>Then fix it</h2>
+        <p>With your partner, sketch a better version in 3 minutes. Use the Two-Layer Rule: keep a picture with no words, and put the facts on top as clear text. Decide what should be biggest.</p>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="shell foot-inner"><strong>Innovate with Generative AI</strong><span>Assignment 1 · Warm-up</span><a href="#main">Back to top ↑</a></div></footer>
+</body>
+</html>
